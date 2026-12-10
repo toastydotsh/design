@@ -49,6 +49,8 @@ export const buttonVariants = cva(
   },
 );
 
+const BUTTON_SLOT = { "data-slot": "button" } as React.ComponentProps<"button">;
+
 export interface ButtonProps extends useRender.ComponentProps<"button"> {
   variant?: VariantProps<typeof buttonVariants>["variant"];
   size?: VariantProps<typeof buttonVariants>["size"];
@@ -84,8 +86,7 @@ export function Button({
     "aria-disabled": loading || undefined,
     "data-loading": loading ? "" : undefined,
     "data-size": size ?? "default",
-    "data-slot": "button",
-    // D46: expose the variant for the shared flat-surface treatment.
+    // Expose the variant for the shared surface, shape and glass treatments.
     "data-variant": variant ?? "default",
     disabled: isDisabled,
     type: typeValue,
@@ -93,7 +94,9 @@ export function Button({
 
   const button = useRender({
     defaultTagName: "button",
-    props: mergeProps<"button">(defaultProps, props),
+    // Triggers that render a Button pass their own data-slot; the button keeps its own so
+    // shape, glass and pointer styles still apply.
+    props: mergeProps<"button">(defaultProps, props, BUTTON_SLOT),
     render,
   });
   return <TooltipHint content={title}>{button}</TooltipHint>;
