@@ -71,7 +71,9 @@ applyTheme(DEFAULT_THEME);
 - Use the original logo SVGs. Do not recreate the wordmark in live text.
 - Shapes are pills. Controls, segmented tracks, badges and menu rows are full
   pills; multiline fields and popups use a 20px radius, and cards, dialogs and
-  alerts use 24px. `packages/web/src/styles/shape.css` owns these radii.
+  alerts use 24px. Nested corners are concentric: an inner radius is the outer
+  radius minus the gap between them, so menu and select rows share their popup's
+  curve. `packages/web/src/styles/shape.css` owns these radii.
 
 ## Fonts
 

@@ -25,13 +25,6 @@
     [data-slot="toggle-group-indicator"],
     [data-slot="toggle-group"][data-variant="default"],
     [data-slot="toggle-group"][data-variant="default"] > [data-slot="toggle"],
-    [data-slot="menu-item"],
-    [data-slot="menu-link-item"],
-    [data-slot="menu-sub-trigger"],
-    [data-slot="menu-checkbox-item"],
-    [data-slot="menu-radio-item"],
-    [data-slot="select-item"],
-    [data-slot="autocomplete-item"],
     [data-slot="command-item"],
     .segmented-control,
     .segmented-control-item
@@ -69,16 +62,43 @@
 :root [data-slot="textarea"] {
   padding-inline: 0.875rem;
 }
+:root [data-slot="popover-popup"] {
+  border-radius: var(--radius-popup);
+}
+
+/* Concentric corners: a row's radius is its popup's radius minus the gap between them
+   (padding plus the 1px border). Each popup's radius is chosen so its usual row height
+   comes out as a full pill; taller rows stay concentric rather than pill-shaped. */
+:root :is([data-slot="select-surface"], [data-slot="autocomplete-surface"]) {
+  /* 40px rows, 4px padding. */
+  --popup-inset: 5px;
+  --popup-radius: calc(1.25rem + var(--popup-inset));
+}
+:root :is([data-slot="menu-popup"], [data-slot="menu-sub-content"]) {
+  /* 28px rows, 6px padding. */
+  --popup-inset: 7px;
+  --popup-radius: calc(0.875rem + var(--popup-inset));
+}
 :root
   :is(
-    [data-slot="menu-popup"],
-    [data-slot="menu-sub-content"],
     [data-slot="select-surface"],
-    [data-slot="select-popup"],
-    [data-slot="popover-popup"],
-    [data-slot="autocomplete-surface"]
+    [data-slot="autocomplete-surface"],
+    [data-slot="menu-popup"],
+    [data-slot="menu-sub-content"]
   ) {
-  border-radius: var(--radius-popup);
+  border-radius: var(--popup-radius);
+}
+:root
+  :is(
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"],
+    [data-slot="menu-sub-trigger"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="select-item"],
+    [data-slot="autocomplete-item"]
+  ) {
+  border-radius: max(0px, calc(var(--popup-radius) - var(--popup-inset)));
 }
 :root
   :is(
