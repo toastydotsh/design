@@ -56,10 +56,14 @@ applyTheme(DEFAULT_THEME);
 - Figtree is the interface family: Medium for body text, SemiBold for controls
   and subheadings. Manrope Bold sets sentence-case display headings.
 - Glass is for layers that float: menus, popovers, tooltips and dialogs are
-  frosted glass, sliding selection pills are lit lenses, outline and secondary
-  buttons are clear glass, and brand buttons are tinted glass. Fields, cards and
-  reading surfaces stay solid. `glass.css` owns the material, and
+  frosted glass, sliding selection pills are semi-transparent lenses, outline and
+  secondary buttons are clear glass, and brand buttons are tinted glass. Fields,
+  cards and reading surfaces stay solid. `glass.css` owns the material, and
   `prefers-reduced-transparency` swaps it for solid fills.
+- `startRefraction()` from `@cocodes/design-web/lib/refraction` bends content at
+  glass edges in Chromium browsers, using a displacement map drawn for each
+  surface's size and radius. Other browsers, reduced transparency and forced
+  colors keep the frosted CSS glass.
 - Fields and panes are flat. Filled buttons lift slightly with
   `--shadow-control` and settle when pressed or disabled. Cards use
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
