@@ -15,18 +15,84 @@ export const ToggleGroupContext: React.Context<VariantProps<typeof toggleVariant
     variant: "default",
   });
 
+type IndicatorBox = { left: number; top: number; width: number; height: number };
+
+/** Track the single pressed item so one shared fill can slide between items. */
+function usePressedItemBox(
+  group: React.RefObject<HTMLElement | null>,
+  enabled: boolean,
+): IndicatorBox | null {
+  const [box, setBox] = React.useState<IndicatorBox | null>(null);
+
+  React.useLayoutEffect(() => {
+    const element = group.current;
+    if (!enabled || !element) {
+      setBox(null);
+      return;
+    }
+
+    const measure = () => {
+      const pressed = element.querySelectorAll<HTMLElement>(
+        ':scope > [data-slot="toggle"][data-pressed]',
+      );
+      // Multiple selection keeps per-item fills; there is no single position to slide to.
+      if (pressed.length !== 1) {
+        setBox(null);
+        return;
+      }
+      const item = pressed[0]!;
+      setBox({
+        left: item.offsetLeft,
+        top: item.offsetTop,
+        width: item.offsetWidth,
+        height: item.offsetHeight,
+      });
+    };
+
+    measure();
+    const mutations = new MutationObserver(measure);
+    mutations.observe(element, {
+      attributes: true,
+      attributeFilter: ["data-pressed"],
+      childList: true,
+      subtree: true,
+    });
+    const resizes = new ResizeObserver(measure);
+    resizes.observe(element);
+    return () => {
+      mutations.disconnect();
+      resizes.disconnect();
+    };
+  }, [group, enabled]);
+
+  return box;
+}
+
 export function ToggleGroup({
   className,
   variant = "default",
   size = "default",
   orientation = "horizontal",
   children,
+  ref,
   ...props
 }: ToggleGroupPrimitive.Props & VariantProps<typeof toggleVariants>): React.ReactElement {
+  const groupRef = React.useRef<HTMLDivElement | null>(null);
+  const indicator = usePressedItemBox(groupRef, variant === "default");
+  const setRefs = React.useCallback(
+    (element: HTMLDivElement | null) => {
+      groupRef.current = element;
+      if (typeof ref === "function") ref(element);
+      else if (ref) ref.current = element;
+    },
+    [ref],
+  );
+
   return (
     <ToggleGroupPrimitive
+      ref={setRefs}
       className={cn(
-        "flex w-fit *:focus-visible:z-10 dark:*:[[data-slot=separator]:has(+[data-slot=toggle]:hover)]:before:bg-input/64 dark:*:[[data-slot=separator]:has(+[data-slot=toggle][data-pressed])]:before:bg-input dark:*:[[data-slot=toggle]:hover+[data-slot=separator]]:before:bg-input/64 dark:*:[[data-slot=toggle][data-pressed]+[data-slot=separator]]:before:bg-input",
+        "relative z-0 flex w-fit *:focus-visible:z-10 dark:*:[[data-slot=separator]:has(+[data-slot=toggle]:hover)]:before:bg-input/64 dark:*:[[data-slot=separator]:has(+[data-slot=toggle][data-pressed])]:before:bg-input dark:*:[[data-slot=toggle]:hover+[data-slot=separator]]:before:bg-input/64 dark:*:[[data-slot=toggle][data-pressed]+[data-slot=separator]]:before:bg-input",
         orientation === "horizontal"
           ? "*:pointer-coarse:after:min-w-auto"
           : "*:pointer-coarse:after:min-h-auto",
@@ -37,6 +103,7 @@ export function ToggleGroup({
             : "flex-col *:not-first:rounded-t-none *:not-last:rounded-b-none *:not-first:border-t-0 *:not-last:border-b-0 *:not-first:not-data-[slot=separator]:before:-top-[0.5px] *:not-last:not-data-[slot=separator]:before:-bottom-[0.5px] *:not-first:before:rounded-t-none *:not-last:before:rounded-b-none *:data-[slot=toggle]:not-last:before:hidden dark:*:last:before:hidden dark:*:first:before:block",
         className,
       )}
+      data-indicator={indicator ? "" : undefined}
       data-size={size}
       data-slot="toggle-group"
       data-variant={variant}
@@ -46,6 +113,18 @@ export function ToggleGroup({
       <ToggleGroupContext.Provider value={{ size, variant }}>
         {children}
       </ToggleGroupContext.Provider>
+      {indicator && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 -z-10 rounded-md bg-[var(--selected-fill)] transition-[width,height,translate,background-color]"
+          data-slot="toggle-group-indicator"
+          style={{
+            width: indicator.width,
+            height: indicator.height,
+            translate: `${indicator.left}px ${indicator.top}px`,
+          }}
+        />
+      )}
     </ToggleGroupPrimitive>
   );
 }

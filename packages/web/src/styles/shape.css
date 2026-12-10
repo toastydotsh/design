@@ -22,6 +22,7 @@
     [data-slot="tabs-list"][data-variant="default"],
     [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-tab"],
     [data-slot="tabs-list"][data-variant="default"] > [data-slot="tab-indicator"],
+    [data-slot="toggle-group-indicator"],
     [data-slot="toggle-group"][data-variant="default"],
     [data-slot="toggle-group"][data-variant="default"] > [data-slot="toggle"],
     [data-slot="menu-item"],

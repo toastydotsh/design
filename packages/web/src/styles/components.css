@@ -537,7 +537,7 @@
 [data-slot="tabs-tab"] {
   min-block-size: 2.5rem;
 }
-[data-slot="tab-indicator"] {
+:is([data-slot="tab-indicator"], [data-slot="toggle-group-indicator"]) {
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -565,6 +565,25 @@
       > [data-slot="tabs-tab"][data-active]:not(:disabled, [data-disabled]):hover
     )
     > [data-slot="tab-indicator"] {
+    background: var(--selected-hover);
+  }
+}
+
+/* Toggle groups with a single selection paint it on the sliding indicator, like tabs. */
+[data-slot="toggle-group"][data-indicator] > [data-slot="toggle"][data-pressed] {
+  background: transparent;
+  color: var(--selected-text);
+}
+@media (hover: hover) {
+  [data-slot="toggle-group"][data-indicator]
+    > [data-slot="toggle"][data-pressed]:not(:disabled, [data-disabled]):hover {
+    background: transparent;
+    color: var(--selected-hover-text);
+  }
+  [data-slot="toggle-group"][data-indicator]:has(
+      > [data-slot="toggle"][data-pressed]:not(:disabled, [data-disabled]):hover
+    )
+    > [data-slot="toggle-group-indicator"] {
     background: var(--selected-hover);
   }
 }
