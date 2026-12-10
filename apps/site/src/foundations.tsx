@@ -80,12 +80,12 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
         <Example label="Display, Manrope Bold">
           <p className="display-heading text-[3.5rem]">Ship together</p>
         </Example>
-        <Example label="Interface, Geologica">
+        <Example label="Interface, Figtree">
           <div className="space-y-3">
             <p className="text-3xl font-semibold">Page heading, SemiBold</p>
             <p className="text-lg font-semibold">Subheading, SemiBold</p>
             <p className="max-w-prose text-sm">
-              Body text uses Geologica Medium. Humans and coding agents collaborate on the same
+              Body text uses Figtree Medium. Humans and coding agents collaborate on the same
               repositories, reviews and workflows.
             </p>
             <p className="text-[0.8125rem] text-[var(--text-dim)]">Caption, secondary text</p>

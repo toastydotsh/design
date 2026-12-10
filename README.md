@@ -53,7 +53,7 @@ applyTheme(DEFAULT_THEME);
 - Electric Violet `#8758ff`, Eerie Black `#181818` and White Smoke `#f2f2f2` are
   the identity colors. Small text and button foregrounds use contrast-corrected
   roles from `themeTokens`, because the exact violet does not reach 4.5:1.
-- Geologica is the interface family: Medium for body text, SemiBold for controls
+- Figtree is the interface family: Medium for body text, SemiBold for controls
   and subheadings. Manrope Bold sets sentence-case display headings.
 - Fields and panes are flat. Filled buttons lift slightly with
   `--shadow-control` and settle when pressed or disabled. Cards use
@@ -63,6 +63,7 @@ applyTheme(DEFAULT_THEME);
 
 ## Fonts
 
-Geologica and Manrope are distributed under the SIL Open Font License; see
-`OFL.txt` in each folder under `packages/web/assets/fonts`. The Manrope files are
-the variable Latin and Latin Extended subsets from Fontsource 5.3.2.
+Figtree and Manrope are distributed under the SIL Open Font License; see
+`OFL.txt` in each folder under `packages/web/assets/fonts`. Both are the
+variable Latin and Latin Extended subsets from Fontsource (Figtree 5.3.1,
+Manrope 5.3.2).

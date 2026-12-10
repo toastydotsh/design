@@ -6,12 +6,12 @@ export const brandColors = {
 } as const;
 
 export const fontFamilies = {
-  sans: '"Geologica", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  display: '"Manrope", "Geologica", system-ui, sans-serif',
+  sans: '"Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  display: '"Manrope", "Figtree", system-ui, sans-serif',
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 } as const;
 
-/** Geologica Medium for body and SemiBold for controls. Manrope Bold for display headings. */
+/** Figtree Medium for body and SemiBold for controls. Manrope Bold for display headings. */
 export const fontWeights = {
   body: 500,
   control: 600,
