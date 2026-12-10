@@ -60,6 +60,10 @@ applyTheme(DEFAULT_THEME);
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
   selection and validation cues stay visible in every theme and in forced colors.
 - Use the original logo and motif SVGs. Do not recreate the wordmark in live text.
+- Shape is experimental. `applyShape("pill")` from `@cocodes/design-web/lib/shape`
+  sets `data-shape="pill"` on the root: controls, segmented tracks and menu rows
+  become pills, multiline fields and popups soften, and cards and dialogs use a
+  larger radius. Without it, components keep their default radii.
 
 ## Fonts
 

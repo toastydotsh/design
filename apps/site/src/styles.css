@@ -36,6 +36,11 @@
   scroll-margin-block-start: 1.5rem;
 }
 
+/* Example panels hold surfaces, so they follow the larger pill surface radius. */
+:root[data-shape="pill"] .example-panel {
+  border-radius: 2rem;
+}
+
 @media (max-width: 48rem) {
   .site-shell {
     grid-template-columns: minmax(0, 1fr);

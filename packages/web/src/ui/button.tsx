@@ -83,6 +83,7 @@ export function Button({
     className: cn(buttonVariants({ className, size, variant })),
     "aria-disabled": loading || undefined,
     "data-loading": loading ? "" : undefined,
+    "data-size": size ?? "default",
     "data-slot": "button",
     // D46: expose the variant for the shared flat-surface treatment.
     "data-variant": variant ?? "default",

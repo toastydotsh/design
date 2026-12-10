@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from "react";
 import { BUILTIN_THEMES, DEFAULT_THEME } from "@cocodes/tokens";
+import { applyShape, type Shape } from "@cocodes/design-web/lib/shape";
 import { applyTheme } from "@cocodes/design-web/lib/theme";
 import {
   Select,
@@ -10,20 +11,27 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@cocodes/design-web/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@cocodes/design-web/ui/toggle-group";
 import { TooltipProvider } from "@cocodes/design-web/ui/tooltip";
 import { Components, componentSections } from "./components";
 import { Foundations, foundationSections } from "./foundations";
 import type { SectionLink } from "./section";
-import { findTheme, savedTheme, saveTheme } from "./site-theme";
+import { findTheme, savedShape, saveShape, savedTheme, saveTheme } from "./site-preferences";
 
 export function App() {
   const [themeName, setThemeName] = useState(() => savedTheme().name);
   const theme = findTheme(themeName) ?? DEFAULT_THEME;
+  const [shape, setShape] = useState<Shape>(savedShape);
 
   useLayoutEffect(() => {
     applyTheme(theme);
     saveTheme(theme);
   }, [theme]);
+
+  useLayoutEffect(() => {
+    applyShape(shape);
+    saveShape(shape);
+  }, [shape]);
 
   return (
     <TooltipProvider>
@@ -56,6 +64,23 @@ export function App() {
                 ))}
               </SelectPopup>
             </Select>
+          </div>
+          <div className="mb-6 grid gap-2">
+            <span id="shape-label" className="text-xs text-[var(--text-dim)]">
+              Shape
+            </span>
+            <ToggleGroup
+              aria-labelledby="shape-label"
+              size="sm"
+              value={[shape]}
+              onValueChange={(value) => {
+                const next = value[0] as Shape | undefined;
+                if (next) setShape(next);
+              }}
+            >
+              <ToggleGroupItem value="pill">Pill</ToggleGroupItem>
+              <ToggleGroupItem value="rounded">Rounded</ToggleGroupItem>
+            </ToggleGroup>
           </div>
           <nav aria-label="Design system" className="grid gap-6">
             <NavGroup title="Foundations" links={foundationSections} />

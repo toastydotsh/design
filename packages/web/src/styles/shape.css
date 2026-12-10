@@ -1,0 +1,111 @@
+/* Experimental pill shape. Set data-shape="pill" on the root to enable it; without the
+   attribute every component keeps its default radius. */
+:root[data-shape="pill"] {
+  --radius-pill: 9999px;
+  --radius-field-multiline: 1.25rem;
+  --radius-popup: 1.25rem;
+  --radius-surface: 1.5rem;
+}
+
+/* Controls become full pills. */
+:root[data-shape="pill"]
+  :is(
+    [data-slot="button"],
+    [data-slot="toggle"],
+    [data-slot="input-control"],
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="select-button"],
+    [data-slot="badge"],
+    [data-slot="kbd"],
+    [data-slot="skeleton"],
+    [data-slot="tabs-list"][data-variant="default"],
+    [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-tab"],
+    [data-slot="tabs-list"][data-variant="default"] > [data-slot="tab-indicator"],
+    [data-slot="toggle-group"][data-variant="default"],
+    [data-slot="toggle-group"][data-variant="default"] > [data-slot="toggle"],
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"],
+    [data-slot="menu-sub-trigger"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="select-item"],
+    [data-slot="autocomplete-item"],
+    [data-slot="command-item"],
+    .segmented-control,
+    .segmented-control-item
+  ) {
+  border-radius: var(--radius-pill);
+}
+:root[data-shape="pill"]
+  :is([data-slot="button"], [data-slot="toggle"], [data-slot="input-control"])::before {
+  border-radius: inherit;
+}
+
+/* End caps eat into the text area, so pill fields and buttons get more inline padding. */
+:root[data-shape="pill"] :is([data-slot="input"], [data-slot="select-trigger"]) {
+  padding-inline: 0.875rem;
+}
+:root[data-shape="pill"] [data-slot="button"]:not([data-size^="icon"]) {
+  padding-inline: 0.875rem;
+}
+:root[data-shape="pill"]
+  :is(
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"],
+    [data-slot="menu-sub-trigger"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="select-item"]
+  ) {
+  padding-inline-start: 0.75rem;
+}
+
+/* Multiline fields and containers soften instead of becoming pills. */
+:root[data-shape="pill"] [data-slot="textarea-control"],
+:root[data-shape="pill"] [data-slot="textarea-control"]::before {
+  border-radius: var(--radius-field-multiline);
+}
+:root[data-shape="pill"] [data-slot="textarea"] {
+  padding-inline: 0.875rem;
+}
+:root[data-shape="pill"]
+  :is(
+    [data-slot="menu-popup"],
+    [data-slot="menu-sub-content"],
+    [data-slot="select-surface"],
+    [data-slot="select-popup"],
+    [data-slot="popover-popup"],
+    [data-slot="autocomplete-surface"]
+  ) {
+  border-radius: var(--radius-popup);
+}
+:root[data-shape="pill"]
+  :is(
+    [data-slot="dialog-popup"],
+    [data-slot="alert-dialog-popup"],
+    [data-slot="command-dialog-popup"],
+    [data-slot="card"],
+    [data-slot="card-frame"],
+    [data-slot="alert"],
+    [data-slot="empty"]
+  ) {
+  border-radius: var(--radius-surface);
+}
+/* Surfaces draw an inner hairline with ::before; it follows the surface radius. */
+:root[data-shape="pill"]
+  :is(
+    [data-slot="menu-popup"],
+    [data-slot="select-surface"],
+    [data-slot="popover-popup"],
+    [data-slot="autocomplete-surface"],
+    [data-slot="dialog-popup"],
+    [data-slot="alert-dialog-popup"],
+    [data-slot="card"],
+    [data-slot="card-frame"]
+  )::before {
+  border-radius: inherit;
+}
+:root[data-shape="pill"] [data-slot="tooltip-popup"] {
+  border-radius: var(--radius-pill);
+}
