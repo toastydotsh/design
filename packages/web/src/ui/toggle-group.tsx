@@ -4,6 +4,7 @@ import type { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import type { VariantProps } from "class-variance-authority";
 import * as React from "react";
+import { segmentedControlItemSizeClassNames } from "../lib/segmented-control";
 import { cn } from "../lib/utils";
 import { Separator } from "./separator";
 import { Toggle as ToggleComponent, type toggleVariants } from "./toggle";
@@ -30,7 +31,7 @@ export function ToggleGroup({
           ? "*:pointer-coarse:after:min-w-auto"
           : "*:pointer-coarse:after:min-h-auto",
         variant === "default"
-          ? "gap-0.5"
+          ? "items-center gap-0.5 rounded-lg p-0.5"
           : orientation === "horizontal"
             ? "*:not-first:rounded-s-none *:not-last:rounded-e-none *:not-first:border-s-0 *:not-last:border-e-0 *:not-first:not-data-[slot=separator]:before:-start-[0.5px] *:not-last:not-data-[slot=separator]:before:-end-[0.5px] *:not-first:before:rounded-s-none *:not-last:before:rounded-e-none"
             : "flex-col *:not-first:rounded-t-none *:not-last:rounded-b-none *:not-first:border-t-0 *:not-last:border-b-0 *:not-first:not-data-[slot=separator]:before:-top-[0.5px] *:not-last:not-data-[slot=separator]:before:-bottom-[0.5px] *:not-first:before:rounded-t-none *:not-last:before:rounded-b-none *:data-[slot=toggle]:not-last:before:hidden dark:*:last:before:hidden dark:*:first:before:block",
@@ -60,10 +61,17 @@ export function ToggleGroupItem({
 
   const resolvedVariant = context.variant || variant;
   const resolvedSize = context.size || size;
+  // Items in the default group share the segmented-control shape used by tabs.
+  const segmented =
+    resolvedVariant === "default" &&
+    cn(
+      "rounded-md before:rounded-[calc(var(--radius-md)-1px)]",
+      segmentedControlItemSizeClassNames[resolvedSize ?? "default"],
+    );
 
   return (
     <ToggleComponent
-      className={className}
+      className={cn(segmented, className)}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
       size={resolvedSize}
