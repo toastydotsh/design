@@ -72,6 +72,12 @@
 :root [data-slot="textarea"] {
   padding-inline: 0.875rem;
 }
+/* The resize grip is drawn at the textarea's square corner. Insetting the textarea by
+   r(1 - 1/sqrt 2) brings that corner inside the rounded frame. */
+:root [data-slot="textarea-control"] {
+  padding-block-end: calc(var(--radius-field-multiline) * 0.293);
+  padding-inline-end: calc(var(--radius-field-multiline) * 0.293);
+}
 :root [data-slot="popover-popup"] {
   border-radius: var(--radius-popup);
 }
