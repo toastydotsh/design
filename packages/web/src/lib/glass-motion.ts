@@ -26,6 +26,7 @@ export const LIT_SURFACES = [
   '[data-slot="input-group"]',
   '[data-slot="select-trigger"]',
   '[data-slot="select-button"]',
+  '[data-slot="checkbox"]',
   ':is([data-slot="input-control"], [data-slot="textarea-control"]):not([data-slot="input-group"] *)',
 ].join(", ");
 
@@ -42,6 +43,7 @@ function proximity(distance: number): number {
 const GLINT = [
   '[data-slot="button"]:not([data-variant="link"], [data-variant="ghost"])',
   '[data-slot="toggle"]',
+  '[data-slot="checkbox"]',
 ].join(", ");
 
 /** Controls that can be pulled. Items inside segmented tracks stay put. */
@@ -186,6 +188,13 @@ export function startGlassMotion(root: Document = document): () => void {
   let glinting: HTMLElement | null = null;
   let pull: Pull | null = null;
   const stopLight = startLight(root);
+  // Entrance animations, such as a checkbox's mark drawing in, wait for the first
+  // interaction so content already on the page does not animate on load.
+  const markInteracted = () => {
+    root.documentElement.dataset.glassInteracted = "";
+  };
+  root.addEventListener("pointerdown", markInteracted, { once: true, passive: true });
+  root.addEventListener("keydown", markInteracted, { once: true, passive: true });
 
   const onPointerMove = (event: PointerEvent) => {
     if (pull && event.pointerId === pull.pointerId) {
@@ -258,6 +267,8 @@ export function startGlassMotion(root: Document = document): () => void {
 
   return () => {
     stopLight();
+    root.removeEventListener("pointerdown", markInteracted);
+    root.removeEventListener("keydown", markInteracted);
     root.removeEventListener("pointermove", onPointerMove);
     root.removeEventListener("pointerout", onPointerLeave);
     root.removeEventListener("pointerdown", onPointerDown);

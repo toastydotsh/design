@@ -72,8 +72,10 @@ applyTheme(DEFAULT_THEME);
   `@cocodes/design-web/lib/glass-motion`). The pointer is a light source: glass
   surfaces and fields within about 280px light the rim facing it. A glint follows
   the pointer across a control, buttons swell on hover and press, and a held
-  button can be pulled a few pixels before springing back. Reduced motion keeps
-  the light and glint but drops the swell and pull.
+  button can be pulled a few pixels before springing back. Checkboxes are tinted
+  glass that pops in while the mark draws itself; only checks made after the first
+  interaction animate. Reduced motion keeps the light and glint but drops the
+  swell, pull and entrance animations.
 - Selection moves instead of fading: segmented tabs, toggle groups and the
   highlight in menus and selects slide one shared fill to the new item.
 - Use the original logo SVGs. Do not recreate the wordmark in live text.

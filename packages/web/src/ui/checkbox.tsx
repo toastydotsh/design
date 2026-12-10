@@ -36,7 +36,7 @@ export function Checkbox({
                 width="24"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path d="M5.252 12h13.496" />
+                <path data-slot="checkbox-mark" pathLength="1" d="M5.252 12h13.496" />
               </svg>
             ) : (
               <svg
@@ -52,7 +52,11 @@ export function Checkbox({
                 width="24"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path d="M5.252 12.7 10.2 18.63 18.748 5.37" />
+                <path
+                  data-slot="checkbox-mark"
+                  pathLength="1"
+                  d="M5.252 12.7 10.2 18.63 18.748 5.37"
+                />
               </svg>
             )}
           </span>
