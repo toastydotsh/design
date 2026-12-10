@@ -163,11 +163,8 @@
       [data-slot="button"][data-variant="secondary"]
     ):not(:disabled, [data-disabled], [aria-pressed="true"]):hover,
   [data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):hover,
-  [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover {
-    background: var(--control-hover);
-    color: var(--control-hover-text);
-  }
-  /* Inside a segmented track a fill would read as a second selection. */
+  /* Tabs and segmented items brighten their text; a fill would read as a selection. */
+  [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover,
   [data-slot="tabs-list"][data-variant="default"]
     > [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover,
   [data-slot="toggle-group"][data-variant="default"]
@@ -185,7 +182,6 @@
   :is(
       [data-slot="button"][aria-pressed="true"],
       [data-slot="toggle"][data-pressed],
-      [data-slot="tabs-tab"][data-active],
       .segmented-control-item[data-checked],
       .segmented-control-item[data-pressed],
       .segmented-control-item[aria-current="page"]
@@ -220,11 +216,11 @@
     [data-slot="button"][data-variant="outline"],
     [data-slot="button"][data-variant="secondary"]
   ):not(:disabled, [data-disabled], [aria-pressed="true"]):is(:active, [data-pressed]),
-[data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):active,
-[data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active {
+[data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):active {
   background: var(--control-hover);
   color: var(--control-hover-text);
 }
+[data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active,
 [data-slot="tabs-list"][data-variant="default"]
   > [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active,
 [data-slot="toggle-group"][data-variant="default"]
@@ -529,9 +525,6 @@
 [data-slot="tabs-list"] {
   max-inline-size: 100%;
 }
-[data-slot="tabs-tab"][data-active] {
-  background: var(--hover);
-}
 /* One opaque selected surface for navigation and segmented controls. */
 :is(
   .nav-link[aria-current="page"],
@@ -559,15 +552,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Segmented tabs paint the selected fill on the sliding indicator, not on the tab. */
+/* Tabs never fill. Segmented tabs paint the selection on the sliding indicator. */
 [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-tab"][data-active] {
-  background: transparent;
   color: var(--selected-text);
 }
 @media (hover: hover) {
   [data-slot="tabs-list"][data-variant="default"]
     > [data-slot="tabs-tab"][data-active]:not(:disabled, [data-disabled]):hover {
-    background: transparent;
     color: var(--selected-hover-text);
   }
   [data-slot="tabs-list"][data-variant="default"]:has(
