@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import { BUILTIN_THEMES, DEFAULT_DARK_THEME, DEFAULT_THEME } from "@cocodes/tokens";
+import { BUILTIN_THEMES, DEFAULT_THEME } from "@cocodes/tokens";
 import { applyTheme } from "@cocodes/design-web/lib/theme";
 import {
   Select,
@@ -14,23 +14,15 @@ import { TooltipProvider } from "@cocodes/design-web/ui/tooltip";
 import { Components, componentSections } from "./components";
 import { Foundations, foundationSections } from "./foundations";
 import type { SectionLink } from "./section";
-
-const THEME_KEY = "design-system-theme";
-
-function initialThemeName(): string {
-  const saved = localStorage.getItem(THEME_KEY);
-  if (saved && BUILTIN_THEMES.some((theme) => theme.name === saved)) return saved;
-  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
-  return (prefersDark ? DEFAULT_DARK_THEME : DEFAULT_THEME).name;
-}
+import { findTheme, savedTheme, saveTheme } from "./site-theme";
 
 export function App() {
-  const [themeName, setThemeName] = useState(initialThemeName);
-  const theme = BUILTIN_THEMES.find((item) => item.name === themeName) ?? DEFAULT_THEME;
+  const [themeName, setThemeName] = useState(() => savedTheme().name);
+  const theme = findTheme(themeName) ?? DEFAULT_THEME;
 
   useLayoutEffect(() => {
     applyTheme(theme);
-    localStorage.setItem(THEME_KEY, theme.name);
+    saveTheme(theme);
   }, [theme]);
 
   return (
