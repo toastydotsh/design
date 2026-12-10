@@ -57,11 +57,12 @@ function usePressedItemBox(
       childList: true,
       subtree: true,
     });
-    const resizes = new ResizeObserver(measure);
-    resizes.observe(element);
+    // Environments without ResizeObserver still track selection changes, just not resizes.
+    const resizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    resizes?.observe(element);
     return () => {
       mutations.disconnect();
-      resizes.disconnect();
+      resizes?.disconnect();
     };
   }, [group, enabled]);
 

@@ -95,6 +95,8 @@ type Pull = { control: HTMLElement; pointerId: number; startX: number; startY: n
  * mount (including portalled menus); only visible ones are updated, once per frame.
  */
 function startLight(root: Document): () => void {
+  // Without IntersectionObserver (test DOMs, old engines) the light rests at the top.
+  if (typeof IntersectionObserver === "undefined") return () => {};
   const visible = new Set<HTMLElement>();
   const tracked = new Set<HTMLElement>();
   let pointer: { x: number; y: number } | null = null;

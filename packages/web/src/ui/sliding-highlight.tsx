@@ -95,12 +95,13 @@ export function SlidingHighlight({ rows }: { rows: string }): React.ReactElement
       childList: true,
       subtree: true,
     });
-    const resizes = new ResizeObserver(measure);
-    resizes.observe(container);
+    // Environments without ResizeObserver still track highlight changes, just not resizes.
+    const resizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    resizes?.observe(container);
     return () => {
       clearTimeout(hideTimer);
       mutations.disconnect();
-      resizes.disconnect();
+      resizes?.disconnect();
     };
   }, [rows]);
 
