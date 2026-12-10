@@ -54,8 +54,7 @@ applyTheme(DEFAULT_THEME);
   the identity colors. Small text and button foregrounds use contrast-corrected
   roles from `themeTokens`, because the exact violet does not reach 4.5:1.
 - Geologica is the interface family: Medium for body text, SemiBold for controls
-  and subheadings. Parafina Black S is for short uppercase display headings at
-  40px or larger.
+  and subheadings. DM Sans Bold sets sentence-case display headings.
 - Fields and panes are flat. Filled buttons lift slightly with
   `--shadow-control` and settle when pressed or disabled. Cards use
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
@@ -64,6 +63,7 @@ applyTheme(DEFAULT_THEME);
 
 ## Fonts
 
-Geologica is distributed under the SIL Open Font License; see
-`packages/web/assets/fonts/geologica/OFL.txt`. Parafina Black S comes from the
-brand handoff.
+Geologica and DM Sans are distributed under the SIL Open Font License; see
+`OFL.txt` in each folder under `packages/web/assets/fonts`. The DM Sans files are
+the variable (weight and optical size) Latin and Latin Extended subsets from
+Fontsource 5.3.1.

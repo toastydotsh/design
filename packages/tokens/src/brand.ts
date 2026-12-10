@@ -7,15 +7,15 @@ export const brandColors = {
 
 export const fontFamilies = {
   sans: '"Geologica", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  display: '"Parafina", "Geologica", system-ui, sans-serif',
+  display: '"DM Sans", "Geologica", system-ui, sans-serif',
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 } as const;
 
-/** Geologica Medium for body text and SemiBold for controls. Parafina is display only. */
+/** Geologica Medium for body and SemiBold for controls. DM Sans Bold for display headings. */
 export const fontWeights = {
   body: 500,
   control: 600,
-  display: 900,
+  display: 700,
 } as const;
 
 export const radii = {
