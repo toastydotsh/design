@@ -52,9 +52,15 @@ export function TabsList({
       {...props}
     >
       <TabsListContext.Provider value={size}>{children}</TabsListContext.Provider>
-      {variant === "underline" && (
+      {variant === "underline" ? (
         <TabsPrimitive.Indicator
-          className="absolute bottom-0 left-0 z-10 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) bg-primary transition-[width,translate] duration-200 ease-in-out data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:translate-y-px data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:-translate-x-px"
+          className="absolute bottom-0 left-0 z-10 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) bg-primary transition-[width,translate] data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:translate-y-px data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:-translate-x-px"
+          data-slot="tab-indicator"
+        />
+      ) : (
+        // The selected fill slides between tabs instead of fading per tab.
+        <TabsPrimitive.Indicator
+          className="absolute top-0 left-0 -z-10 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md bg-[var(--selected-fill)] transition-[width,height,translate,background-color]"
           data-slot="tab-indicator"
         />
       )}
