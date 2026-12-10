@@ -17,6 +17,7 @@ export const foundationSections: SectionLink[] = [
   { id: "typography", title: "Typography" },
   { id: "color-roles", title: "Color roles" },
   { id: "radii", title: "Radii" },
+  { id: "elevation", title: "Elevation" },
   { id: "themes", title: "Themes" },
 ];
 
@@ -41,6 +42,13 @@ const semanticRoles = [
   ["--theme-success", "Success"],
   ["--theme-warning", "Warning"],
   ["--agent-contribution", "Agent"],
+] as const;
+
+const elevations = [
+  { name: "Fields and panes", token: "none" },
+  { name: "Buttons", token: "--shadow-control" },
+  { name: "Cards", token: "--shadow-card" },
+  { name: "Overlays", token: "--shadow-overlay" },
 ] as const;
 
 export function Foundations({ theme }: { theme: Base16Theme }) {
@@ -117,6 +125,21 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
       </Section>
 
       <Section {...foundationSections[4]!}>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {elevations.map((level) => (
+            <div key={level.token} className="space-y-3">
+              <div
+                className="h-24 rounded-xl bg-[var(--panel)]"
+                style={{ boxShadow: level.token === "none" ? "none" : `var(${level.token})` }}
+              />
+              <p className="text-sm font-semibold">{level.name}</p>
+              <p className="font-mono text-xs text-[var(--text-dim)]">{level.token}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section {...foundationSections[5]!}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {BUILTIN_THEMES.map((item) => (
             <ThemeCard key={item.name} theme={item} />

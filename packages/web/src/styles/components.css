@@ -278,7 +278,7 @@
   }
 }
 
-/* D46: flat controls; elevation is reserved for overlays. Preserve focus rings. */
+/* Fields and selects stay flat. Button elevation is set below. Preserve focus rings. */
 :is([data-slot="button"], [data-slot="select-trigger"], [data-slot="select-button"]) {
   --tw-shadow: 0 0 #0000;
   --tw-inset-shadow: 0 0 #0000;
@@ -406,6 +406,12 @@
   box-shadow: var(--shadow-overlay);
 }
 
+/* Cards sit one step above the page. A framed card shares its frame's elevation. */
+[data-slot="card-frame"],
+[data-slot="card"]:not([data-slot="card-frame"] > *) {
+  box-shadow: var(--shadow-card);
+}
+
 /* Shared selects follow the product's themed, quiet controls, including portals. */
 :is([data-slot="select-trigger"], [data-slot="select-button"]) {
   border-radius: 6px;
@@ -441,9 +447,18 @@
 [data-slot="button"] {
   border-radius: 4px;
   font-weight: 600;
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000);
-  transition-property: background-color, color;
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--button-elevation, 0 0 #0000);
+  transition-property: background-color, color, box-shadow;
   transition-duration: 120ms;
+}
+/* Filled buttons lift slightly and settle when pressed or unavailable. */
+[data-slot="button"]:not([data-variant="ghost"], [data-variant="link"]) {
+  --button-elevation: var(--shadow-control);
+}
+[data-slot="button"]:is(:disabled, :active, [data-pressed], [aria-pressed="true"]) {
+  --button-elevation: 0 0 #0000;
 }
 [data-slot="button"]::before {
   border-radius: inherit;

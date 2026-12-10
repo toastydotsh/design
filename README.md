@@ -56,7 +56,9 @@ applyTheme(DEFAULT_THEME);
 - Geologica is the interface family: Medium for body text, SemiBold for controls
   and subheadings. Parafina Black S is for short uppercase display headings at
   40px or larger.
-- Controls are flat. Elevation is reserved for overlays. Focus outlines,
+- Fields and panes are flat. Filled buttons lift slightly with
+  `--shadow-control` and settle when pressed or disabled. Cards use
+  `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
   selection and validation cues stay visible in every theme and in forced colors.
 - Use the original logo and motif SVGs. Do not recreate the wordmark in live text.
 
