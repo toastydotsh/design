@@ -1,0 +1,67 @@
+# co.codes design system
+
+Shared design tokens and components for co.codes products. Web is the first
+platform; iOS, Android and other targets will consume the same tokens.
+
+## Layout
+
+| Path              | Package                | Contents                                                          |
+| ----------------- | ---------------------- | ----------------------------------------------------------------- |
+| `packages/tokens` | `@cocodes/tokens`      | Brand colors, type, radii, Base16 themes and semantic roles       |
+| `packages/web`    | `@cocodes/design-web`  | React components on Base UI, Tailwind CSS v4 styles, fonts, logos |
+| `apps/site`       | `@cocodes/design-site` | Showcase site that renders every foundation and component         |
+
+## Run locally
+
+Requires [Bun](https://bun.sh).
+
+```sh
+bun install
+bun run dev
+```
+
+The site opens at http://127.0.0.1:5180. Set `PORT` to change it. Use the theme
+picker in the sidebar to check components against every built-in palette.
+
+## Checks
+
+```sh
+bun run typecheck
+bun run format:check
+bun run build
+```
+
+## Using the web package
+
+Import the stylesheet once from a Tailwind CSS v4 entry, then import components
+by path:
+
+```css
+@import "@cocodes/design-web/styles.css";
+```
+
+```tsx
+import { Button } from "@cocodes/design-web/ui/button";
+import { applyTheme } from "@cocodes/design-web/lib/theme";
+import { DEFAULT_THEME } from "@cocodes/tokens";
+
+applyTheme(DEFAULT_THEME);
+```
+
+## Principles
+
+- Electric Violet `#8758ff`, Eerie Black `#181818` and White Smoke `#f2f2f2` are
+  the identity colors. Small text and button foregrounds use contrast-corrected
+  roles from `themeTokens`, because the exact violet does not reach 4.5:1.
+- Geologica is the interface family: Medium for body text, SemiBold for controls
+  and subheadings. Parafina Black S is for short uppercase display headings at
+  40px or larger.
+- Controls are flat. Elevation is reserved for overlays. Focus outlines,
+  selection and validation cues stay visible in every theme and in forced colors.
+- Use the original logo and motif SVGs. Do not recreate the wordmark in live text.
+
+## Fonts
+
+Geologica is distributed under the SIL Open Font License; see
+`packages/web/assets/fonts/geologica/OFL.txt`. Parafina Black S comes from the
+brand handoff.

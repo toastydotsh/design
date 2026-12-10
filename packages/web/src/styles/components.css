@@ -1,0 +1,538 @@
+/* Borderless fields remain distinct from page, panel and nested control surfaces. */
+:is(
+  [data-slot="input-control"],
+  [data-slot="textarea-control"],
+  [data-slot="input-group"],
+  [data-slot="select-trigger"],
+  [data-slot="select-button"],
+  select
+) {
+  --control-shadow: 0 0 #0000;
+  background-color: var(--field-surface);
+  color: var(--field-text);
+  box-shadow: var(--control-shadow);
+}
+:is([data-slot="input-group"], [data-slot="autocomplete-input-group"]) {
+  --theme-foreground: var(--field-text);
+  --theme-muted-foreground: var(--field-muted);
+}
+[data-slot="command-search"] {
+  --field-text: var(--text);
+  --field-muted: var(--text-dim);
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="autocomplete-input"]) {
+  color: var(--field-text);
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="autocomplete-input"])::placeholder,
+[data-slot="select-value"][data-placeholder] {
+  color: var(--field-muted);
+}
+:is([data-slot="input-control"], [data-slot="textarea-control"], [data-slot="input-group"]):has(
+  :focus-visible
+),
+[data-slot="select-trigger"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[data-slot="select-button"]:focus-visible,
+[data-slot="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:is([data-slot="input-control"], [data-slot="textarea-control"], [data-slot="input-group"]):has(
+  [aria-invalid="true"]
+),
+:is([data-slot="select-trigger"], [data-slot="select-button"])[aria-invalid="true"] {
+  --control-boundary: var(--theme-destructive);
+  --control-shadow: 0 0 0 1px var(--control-boundary);
+}
+[data-slot="checkbox"]:not([data-checked]) {
+  background: var(--field-surface);
+  color: var(--field-text);
+  /* An unchecked box still needs a visible boundary when field fills are quiet. */
+  box-shadow: inset 0 0 0 1px var(--theme-input);
+}
+[data-slot="checkbox"][aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--theme-destructive);
+}
+
+/* Unavailable controls stay readable; only their interaction and emphasis change. */
+:is(
+  [data-slot="button"],
+  [data-slot="toggle"],
+  [data-slot="tabs-tab"],
+  [data-slot="select-trigger"],
+  [data-slot="select-button"],
+  select,
+  [data-slot="checkbox"],
+  [data-slot="field-label"],
+  [data-slot="menu-item"],
+  [data-slot="menu-link-item"],
+  [data-slot="menu-sub-trigger"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"],
+  [data-slot="select-item"],
+  [data-slot="autocomplete-item"],
+  [data-slot="command-item"]
+):is(:disabled, [data-disabled]) {
+  opacity: 1;
+  cursor: not-allowed;
+}
+:is([data-slot="button"], [data-slot="toggle"]):disabled:not([aria-pressed="true"]) {
+  background: var(--theme-muted);
+  color: var(--text-dim);
+}
+:is([data-slot="select-trigger"], [data-slot="select-button"])[data-disabled] {
+  background: var(--field-surface);
+  color: var(--field-muted);
+}
+:is(
+  [data-slot="input-control"],
+  [data-slot="textarea-control"],
+  [data-slot="input-group"],
+  [data-slot="autocomplete-input-group"]
+):has(:disabled) {
+  opacity: 1;
+  cursor: not-allowed;
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="autocomplete-input"]):disabled {
+  color: var(--field-muted);
+  -webkit-text-fill-color: var(--field-muted);
+  cursor: not-allowed;
+}
+[data-slot="button"][data-loading]:disabled {
+  color: transparent;
+}
+[data-slot="button"][data-loading] [data-slot="button-loading-indicator"] {
+  color: var(--text-dim);
+}
+[data-slot="button"][data-loading][aria-pressed="true"] [data-slot="button-loading-indicator"] {
+  color: var(--selected-text);
+}
+
+:is(
+  [data-slot="tabs-list"][data-variant="default"],
+  [data-slot="toggle-group"][data-variant="default"],
+  .segmented-control
+) {
+  background: var(--segmented-surface);
+  color: var(--segmented-text);
+  --agent-contribution: var(--segmented-agent-icon);
+}
+[data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-tab"]:not([data-active]),
+[data-slot="toggle-group"][data-variant="default"] > [data-slot="toggle"]:not([data-pressed]),
+.segmented-control
+  > .segmented-control-item:not([data-checked], [data-pressed], [aria-current="page"]) {
+  color: var(--segmented-text);
+}
+
+/* A highlighted item needs a visible fill as well as readable text. */
+:is(
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"],
+    [data-slot="menu-sub-trigger"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="select-item"],
+    [data-slot="autocomplete-item"],
+    [data-slot="command-item"]
+  )[data-highlighted]:not([data-disabled]) {
+  background: var(--control-hover);
+  color: var(--control-hover-text);
+}
+:is(
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"],
+    [data-slot="command-item"]
+  )[data-highlighted]
+  :is([data-slot="menu-shortcut"], [data-slot="command-shortcut"]) {
+  color: inherit;
+}
+:is(
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"]
+  )[data-highlighted][data-variant="destructive"]:not([data-disabled]) {
+  background: var(--theme-destructive);
+  color: var(--theme-destructive-foreground);
+}
+
+@media (hover: hover) {
+  :is(
+      [data-slot="button"][data-variant="ghost"],
+      [data-slot="button"][data-variant="outline"],
+      [data-slot="button"][data-variant="secondary"]
+    ):not(:disabled, [data-disabled], [aria-pressed="true"]):hover,
+  [data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):hover,
+  [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover,
+  [data-slot="tabs-list"][data-variant="default"]
+    > [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover,
+  [data-slot="toggle-group"][data-variant="default"]
+    > [data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):hover,
+  .segmented-control-item:not(
+      :disabled,
+      [data-disabled],
+      [data-checked],
+      [data-pressed],
+      [aria-current="page"]
+    ):hover {
+    background: var(--control-hover);
+    color: var(--control-hover-text);
+  }
+  :is(
+      [data-slot="button"][aria-pressed="true"],
+      [data-slot="toggle"][data-pressed],
+      [data-slot="tabs-tab"][data-active],
+      .segmented-control-item[data-checked],
+      .segmented-control-item[data-pressed],
+      .segmented-control-item[aria-current="page"]
+    ):not(:disabled, [data-disabled]):hover {
+    background: var(--selected-hover);
+    color: var(--selected-hover-text);
+  }
+  :is([data-slot="tabs-tab"], [data-slot="toggle"], .segmented-control-item):not(
+      :disabled,
+      [data-disabled]
+    ):hover
+    svg {
+    color: inherit;
+    stroke: currentColor;
+  }
+  :is([data-slot="select-trigger"], [data-slot="select-button"], select):not(
+      :disabled,
+      [data-disabled]
+    ):hover {
+    background: var(--field-hover);
+  }
+  [data-slot="button"][data-variant="destructive-outline"]:not(
+      :disabled,
+      [aria-pressed="true"]
+    ):hover {
+    background: var(--theme-destructive);
+    color: var(--theme-destructive-foreground);
+  }
+}
+:is(
+    [data-slot="button"][data-variant="ghost"],
+    [data-slot="button"][data-variant="outline"],
+    [data-slot="button"][data-variant="secondary"]
+  ):not(:disabled, [data-disabled], [aria-pressed="true"]):is(:active, [data-pressed]),
+[data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):active,
+[data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active,
+[data-slot="tabs-list"][data-variant="default"]
+  > [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active,
+[data-slot="toggle-group"][data-variant="default"]
+  > [data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):active {
+  background: var(--control-hover);
+  color: var(--control-hover-text);
+}
+
+@media (forced-colors: active) {
+  :is(
+    [data-slot="button"][aria-pressed="true"],
+    [data-slot="toggle"][data-pressed],
+    [data-slot="tabs-tab"][data-active],
+    label[data-checked]
+  ) {
+    background: Highlight !important;
+    color: HighlightText !important;
+    forced-color-adjust: none;
+  }
+  :is(
+      [data-slot="button"][aria-pressed="true"],
+      [data-slot="toggle"][data-pressed],
+      [data-slot="tabs-tab"][data-active],
+      label[data-checked]
+    )
+    svg {
+    color: HighlightText;
+    stroke: currentColor;
+  }
+  [data-slot="button"][data-loading]:disabled {
+    background: ButtonFace;
+    border-color: ButtonText !important;
+    color: transparent !important;
+    forced-color-adjust: none;
+  }
+  [data-slot="button"][data-loading] [data-slot="button-loading-indicator"] {
+    color: ButtonText;
+  }
+  :is(
+    [data-slot="input-control"],
+    [data-slot="textarea-control"],
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="select-button"],
+    [data-slot="checkbox"]
+  ) {
+    border-color: ButtonText !important;
+  }
+  :is([data-slot="input-control"], [data-slot="textarea-control"], [data-slot="input-group"]):has(
+    :focus-visible
+  ),
+  :is(
+    [data-slot="select-trigger"],
+    [data-slot="select-button"],
+    [data-slot="checkbox"]
+  ):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* D46: flat controls; elevation is reserved for overlays. Preserve focus rings. */
+:is([data-slot="button"], [data-slot="select-trigger"], [data-slot="select-button"]) {
+  --tw-shadow: 0 0 #0000;
+  --tw-inset-shadow: 0 0 #0000;
+  box-shadow:
+    var(--control-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+:is([data-slot="button"], [data-slot="select-trigger"], [data-slot="select-button"])::before {
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="button"], [data-slot="select-trigger"], [data-slot="select-button"]) {
+    transition: none;
+  }
+}
+
+/* Third-party command primitives need global data-slot selectors. */
+[data-slot="command-dialog-popup"] {
+  background-color: var(--panel) !important;
+  backdrop-filter: blur(18px) saturate(1.08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  border-color: var(--border-strong);
+  border-radius: 10px;
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.55),
+    0 0 0 1px var(--border),
+    0 0 40px color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+[data-slot="command-dialog-popup"]::before {
+  display: none;
+}
+
+[data-slot="command-dialog-viewport"] {
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
+}
+
+[data-slot="command-group-label"] {
+  display: block;
+  padding: 0.75rem 0.75rem 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+[data-slot="command-group"] [data-slot="command-item"] {
+  margin: 0;
+  font-size: 0.84rem;
+}
+[data-slot="command-group"] [data-slot="command-item"][data-highlighted] {
+  background: var(--control-hover);
+  color: var(--control-hover-text);
+  box-shadow: none;
+}
+[data-slot="command-list"] {
+  padding: 0.5rem 0.5rem 0.75rem;
+}
+
+[data-slot="command-empty"] {
+  padding: 1rem 1.25rem 1.25rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--theme-muted-foreground);
+}
+[data-slot="command-dialog-popup"] [data-slot="autocomplete-input-group"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: calc(var(--spacing) * 4);
+}
+/* The icon and text are one control. Keep its focus perimeter on the group
+   rather than stacking the generic input outline and inset underline. */
+[data-slot="command-dialog-popup"] [data-slot="autocomplete-input-group"]:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+[data-slot="command-dialog-popup"]
+  [data-slot="autocomplete-input-group"]
+  [data-slot="input-control"] {
+  outline: none;
+  box-shadow: none;
+}
+[data-slot="command-dialog-popup"] input[data-slot="autocomplete-input"]:focus-visible {
+  outline: none !important;
+}
+@media (forced-colors: active) {
+  [data-slot="command-dialog-popup"]
+    [data-slot="autocomplete-input-group"]:has(input:focus-visible) {
+    outline-color: Highlight;
+  }
+}
+[data-slot="command-dialog-popup"] [data-slot="autocomplete-start-addon"] {
+  position: static !important;
+  opacity: 1;
+  padding: 0 !important;
+  pointer-events: auto;
+  flex: none;
+}
+[data-slot="command-dialog-popup"] [data-slot="autocomplete-input"] {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0 !important;
+  min-block-size: 3rem;
+}
+@media (max-height: 26rem) {
+  [data-slot="command-dialog-viewport"] {
+    padding-block: 0.75rem;
+  }
+  [data-slot="command-dialog-popup"] [aria-label="Command palette scope"] {
+    padding-block: 0.5rem 0;
+  }
+  [data-slot="command-search"] {
+    padding-block: 0.5rem;
+  }
+}
+
+[data-slot="dialog-popup"],
+[data-slot="alert-dialog-popup"],
+[data-slot="command-dialog-popup"],
+[data-slot="popover-popup"],
+[data-slot="menu-popup"],
+[data-slot="menu-sub-content"],
+[data-slot="select-surface"],
+[data-slot="autocomplete-surface"],
+[data-slot="tooltip-popup"] {
+  box-shadow: var(--shadow-overlay);
+}
+
+/* Shared selects follow the product's themed, quiet controls, including portals. */
+:is([data-slot="select-trigger"], [data-slot="select-button"]) {
+  border-radius: 6px;
+  background: var(--field-surface);
+  border-color: var(--border);
+}
+[data-slot="select-list"] {
+  overscroll-behavior: contain;
+}
+/* Dropdown rows fill the surface, including grouped and linked options (D46). */
+:is(
+  [data-slot="menu-item"],
+  [data-slot="menu-link-item"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"],
+  [data-slot="menu-sub-trigger"],
+  [data-slot="select-item"],
+  [data-slot="autocomplete-item"]
+) {
+  inline-size: 100%;
+}
+[data-slot="select-item"] {
+  min-block-size: 2.5rem;
+}
+@media (pointer: coarse) {
+  [data-slot="select-item"] {
+    min-block-size: 2.75rem;
+  }
+}
+
+/* Intentional Coss density and surface overrides. Solid surfaces use the pairs
+   already contrast-corrected by @cocodes/themes, including custom palettes. */
+[data-slot="button"] {
+  border-radius: 4px;
+  font-weight: 600;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000);
+  transition-property: background-color, color;
+  transition-duration: 120ms;
+}
+[data-slot="button"]::before {
+  border-radius: inherit;
+  box-shadow: none;
+}
+[data-slot="button"][data-variant="default"] {
+  background: var(--theme-primary);
+  border-color: transparent;
+}
+@media (hover: hover) {
+  [data-slot="button"][data-variant="default"]:not(:disabled):not([aria-pressed="true"]):hover {
+    background: var(--theme-primary-hover);
+  }
+  [data-slot="button"][data-variant="outline"]:not(:disabled):not([aria-pressed="true"]):hover {
+    background: var(--control-hover);
+    color: var(--control-hover-text);
+  }
+  [data-slot="button"][data-variant="destructive-outline"]:not(:disabled):not(
+      [aria-pressed="true"]
+    ):hover {
+    background: var(--theme-destructive);
+    color: var(--theme-destructive-foreground);
+  }
+}
+[data-slot="button"][data-variant="default"]:not(:disabled):not([aria-pressed="true"]):active {
+  background: var(--theme-primary-hover);
+}
+[data-slot="button"][data-variant="outline"]:not(:disabled):not([aria-pressed="true"]):active {
+  background: var(--control-hover);
+  color: var(--control-hover-text);
+}
+[data-slot="button"][data-variant="destructive-outline"]:not(:disabled):not(
+    [aria-pressed="true"]
+  ):active {
+  background: var(--theme-destructive);
+  color: var(--theme-destructive-foreground);
+}
+[data-slot="button"][data-variant="outline"] {
+  background: var(--control-surface);
+  color: var(--control-surface-text);
+  border-color: var(--border-strong);
+}
+[data-slot="button"][data-variant="destructive-outline"]:not([aria-pressed="true"]) {
+  background: var(--theme-muted);
+}
+[data-slot="button"][data-variant="outline"][data-pressed] {
+  background: var(--control-hover);
+  color: var(--control-hover-text);
+}
+[data-slot="button"][aria-pressed="true"] {
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000);
+}
+:is([data-slot="input-control"], [data-slot="textarea-control"]) {
+  border: 1px solid var(--theme-input);
+  box-shadow: none;
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="autocomplete-input"])::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+[data-slot="tabs-list"] {
+  max-inline-size: 100%;
+}
+[data-slot="tabs-tab"][data-active] {
+  background: var(--hover);
+}
+/* One opaque selected surface for navigation and segmented controls. */
+:is(
+  .nav-link[aria-current="page"],
+  [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-tab"][data-active],
+  [data-slot="button"][aria-pressed="true"],
+  [data-slot="toggle"][data-pressed]
+) {
+  background: var(--selected-fill);
+  color: var(--selected-text);
+}
+[data-slot="tabs-tab"] {
+  min-block-size: 2.5rem;
+}
+[data-slot="tab-indicator"] {
+  transition-duration: 120ms;
+}
+[data-slot="empty-title"] {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+[data-slot="empty-description"] {
+  line-height: 1.6;
+}
+[data-slot="badge"] {
+  font-variant-numeric: tabular-nums;
+}
