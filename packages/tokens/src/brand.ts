@@ -7,11 +7,11 @@ export const brandColors = {
 
 export const fontFamilies = {
   sans: '"Geologica", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-  display: '"DM Sans", "Geologica", system-ui, sans-serif',
+  display: '"Manrope", "Geologica", system-ui, sans-serif',
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 } as const;
 
-/** Geologica Medium for body and SemiBold for controls. DM Sans Bold for display headings. */
+/** Geologica Medium for body and SemiBold for controls. Manrope Bold for display headings. */
 export const fontWeights = {
   body: 500,
   control: 600,

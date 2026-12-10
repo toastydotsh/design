@@ -54,7 +54,7 @@ applyTheme(DEFAULT_THEME);
   the identity colors. Small text and button foregrounds use contrast-corrected
   roles from `themeTokens`, because the exact violet does not reach 4.5:1.
 - Geologica is the interface family: Medium for body text, SemiBold for controls
-  and subheadings. DM Sans Bold sets sentence-case display headings.
+  and subheadings. Manrope Bold sets sentence-case display headings.
 - Fields and panes are flat. Filled buttons lift slightly with
   `--shadow-control` and settle when pressed or disabled. Cards use
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
@@ -63,7 +63,6 @@ applyTheme(DEFAULT_THEME);
 
 ## Fonts
 
-Geologica and DM Sans are distributed under the SIL Open Font License; see
-`OFL.txt` in each folder under `packages/web/assets/fonts`. The DM Sans files are
-the variable (weight and optical size) Latin and Latin Extended subsets from
-Fontsource 5.3.1.
+Geologica and Manrope are distributed under the SIL Open Font License; see
+`OFL.txt` in each folder under `packages/web/assets/fonts`. The Manrope files are
+the variable Latin and Latin Extended subsets from Fontsource 5.3.2.

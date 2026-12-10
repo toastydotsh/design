@@ -77,7 +77,7 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
       </Section>
 
       <Section {...foundationSections[1]!}>
-        <Example label="Display, DM Sans Bold">
+        <Example label="Display, Manrope Bold">
           <p className="display-heading text-[3.5rem]">Ship together</p>
         </Example>
         <Example label="Interface, Geologica">
