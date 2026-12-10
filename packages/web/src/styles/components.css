@@ -623,3 +623,27 @@
   )[data-highlighted] {
   background: transparent;
 }
+
+/* Comes after the segmented and tab text colors it overrides. */
+/* Items with no fill of their own show they are unavailable through dimmer text. */
+:root
+  :is(
+    [data-slot="tabs-tab"],
+    [data-slot="toggle-group"] > [data-slot="toggle"],
+    .segmented-control-item,
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"],
+    [data-slot="menu-sub-trigger"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="select-item"],
+    [data-slot="autocomplete-item"],
+    [data-slot="command-item"]
+  ):is(:disabled, [data-disabled]) {
+  color: var(--text-disabled);
+}
+/* A label around an unavailable checkbox dims with it. */
+[data-slot="label"]:has([data-slot="checkbox"][data-disabled]) {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}

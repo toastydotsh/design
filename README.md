@@ -76,6 +76,9 @@ applyTheme(DEFAULT_THEME);
   glass that pops in while the mark draws itself; only checks made after the first
   interaction animate. Reduced motion keeps the light and glint but drops the
   swell, pull and entrance animations.
+- Unavailable items keep full opacity but use the `--text-disabled` theme role, so
+  a disabled tab, row or option reads differently from an available one. Disabled
+  checkboxes are hollow, and their labels dim with them.
 - Selection moves instead of fading: segmented tabs, toggle groups and the
   highlight in menus and selects slide one shared fill to the new item.
 - Use the original logo SVGs. Do not recreate the wordmark in live text.

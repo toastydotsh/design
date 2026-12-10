@@ -415,6 +415,8 @@ export function themeTokens(theme: Base16Theme): Record<string, string> {
     "--panel": panel,
     "--text": text,
     "--text-dim": dim,
+    // Unavailable items: clearly dimmer than secondary text, still legible.
+    "--text-disabled": mix(dim, bg, 0.45),
     "--accent": accent,
     "--selected-fill": selectedFill,
     "--selected-text": readable(bg, [selectedFill], 7),

@@ -176,6 +176,20 @@
     stroke-dashoffset: 0;
   }
 }
+/* Unavailable checkboxes are hollow: no fill, no glass, a faint boundary. */
+:root [data-slot="checkbox"][data-disabled] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-input) 45%, transparent);
+}
+:root [data-slot="checkbox"][data-disabled] [data-slot="checkbox-indicator"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-input) 45%, transparent);
+  color: var(--text-disabled);
+}
+:root [data-slot="checkbox"][data-disabled]::before {
+  display: none;
+}
+
 /* The lit rim covers the border box, so it follows the outer radius. */
 :root [data-slot="checkbox"]::before {
   inset: -1px;
