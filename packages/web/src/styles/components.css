@@ -163,7 +163,11 @@
       [data-slot="button"][data-variant="secondary"]
     ):not(:disabled, [data-disabled], [aria-pressed="true"]):hover,
   [data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):hover,
-  [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover,
+  [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover {
+    background: var(--control-hover);
+    color: var(--control-hover-text);
+  }
+  /* Inside a segmented track a fill would read as a second selection. */
   [data-slot="tabs-list"][data-variant="default"]
     > [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):hover,
   [data-slot="toggle-group"][data-variant="default"]
@@ -175,8 +179,8 @@
       [data-pressed],
       [aria-current="page"]
     ):hover {
-    background: var(--control-hover);
-    color: var(--control-hover-text);
+    background: transparent;
+    color: var(--text);
   }
   :is(
       [data-slot="button"][aria-pressed="true"],
@@ -217,13 +221,16 @@
     [data-slot="button"][data-variant="secondary"]
   ):not(:disabled, [data-disabled], [aria-pressed="true"]):is(:active, [data-pressed]),
 [data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):active,
-[data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active,
+[data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active {
+  background: var(--control-hover);
+  color: var(--control-hover-text);
+}
 [data-slot="tabs-list"][data-variant="default"]
   > [data-slot="tabs-tab"]:not(:disabled, [data-disabled], [data-active]):active,
 [data-slot="toggle-group"][data-variant="default"]
   > [data-slot="toggle"]:not(:disabled, [data-disabled], [data-pressed]):active {
-  background: var(--control-hover);
-  color: var(--control-hover-text);
+  background: transparent;
+  color: var(--text);
 }
 
 @media (forced-colors: active) {
