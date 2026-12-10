@@ -4,6 +4,15 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { ChevronRightIcon } from "lucide-react";
 import type * as React from "react";
 import { cn } from "../lib/utils";
+import { SlidingHighlight } from "./sliding-highlight";
+
+const MENU_ROWS = [
+  '[data-slot="menu-item"]',
+  '[data-slot="menu-link-item"]',
+  '[data-slot="menu-sub-trigger"]',
+  '[data-slot="menu-checkbox-item"]',
+  '[data-slot="menu-radio-item"]',
+].join(", ");
 
 export const MenuCreateHandle: typeof MenuPrimitive.createHandle = MenuPrimitive.createHandle;
 
@@ -60,7 +69,11 @@ export function MenuPopup({
           data-slot="menu-popup"
           {...props}
         >
-          <div className="max-h-[calc(var(--available-height)-2px)] min-w-0 w-full scroll-p-1.5 overflow-y-auto p-1.5">
+          <div
+            className="relative isolate max-h-[calc(var(--available-height)-2px)] min-w-0 w-full scroll-p-1.5 overflow-y-auto p-1.5"
+            data-slot="menu-viewport"
+          >
+            <SlidingHighlight rows={MENU_ROWS} />
             {children}
           </div>
         </MenuPrimitive.Popup>

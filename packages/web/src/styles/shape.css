@@ -96,7 +96,8 @@
     [data-slot="menu-checkbox-item"],
     [data-slot="menu-radio-item"],
     [data-slot="select-item"],
-    [data-slot="autocomplete-item"]
+    [data-slot="autocomplete-item"],
+    [data-slot="sliding-highlight"]
   ) {
   border-radius: max(0px, calc(var(--popup-radius) - var(--popup-inset)));
 }

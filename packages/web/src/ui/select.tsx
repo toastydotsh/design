@@ -7,6 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronDownIcon, ChevronsUpDownIcon, ChevronUpIcon } from "lucide-react";
 import type * as React from "react";
 import { cn } from "../lib/utils";
+import { SlidingHighlight } from "./sliding-highlight";
 
 export const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
@@ -145,9 +146,13 @@ export function SelectPopup({
             data-slot="select-surface"
           >
             <SelectPrimitive.List
-              className={cn("max-h-(--available-height) overflow-y-auto p-1", className)}
+              className={cn(
+                "relative isolate max-h-(--available-height) overflow-y-auto p-1",
+                className,
+              )}
               data-slot="select-list"
             >
+              <SlidingHighlight rows='[data-slot="select-item"]' />
               {children}
             </SelectPrimitive.List>
           </div>

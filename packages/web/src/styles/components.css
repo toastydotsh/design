@@ -537,7 +537,11 @@
 [data-slot="tabs-tab"] {
   min-block-size: 2.5rem;
 }
-:is([data-slot="tab-indicator"], [data-slot="toggle-group-indicator"]) {
+:is(
+  [data-slot="tab-indicator"],
+  [data-slot="toggle-group-indicator"],
+  [data-slot="sliding-highlight"]
+) {
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -586,4 +590,36 @@
     > [data-slot="toggle-group-indicator"] {
     background: var(--selected-hover);
   }
+}
+
+/* Menus and selects slide one highlight between rows instead of filling each row. */
+[data-slot="sliding-highlight"] {
+  background-color: var(--control-hover);
+  opacity: 0;
+  transition-property: translate, width, height, opacity, background-color;
+}
+[data-slot="sliding-highlight"][data-visible] {
+  opacity: 1;
+}
+[data-slot="sliding-highlight"][data-destructive] {
+  background-color: var(--theme-destructive);
+}
+/* Unavailable rows show where the keyboard is with a quieter fill. */
+[data-slot="sliding-highlight"][data-disabled] {
+  background-color: var(--theme-accent);
+}
+/* Appearing after a pause jumps into place and only fades in. */
+[data-slot="sliding-highlight"][data-instant] {
+  transition-property: opacity, background-color;
+}
+:is([data-slot="select-list"], [data-slot="menu-viewport"]):has(> [data-slot="sliding-highlight"])
+  :is(
+    [data-slot="menu-item"],
+    [data-slot="menu-link-item"],
+    [data-slot="menu-sub-trigger"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="select-item"]
+  )[data-highlighted] {
+  background: transparent;
 }
