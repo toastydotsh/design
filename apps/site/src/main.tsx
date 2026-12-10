@@ -1,14 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { applyShape } from "@cocodes/design-web/lib/shape";
 import { applyTheme } from "@cocodes/design-web/lib/theme";
 import { App } from "./app";
-import { savedShape, savedTheme } from "./site-preferences";
+import { savedTheme } from "./site-theme";
 import "./styles.css";
 
-// Theme and shape before first render, so controls don't fade or morph in.
+// Theme before first render, so controls don't fade in from unthemed colors.
 applyTheme(savedTheme());
-applyShape(savedShape());
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

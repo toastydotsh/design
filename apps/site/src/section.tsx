@@ -17,7 +17,7 @@ export function Example({ label, children }: { label: string; children: ReactNod
   return (
     <div className="space-y-3">
       <h3 className="text-sm text-[var(--text-dim)]">{label}</h3>
-      <div className="example-panel rounded-xl bg-[var(--panel)] p-6">{children}</div>
+      <div className="example-panel bg-[var(--panel)] p-6">{children}</div>
     </div>
   );
 }

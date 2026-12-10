@@ -1,6 +1,6 @@
-/* Experimental pill shape. Set data-shape="pill" on the root to enable it; without the
-   attribute every component keeps its default radius. */
-:root[data-shape="pill"] {
+/* Pill shape: controls are full pills, containers use large soft radii. The :root
+   prefix lifts these rules above the radii built into each component. */
+:root {
   --radius-pill: 9999px;
   --radius-field-multiline: 1.25rem;
   --radius-popup: 1.25rem;
@@ -8,7 +8,7 @@
 }
 
 /* Controls become full pills. */
-:root[data-shape="pill"]
+:root
   :is(
     [data-slot="button"],
     [data-slot="toggle"],
@@ -37,19 +37,18 @@
   ) {
   border-radius: var(--radius-pill);
 }
-:root[data-shape="pill"]
-  :is([data-slot="button"], [data-slot="toggle"], [data-slot="input-control"])::before {
+:root :is([data-slot="button"], [data-slot="toggle"], [data-slot="input-control"])::before {
   border-radius: inherit;
 }
 
 /* End caps eat into the text area, so pill fields and buttons get more inline padding. */
-:root[data-shape="pill"] :is([data-slot="input"], [data-slot="select-trigger"]) {
+:root :is([data-slot="input"], [data-slot="select-trigger"]) {
   padding-inline: 0.875rem;
 }
-:root[data-shape="pill"] [data-slot="button"]:not([data-size^="icon"]) {
+:root [data-slot="button"]:not([data-size^="icon"]) {
   padding-inline: 0.875rem;
 }
-:root[data-shape="pill"]
+:root
   :is(
     [data-slot="menu-item"],
     [data-slot="menu-link-item"],
@@ -62,14 +61,14 @@
 }
 
 /* Multiline fields and containers soften instead of becoming pills. */
-:root[data-shape="pill"] [data-slot="textarea-control"],
-:root[data-shape="pill"] [data-slot="textarea-control"]::before {
+:root [data-slot="textarea-control"],
+:root [data-slot="textarea-control"]::before {
   border-radius: var(--radius-field-multiline);
 }
-:root[data-shape="pill"] [data-slot="textarea"] {
+:root [data-slot="textarea"] {
   padding-inline: 0.875rem;
 }
-:root[data-shape="pill"]
+:root
   :is(
     [data-slot="menu-popup"],
     [data-slot="menu-sub-content"],
@@ -80,7 +79,7 @@
   ) {
   border-radius: var(--radius-popup);
 }
-:root[data-shape="pill"]
+:root
   :is(
     [data-slot="dialog-popup"],
     [data-slot="alert-dialog-popup"],
@@ -93,7 +92,7 @@
   border-radius: var(--radius-surface);
 }
 /* Surfaces draw an inner hairline with ::before; it follows the surface radius. */
-:root[data-shape="pill"]
+:root
   :is(
     [data-slot="menu-popup"],
     [data-slot="select-surface"],
@@ -106,6 +105,6 @@
   )::before {
   border-radius: inherit;
 }
-:root[data-shape="pill"] [data-slot="tooltip-popup"] {
+:root [data-slot="tooltip-popup"] {
   border-radius: var(--radius-pill);
 }
