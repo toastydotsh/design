@@ -8,8 +8,6 @@ import {
   radii,
   type Base16Theme,
 } from "@cocodes/tokens";
-import chevrons from "@cocodes/design-web/assets/brand/motif-chevrons.svg?url";
-import slashes from "@cocodes/design-web/assets/brand/motif-slashes.svg?url";
 import { Button } from "@cocodes/design-web/ui/button";
 import { Tabs, TabsList, TabsTab } from "@cocodes/design-web/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@cocodes/design-web/ui/toggle-group";
@@ -70,12 +68,6 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
             {brandSwatches.map((swatch) => (
               <Swatch key={swatch.name} name={swatch.name} value={swatch.value} />
             ))}
-          </div>
-        </Example>
-        <Example label="Motifs">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Motif url={chevrons} />
-            <Motif url={slashes} />
           </div>
         </Example>
       </Section>
@@ -167,9 +159,7 @@ function GlassStage() {
   return (
     <div className="glass-stage">
       <div className="glass-stage-backdrop" aria-hidden="true">
-        <span className="glass-stage-motif" style={{ maskImage: `url("${slashes}")` }} />
         <span className="display-heading">co.codes</span>
-        <span className="glass-stage-motif" style={{ maskImage: `url("${chevrons}")` }} />
       </div>
       <div className="glass-stage-content">
         <div className="glass-surface glass-stage-toolbar">
@@ -205,21 +195,6 @@ function Swatch({ name, value }: { name: string; value: string }) {
       <p className="text-sm font-semibold">{name}</p>
       <p className="font-mono text-xs text-[var(--text-dim)]">{value}</p>
     </div>
-  );
-}
-
-function Motif({ url }: { url: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="h-32 rounded-lg bg-[var(--brand-logo)]"
-      style={{
-        maskImage: `url("${url}")`,
-        maskPosition: "center",
-        maskSize: "contain",
-        maskRepeat: "no-repeat",
-      }}
-    />
   );
 }
 

@@ -68,7 +68,7 @@ applyTheme(DEFAULT_THEME);
   `--shadow-control` and settle when pressed or disabled. Cards use
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
   selection and validation cues stay visible in every theme and in forced colors.
-- Use the original logo and motif SVGs. Do not recreate the wordmark in live text.
+- Use the original logo SVGs. Do not recreate the wordmark in live text.
 - Shapes are pills. Controls, segmented tracks, badges and menu rows are full
   pills; multiline fields and popups use a 20px radius, and cards, dialogs and
   alerts use 24px. `packages/web/src/styles/shape.css` owns these radii.
