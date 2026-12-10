@@ -36,6 +36,61 @@
   scroll-margin-block-start: 1.5rem;
 }
 
+.glass-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background:
+    radial-gradient(
+      circle at 18% 30%,
+      color-mix(in srgb, var(--brand-violet) 55%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 82% 75%,
+      color-mix(in srgb, var(--theme-info) 45%, transparent),
+      transparent 40%
+    ),
+    var(--panel);
+}
+.glass-stage-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-inline: 2rem;
+  color: var(--brand-logo);
+  font-size: clamp(4rem, 10vw, 8rem);
+  opacity: 0.9;
+}
+.glass-stage-motif {
+  flex: none;
+  inline-size: clamp(6rem, 14vw, 11rem);
+  aspect-ratio: 16 / 9;
+  background: var(--brand-logo);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+.glass-stage-content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 3.5rem 1.5rem;
+}
+.glass-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  border-radius: 9999px;
+}
+
 /* Example panels hold surfaces, so their radius sits one step above a card's. */
 .example-panel {
   border-radius: 2rem;

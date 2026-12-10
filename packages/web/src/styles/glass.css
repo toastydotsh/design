@@ -1,0 +1,133 @@
+/* Glass material, after Apple's Liquid Glass and the liquidglass.onemorethink.dev
+   components, drawn in CSS. Glass is for layers that float above content: overlays,
+   selection lenses and buttons. Fields, cards and reading surfaces stay solid. */
+:root {
+  --glass-blur: blur(18px) saturate(1.6);
+  --glass-blur-subtle: blur(10px) saturate(1.4);
+  --glass-overlay-fill: color-mix(in srgb, var(--panel) 72%, transparent);
+  --glass-clear-fill: color-mix(in srgb, var(--control-surface) 58%, transparent);
+  --glass-clear-hover: color-mix(in srgb, var(--control-hover) 72%, transparent);
+  --glass-track-fill: color-mix(in srgb, var(--segmented-surface) 62%, transparent);
+  --glass-track-inset: inset 0 1px 2px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(0 0 0 / 0.03);
+  /* A bright rim, a top specular line and a faint inner glow read as curved glass. */
+  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+  --glass-specular:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 12px rgb(255 255 255 / 0.25);
+  --glass-tint-specular:
+    inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.12),
+    inset 0 10px 14px -10px rgb(255 255 255 / 0.45);
+  --glass-lens-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 6px 16px -4px rgb(0 0 0 / 0.22);
+  --glass-overlay-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.28), 0 4px 12px rgb(0 0 0 / 0.1);
+}
+:root.dark {
+  --glass-overlay-fill: color-mix(in srgb, var(--panel) 68%, transparent);
+  --glass-clear-fill: color-mix(in srgb, var(--control-surface) 52%, transparent);
+  --glass-track-fill: color-mix(in srgb, var(--segmented-surface) 58%, transparent);
+  --glass-track-inset: inset 0 1px 2px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  --glass-specular:
+    inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(255 255 255 / 0.05),
+    inset 0 0 14px rgb(255 255 255 / 0.04);
+  --glass-tint-specular:
+    inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    inset 0 10px 14px -10px rgb(255 255 255 / 0.3);
+  --glass-lens-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 20px -6px rgb(0 0 0 / 0.6);
+  --glass-overlay-shadow: 0 24px 56px -12px rgb(0 0 0 / 0.7), 0 4px 12px rgb(0 0 0 / 0.35);
+}
+
+/* Floating layers are frosted glass over whatever they cover. .glass-surface applies the
+   same material to custom floating chrome such as toolbars. */
+:root
+  :is(
+    .glass-surface,
+    [data-slot="menu-popup"],
+    [data-slot="menu-sub-content"],
+    [data-slot="select-surface"],
+    [data-slot="popover-popup"],
+    [data-slot="autocomplete-surface"],
+    [data-slot="tooltip-popup"],
+    [data-slot="dialog-popup"],
+    [data-slot="alert-dialog-popup"]
+  ) {
+  background-color: var(--glass-overlay-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-overlay-shadow), var(--glass-rim), var(--glass-specular);
+}
+:root :is([data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]) {
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+
+/* Selection lenses keep the high-contrast fill and gain a rim, highlight and lift. */
+:root
+  :is(
+    [data-slot="tabs-list"][data-variant="default"] > [data-slot="tab-indicator"],
+    [data-slot="toggle-group-indicator"]
+  ) {
+  box-shadow: var(--glass-lens-shadow), var(--glass-rim), var(--glass-specular);
+}
+
+/* Segmented tracks are a shallow glass trough, so the lens slides over frosted content. */
+:root
+  :is(
+    [data-slot="tabs-list"][data-variant="default"],
+    [data-slot="toggle-group"][data-variant="default"],
+    .segmented-control
+  ) {
+  background-color: var(--glass-track-fill);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  backdrop-filter: var(--glass-blur-subtle);
+  box-shadow: var(--glass-track-inset);
+}
+
+/* Dialog footers share the dialog's glass instead of a separate band. */
+:root :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) {
+  background-color: transparent;
+}
+
+/* Clear glass buttons let the surface behind them through. Pressed buttons keep the
+   opaque selected fill. */
+:root
+  [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]):not(
+    [aria-pressed="true"]
+  ) {
+  --button-elevation: var(--shadow-control), var(--glass-rim), var(--glass-specular);
+  background-color: var(--glass-clear-fill);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  backdrop-filter: var(--glass-blur-subtle);
+}
+@media (hover: hover) {
+  :root
+    [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]):not(
+      :disabled,
+      [data-disabled],
+      [aria-pressed="true"]
+    ):hover {
+    background-color: var(--glass-clear-hover);
+  }
+}
+
+/* Tinted glass: solid brand and status fills with a glossy top highlight. */
+:root [data-slot="button"]:is([data-variant="default"], [data-variant="destructive"]) {
+  --button-elevation: var(--shadow-control), var(--glass-tint-specular);
+}
+
+/* Settle into the surface when pressed or unavailable, matching button elevation. */
+:root [data-slot="button"]:is(:disabled, :active, [data-pressed], [aria-pressed="true"]) {
+  --button-elevation: 0 0 #0000;
+}
+
+/* People who ask for less transparency get solid surfaces with the same shape and lift. */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root.dark {
+    --glass-overlay-fill: var(--panel);
+    --glass-clear-fill: var(--control-surface);
+    --glass-clear-hover: var(--control-hover);
+    --glass-track-fill: var(--segmented-surface);
+    --glass-blur: none;
+    --glass-blur-subtle: none;
+  }
+}

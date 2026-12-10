@@ -10,6 +10,9 @@ import {
 } from "@cocodes/tokens";
 import chevrons from "@cocodes/design-web/assets/brand/motif-chevrons.svg?url";
 import slashes from "@cocodes/design-web/assets/brand/motif-slashes.svg?url";
+import { Button } from "@cocodes/design-web/ui/button";
+import { Tabs, TabsList, TabsTab } from "@cocodes/design-web/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@cocodes/design-web/ui/toggle-group";
 import { Example, Section, type SectionLink } from "./section";
 
 export const foundationSections: SectionLink[] = [
@@ -18,6 +21,7 @@ export const foundationSections: SectionLink[] = [
   { id: "color-roles", title: "Color roles" },
   { id: "radii", title: "Radii" },
   { id: "elevation", title: "Elevation" },
+  { id: "glass", title: "Glass" },
   { id: "themes", title: "Themes" },
 ];
 
@@ -140,6 +144,14 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
       </Section>
 
       <Section {...foundationSections[5]!}>
+        <p className="max-w-prose text-sm text-[var(--text-dim)]">
+          Floating layers, selection lenses and buttons are glass. Fields, cards and reading
+          surfaces stay solid.
+        </p>
+        <GlassStage />
+      </Section>
+
+      <Section {...foundationSections[6]!}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {BUILTIN_THEMES.map((item) => (
             <ThemeCard key={item.name} theme={item} />
@@ -147,6 +159,39 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
         </div>
       </Section>
     </>
+  );
+}
+
+/** Real components over a busy brand backdrop, so the blur and highlights are visible. */
+function GlassStage() {
+  return (
+    <div className="glass-stage">
+      <div className="glass-stage-backdrop" aria-hidden="true">
+        <span className="glass-stage-motif" style={{ maskImage: `url("${slashes}")` }} />
+        <span className="display-heading">co.codes</span>
+        <span className="glass-stage-motif" style={{ maskImage: `url("${chevrons}")` }} />
+      </div>
+      <div className="glass-stage-content">
+        <div className="glass-surface glass-stage-toolbar">
+          <Tabs defaultValue="code">
+            <TabsList>
+              <TabsTab value="code">Code</TabsTab>
+              <TabsTab value="issues">Issues</TabsTab>
+              <TabsTab value="reviews">Reviews</TabsTab>
+            </TabsList>
+          </Tabs>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline">Clear glass</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button>Tinted glass</Button>
+          </div>
+        </div>
+        <ToggleGroup defaultValue={["unified"]} aria-label="Diff layout">
+          <ToggleGroupItem value="unified">Unified</ToggleGroupItem>
+          <ToggleGroupItem value="split">Split</ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+    </div>
   );
 }
 

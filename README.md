@@ -55,6 +55,11 @@ applyTheme(DEFAULT_THEME);
   roles from `themeTokens`, because the exact violet does not reach 4.5:1.
 - Figtree is the interface family: Medium for body text, SemiBold for controls
   and subheadings. Manrope Bold sets sentence-case display headings.
+- Glass is for layers that float: menus, popovers, tooltips and dialogs are
+  frosted glass, sliding selection pills are lit lenses, outline and secondary
+  buttons are clear glass, and brand buttons are tinted glass. Fields, cards and
+  reading surfaces stay solid. `glass.css` owns the material, and
+  `prefers-reduced-transparency` swaps it for solid fills.
 - Fields and panes are flat. Filled buttons lift slightly with
   `--shadow-control` and settle when pressed or disabled. Cards use
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
