@@ -58,7 +58,7 @@ applyTheme(DEFAULT_THEME);
 - Glass is for layers that float: menus, popovers, tooltips and dialogs are
   frosted glass, sliding selection pills are semi-transparent lenses, outline and
   secondary buttons are clear glass, and brand buttons are tinted glass. Fields,
-  cards and reading surfaces stay solid. `glass.css` owns the material, and
+  cards and reading surfaces stay solid; in light themes fields are white wells. `glass.css` owns the material, and
   `prefers-reduced-transparency` swaps it for solid fills.
 - `startRefraction()` from `@cocodes/design-web/lib/refraction` bends content at
   glass edges in Chromium browsers, using a displacement map drawn for each
@@ -78,7 +78,7 @@ applyTheme(DEFAULT_THEME);
   swell, pull and entrance animations.
 - Unavailable items keep full opacity but use the `--text-disabled` theme role, so
   a disabled tab, row or option reads differently from an available one. Disabled
-  checkboxes are hollow, and their labels dim with them.
+  checkboxes and fields are hollow outlines, and checkbox labels dim with them.
 - Selection moves instead of fading: segmented tabs, toggle groups and the
   highlight in menus and selects slide one shared fill to the new item.
 - Use the original logo SVGs. Do not recreate the wordmark in live text.

@@ -196,6 +196,24 @@
   border-radius: inherit;
 }
 
+/* Unavailable fields are hollow, like unavailable checkboxes: no fill or glass, a faint
+   boundary that keeps their shape. */
+:root
+  :is([data-slot="input-group"], [data-slot="input-control"], [data-slot="textarea-control"]):has(
+    :disabled
+  ),
+:root :is([data-slot="select-trigger"], [data-slot="select-button"])[data-disabled] {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-input) 45%, transparent);
+}
+:root
+  :is([data-slot="input-group"], [data-slot="input-control"], [data-slot="textarea-control"]):has(
+    :disabled
+  )::before,
+:root :is([data-slot="select-trigger"], [data-slot="select-button"])[data-disabled]::before {
+  display: none;
+}
+
 /* Dialog footers share the dialog's glass instead of a separate band. */
 :root :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) {
   background-color: transparent;

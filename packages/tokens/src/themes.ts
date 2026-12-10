@@ -392,8 +392,12 @@ export function themeTokens(theme: Base16Theme): Record<string, string> {
     contrast(text, next) < contrast(text, current) ? next : current,
   );
   const segmentedSurface = mix(controlBase, text, 0.04);
-  const fieldSurface = mix(controlBase, text, 0.06);
-  const fieldHover = mix(controlBase, text, 0.1);
+  // Light themes lift fields toward white so they read as bright wells; dark themes tint
+  // them with a little ink.
+  const fieldSurface =
+    theme.variant === "light" ? mix(bg, "#ffffff", 0.9) : mix(controlBase, text, 0.06);
+  const fieldHover =
+    theme.variant === "light" ? mix(fieldSurface, text, 0.04) : mix(controlBase, text, 0.1);
   const controlSurface = mix(controlBase, text, 0.1);
   const controlHover = mix(controlBase, text, 0.14);
   const accent = readable(primary, surfaces, 7);
