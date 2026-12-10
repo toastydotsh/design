@@ -12,7 +12,7 @@
   --glass-lens-hover: rgb(255 255 255 / 0.9);
   --glass-track-inset: inset 0 1px 2px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(0 0 0 / 0.03);
   /* A bright rim, a top specular line and a faint inner glow read as curved glass. */
-  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.35);
   --glass-specular:
     inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.35),
     inset 0 0 12px rgb(255 255 255 / 0.25);
@@ -21,6 +21,12 @@
     inset 0 10px 14px -10px rgb(255 255 255 / 0.45);
   --glass-lens-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 6px 16px -4px rgb(0 0 0 / 0.22);
   --glass-overlay-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.28), 0 4px 12px rgb(0 0 0 / 0.1);
+  /* Light that follows the pointer across a control (lib/glass-motion.ts). */
+  --glass-glint: rgb(255 255 255 / 0.3);
+  --glass-rim-light: rgb(255 255 255 / 0.9);
+  /* Swell overshoots a little; released pulls wobble home like gel. */
+  --glass-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glass-gel: linear(0, 0.3 6%, 0.86 15%, 1.09 22%, 1.12 27%, 1.06 35%, 0.98 46%, 0.99 60%, 1);
 }
 :root.dark {
   --glass-overlay-fill: color-mix(in srgb, var(--panel) 68%, transparent);
@@ -29,7 +35,7 @@
   --glass-lens-fill: rgb(255 255 255 / 0.13);
   --glass-lens-hover: rgb(255 255 255 / 0.19);
   --glass-track-inset: inset 0 1px 2px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.04);
-  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  --glass-rim: inset 0 0 0 1px rgb(255 255 255 / 0.06);
   --glass-specular:
     inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(255 255 255 / 0.05),
     inset 0 0 14px rgb(255 255 255 / 0.04);
@@ -38,6 +44,8 @@
     inset 0 10px 14px -10px rgb(255 255 255 / 0.3);
   --glass-lens-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 20px -6px rgb(0 0 0 / 0.6);
   --glass-overlay-shadow: 0 24px 56px -12px rgb(0 0 0 / 0.7), 0 4px 12px rgb(0 0 0 / 0.35);
+  --glass-glint: rgb(255 255 255 / 0.07);
+  --glass-rim-light: rgb(255 255 255 / 0.32);
 }
 
 /* Floating layers are frosted glass over whatever they cover. .glass-surface applies the
@@ -117,6 +125,22 @@
   box-shadow: var(--glass-track-inset);
 }
 
+/* Fields stay solid for typing and reading, but share the glass edge: a faint rim and
+   inner highlight, plus the pointer light. A validation ring stays on top. */
+:root
+  :is(
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="select-button"],
+    :is([data-slot="input-control"], [data-slot="textarea-control"]):not(
+      [data-slot="input-group"] *
+    )
+  ) {
+  box-shadow:
+    var(--control-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--glass-rim), var(--glass-specular);
+}
+
 /* Dialog footers share the dialog's glass instead of a separate band. */
 :root :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) {
   background-color: transparent;
@@ -149,9 +173,120 @@
   --button-elevation: var(--shadow-control), var(--glass-tint-specular);
 }
 
-/* Settle into the surface when pressed or unavailable, matching button elevation. */
-:root [data-slot="button"]:is(:disabled, :active, [data-pressed], [aria-pressed="true"]) {
+/* Held glass loses its drop shadow but keeps its light; unavailable and toggled-on
+   buttons sit flat. */
+:root
+  [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]):is(
+    :active,
+    [data-pressed]
+  ) {
+  --button-elevation: var(--glass-rim), var(--glass-specular);
+}
+:root
+  [data-slot="button"]:is([data-variant="default"], [data-variant="destructive"]):is(
+    :active,
+    [data-pressed]
+  ) {
+  --button-elevation: var(--glass-tint-specular);
+}
+:root [data-slot="button"]:is(:disabled, [aria-pressed="true"]) {
   --button-elevation: 0 0 #0000;
+}
+
+/* The pointer is a light source anywhere on the page. lib/glass-motion.ts aims each
+   surface's light at it; the rim facing the pointer brightens, and a fainter bounce lights
+   the opposite edge. Without a pointer the light rests at the top. */
+@property --glass-light-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --glass-light-strength {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+:root
+  :is(
+    .glass-surface,
+    [data-slot="menu-popup"],
+    [data-slot="menu-sub-content"],
+    [data-slot="select-surface"],
+    [data-slot="popover-popup"],
+    [data-slot="autocomplete-surface"],
+    [data-slot="tooltip-popup"],
+    [data-slot="dialog-popup"],
+    [data-slot="alert-dialog-popup"],
+    [data-slot="button"]:not([data-variant="link"], [data-variant="ghost"]),
+    [data-slot="toggle"]:not([data-slot="toggle-group"] > *),
+    [data-slot="tabs-list"][data-variant="default"] > [data-slot="tab-indicator"],
+    [data-slot="toggle-group-indicator"],
+    [data-slot="input-group"],
+    [data-slot="select-trigger"],
+    [data-slot="select-button"],
+    :is([data-slot="input-control"], [data-slot="textarea-control"]):not(
+      [data-slot="input-group"] *
+    )
+  )::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  box-shadow: none;
+  /* A long, soft falloff from the lit side, with a faint bounce on the far edge. */
+  background: linear-gradient(
+    var(--glass-light-angle),
+    color-mix(in srgb, var(--glass-rim-light) calc(var(--glass-light-strength) * 12%), transparent)
+      0%,
+    transparent 22%,
+    transparent 40%,
+    color-mix(in srgb, var(--glass-rim-light) calc(var(--glass-light-strength) * 100%), transparent)
+      100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Glass controls react to the pointer: they swell on hover, swell further when pressed,
+   and spring back. lib/glass-motion.ts adds the glint and the pull. */
+:root :is([data-slot="button"], [data-slot="toggle"]) {
+  transition-property: background-color, color, box-shadow, scale, translate;
+  transition-duration: 120ms, 120ms, 120ms, 380ms, 620ms;
+  transition-timing-function: ease, ease, ease, var(--glass-spring), var(--glass-gel);
+}
+/* While pulled, the control tracks the pointer without lag. */
+:root :is([data-slot="button"], [data-slot="toggle"])[data-glass-pulling] {
+  transition-duration: 120ms, 120ms, 120ms, 0ms, 0ms;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root
+    [data-slot="button"]:not(
+      [data-variant="link"],
+      [data-variant="ghost"],
+      :disabled,
+      [data-disabled]
+    ):hover {
+    scale: 1.02;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root
+    [data-slot="button"]:not(
+      [data-variant="link"],
+      [data-variant="ghost"],
+      :disabled,
+      [data-disabled]
+    ):active {
+    scale: 1.04;
+  }
 }
 
 /* People who ask for less transparency get solid surfaces with the same shape and lift. */

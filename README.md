@@ -68,6 +68,12 @@ applyTheme(DEFAULT_THEME);
   `--shadow-control` and settle when pressed or disabled. Cards use
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
   selection and validation cues stay visible in every theme and in forced colors.
+- Glass reacts to the pointer (`startGlassMotion()` from
+  `@cocodes/design-web/lib/glass-motion`). The pointer is a light source: glass
+  surfaces and fields within about 280px light the rim facing it. A glint follows
+  the pointer across a control, buttons swell on hover and press, and a held
+  button can be pulled a few pixels before springing back. Reduced motion keeps
+  the light and glint but drops the swell and pull.
 - Selection moves instead of fading: segmented tabs, toggle groups and the
   highlight in menus and selects slide one shared fill to the new item.
 - Use the original logo SVGs. Do not recreate the wordmark in live text.
