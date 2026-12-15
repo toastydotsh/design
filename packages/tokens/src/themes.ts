@@ -52,12 +52,12 @@ function scheme(name: string, variant: Base16Theme["variant"], colors: string): 
 // Base16 community palettes. Attribution and source links: ../README.md.
 export const BUILTIN_THEMES: Base16Theme[] = [
   scheme(
-    "co.codes dark",
+    "toasty dark",
     "dark",
     "181818 292929 414141 808080 b5b5b5 f2f2f2 f2f2f2 f2f2f2 f28b8b e5b18a e4c77d 94cba3 91c9c5 8758ff bca4ff d5a3be",
   ),
   scheme(
-    "co.codes light",
+    "toasty light",
     "light",
     "f2f2f2 e9e9e9 d6d6d6 808080 626262 181818 181818 181818 b83242 97502c 806019 287948 267374 8758ff 7041cc 985775",
   ),

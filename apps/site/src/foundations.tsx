@@ -7,10 +7,10 @@ import {
   fontFamilies,
   radii,
   type Base16Theme,
-} from "@cocodes/tokens";
-import { Button } from "@cocodes/design-web/ui/button";
-import { Tabs, TabsList, TabsTab } from "@cocodes/design-web/ui/tabs";
-import { ToggleGroup, ToggleGroupItem } from "@cocodes/design-web/ui/toggle-group";
+} from "@toasty/tokens";
+import { Button } from "@toasty/design-web/ui/button";
+import { Tabs, TabsList, TabsTab } from "@toasty/design-web/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@toasty/design-web/ui/toggle-group";
 import { Example, Section, type SectionLink } from "./section";
 
 export const foundationSections: SectionLink[] = [
@@ -59,8 +59,8 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
       <Section {...foundationSections[0]!}>
         <Example label="Wordmark and icon">
           <div className="flex flex-wrap items-center gap-8">
-            <span className="brand-wordmark" role="img" aria-label="co.codes" />
-            <span className="brand-icon" role="img" aria-label="co.codes icon" />
+            <span className="brand-wordmark" role="img" aria-label="toasty" />
+            <span className="brand-icon" role="img" aria-label="toasty icon" />
           </div>
         </Example>
         <Example label="Identity colors">
@@ -159,7 +159,7 @@ function GlassStage() {
   return (
     <div className="glass-stage">
       <div className="glass-stage-backdrop" aria-hidden="true">
-        <span className="display-heading">co.codes</span>
+        <span className="display-heading">toasty</span>
       </div>
       <div className="glass-stage-content">
         <div className="glass-surface glass-stage-toolbar">

@@ -1,4 +1,4 @@
-# @cocodes/tokens
+# @toasty/tokens
 
 Platform-neutral design tokens: brand identity, type, radii, and the Base16
 theme catalog with contrast-corrected semantic roles.
@@ -8,7 +8,7 @@ platforms should consume the same palettes and derive the same roles.
 
 ## Theme attribution
 
-The co.codes schemes are original. Community palettes follow the
+The toasty schemes are original. Community palettes follow the
 [Base16 scheme collection](https://github.com/tinted-theming/schemes/tree/spec-0.11/base16):
 Gruvbox by morhetz, Solarized by Ethan Schoonover, Nord by Arctic Ice Studio,
 Dracula by the Dracula project, One dark by the Atom team, Tomorrow by Chris Kempson,

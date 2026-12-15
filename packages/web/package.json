@@ -1,5 +1,5 @@
 {
-  "name": "@cocodes/design-web",
+  "name": "@toasty/design-web",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
-    "@cocodes/tokens": "workspace:*",
+    "@toasty/tokens": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.33.0",

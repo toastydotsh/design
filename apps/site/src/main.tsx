@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { startGlassMotion } from "@cocodes/design-web/lib/glass-motion";
-import { startRefraction } from "@cocodes/design-web/lib/refraction";
-import { applyTheme } from "@cocodes/design-web/lib/theme";
+import { startGlassMotion } from "@toasty/design-web/lib/glass-motion";
+import { startRefraction } from "@toasty/design-web/lib/refraction";
+import { applyTheme } from "@toasty/design-web/lib/theme";
 import { App } from "./app";
 import { savedTheme } from "./site-theme";
 import "./styles.css";

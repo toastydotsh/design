@@ -1,15 +1,15 @@
-# co.codes design system
+# toasty design system
 
-Shared design tokens and components for co.codes products. Web is the first
+Shared design tokens and components for toasty products. Web is the first
 platform; iOS, Android and other targets will consume the same tokens.
 
 ## Layout
 
-| Path              | Package                | Contents                                                          |
-| ----------------- | ---------------------- | ----------------------------------------------------------------- |
-| `packages/tokens` | `@cocodes/tokens`      | Brand colors, type, radii, Base16 themes and semantic roles       |
-| `packages/web`    | `@cocodes/design-web`  | React components on Base UI, Tailwind CSS v4 styles, fonts, logos |
-| `apps/site`       | `@cocodes/design-site` | Showcase site that renders every foundation and component         |
+| Path              | Package               | Contents                                                          |
+| ----------------- | --------------------- | ----------------------------------------------------------------- |
+| `packages/tokens` | `@toasty/tokens`      | Brand colors, type, radii, Base16 themes and semantic roles       |
+| `packages/web`    | `@toasty/design-web`  | React components on Base UI, Tailwind CSS v4 styles, fonts, logos |
+| `apps/site`       | `@toasty/design-site` | Showcase site that renders every foundation and component         |
 
 ## Run locally
 
@@ -37,13 +37,13 @@ Import the stylesheet once from a Tailwind CSS v4 entry, then import components
 by path:
 
 ```css
-@import "@cocodes/design-web/styles.css";
+@import "@toasty/design-web/styles.css";
 ```
 
 ```tsx
-import { Button } from "@cocodes/design-web/ui/button";
-import { applyTheme } from "@cocodes/design-web/lib/theme";
-import { DEFAULT_THEME } from "@cocodes/tokens";
+import { Button } from "@toasty/design-web/ui/button";
+import { applyTheme } from "@toasty/design-web/lib/theme";
+import { DEFAULT_THEME } from "@toasty/tokens";
 
 applyTheme(DEFAULT_THEME);
 ```
@@ -60,7 +60,7 @@ applyTheme(DEFAULT_THEME);
   secondary buttons are clear glass, and brand buttons are tinted glass. Fields,
   cards and reading surfaces stay solid; in light themes fields are white wells. `glass.css` owns the material, and
   `prefers-reduced-transparency` swaps it for solid fills.
-- `startRefraction()` from `@cocodes/design-web/lib/refraction` bends content at
+- `startRefraction()` from `@toasty/design-web/lib/refraction` bends content at
   glass edges in Chromium browsers, using a displacement map drawn for each
   surface's size and radius. Other browsers, reduced transparency and forced
   colors keep the frosted CSS glass.
@@ -69,7 +69,7 @@ applyTheme(DEFAULT_THEME);
   `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
   selection and validation cues stay visible in every theme and in forced colors.
 - Glass reacts to the pointer (`startGlassMotion()` from
-  `@cocodes/design-web/lib/glass-motion`). The pointer is a light source: glass
+  `@toasty/design-web/lib/glass-motion`). The pointer is a light source: glass
   surfaces and fields within about 280px light the rim facing it. A glint follows
   the pointer across a control, buttons swell on hover and press, and a held
   button can be pulled a few pixels before springing back. Checkboxes are tinted

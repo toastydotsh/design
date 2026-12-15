@@ -446,7 +446,7 @@
 }
 
 /* Intentional Coss density and surface overrides. Solid surfaces use the pairs
-   already contrast-corrected by @cocodes/themes, including custom palettes. */
+   already contrast-corrected by @toasty/tokens, including custom palettes. */
 [data-slot="button"] {
   border-radius: 4px;
   font-weight: 600;

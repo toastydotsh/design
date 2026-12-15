@@ -6,11 +6,11 @@
       "name": "design-system",
     },
     "apps/site": {
-      "name": "@cocodes/design-site",
+      "name": "@toasty/design-site",
       "version": "0.0.1",
       "dependencies": {
-        "@cocodes/design-web": "workspace:*",
-        "@cocodes/tokens": "workspace:*",
+        "@toasty/design-web": "workspace:*",
+        "@toasty/tokens": "workspace:*",
         "lucide-react": "^1.33.0",
         "react": "^19.2.6",
         "react-dom": "^19.2.6",
@@ -26,18 +26,18 @@
       },
     },
     "packages/tokens": {
-      "name": "@cocodes/tokens",
+      "name": "@toasty/tokens",
       "version": "0.0.1",
       "devDependencies": {
         "typescript": "^5.9.0",
       },
     },
     "packages/web": {
-      "name": "@cocodes/design-web",
+      "name": "@toasty/design-web",
       "version": "0.0.1",
       "dependencies": {
         "@base-ui/react": "^1.7.0",
-        "@cocodes/tokens": "workspace:*",
+        "@toasty/tokens": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.33.0",
@@ -102,11 +102,11 @@
 
     "@base-ui/utils": ["@base-ui/utils@0.5.0", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.0", "@floating-ui/utils": "^0.2.12", "reselect": "^5.3.0", "use-sync-external-store": "^1.7.0" }, "peerDependencies": { "@types/react": "^17 || ^18 || ^19", "react": "^17 || ^18 || ^19", "react-dom": "^17 || ^18 || ^19" }, "optionalPeers": ["@types/react"] }, "sha512-dYGGcEttjkYiMoa5nHm8vLaJ2UcuTWxo3BFAwOYXeRg/q7UVVvA6cacEIXEs3FgBfK1CGtW1ptElqs7wsx+t9A=="],
 
-    "@cocodes/design-site": ["@cocodes/design-site@workspace:apps/site"],
+    "@toasty/design-site": ["@toasty/design-site@workspace:apps/site"],
 
-    "@cocodes/design-web": ["@cocodes/design-web@workspace:packages/web"],
+    "@toasty/design-web": ["@toasty/design-web@workspace:packages/web"],
 
-    "@cocodes/tokens": ["@cocodes/tokens@workspace:packages/tokens"],
+    "@toasty/tokens": ["@toasty/tokens@workspace:packages/tokens"],
 
     "@floating-ui/core": ["@floating-ui/core@1.8.0", "", { "dependencies": { "@floating-ui/utils": "^0.2.12" } }, "sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ=="],
 

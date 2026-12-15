@@ -1,5 +1,5 @@
 {
-  "name": "@cocodes/design-site",
+  "name": "@toasty/design-site",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -10,8 +10,8 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@cocodes/design-web": "workspace:*",
-    "@cocodes/tokens": "workspace:*",
+    "@toasty/design-web": "workspace:*",
+    "@toasty/tokens": "workspace:*",
     "lucide-react": "^1.33.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"

@@ -7,8 +7,8 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "bun --filter @cocodes/design-site dev",
-    "build": "bun --filter @cocodes/design-site build",
+    "dev": "bun --filter @toasty/design-site dev",
+    "build": "bun --filter @toasty/design-site build",
     "typecheck": "bun --filter '*' typecheck",
     "format": "bun fmt",
     "format:check": "bun fmt --check"

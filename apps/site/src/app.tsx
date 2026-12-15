@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from "react";
-import { BUILTIN_THEMES, DEFAULT_THEME } from "@cocodes/tokens";
-import { applyTheme } from "@cocodes/design-web/lib/theme";
+import { BUILTIN_THEMES, DEFAULT_THEME } from "@toasty/tokens";
+import { applyTheme } from "@toasty/design-web/lib/theme";
 import {
   Select,
   SelectGroup,
@@ -9,8 +9,8 @@ import {
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from "@cocodes/design-web/ui/select";
-import { TooltipProvider } from "@cocodes/design-web/ui/tooltip";
+} from "@toasty/design-web/ui/select";
+import { TooltipProvider } from "@toasty/design-web/ui/tooltip";
 import { Components, componentSections } from "./components";
 import { Foundations, foundationSections } from "./foundations";
 import type { SectionLink } from "./section";
@@ -33,7 +33,7 @@ export function App() {
       <div className="site-shell">
         <aside className="site-sidebar">
           <div className="brand-lockup">
-            <span className="brand-wordmark" role="img" aria-label="co.codes" />
+            <span className="brand-wordmark" role="img" aria-label="toasty" />
           </div>
           <div className="mb-6 grid gap-2">
             <label htmlFor="theme" className="text-xs text-[var(--text-dim)]">
@@ -66,8 +66,8 @@ export function App() {
           <header className="space-y-3">
             <h1 className="display-heading text-[3rem]">Design system</h1>
             <p className="max-w-prose text-sm text-[var(--text-dim)]">
-              Tokens and web components shared across co.codes products. Switch themes to check
-              every component against each palette.
+              Tokens and web components shared across toasty products. Switch themes to check every
+              component against each palette.
             </p>
           </header>
           <Foundations theme={theme} />
