@@ -122,6 +122,7 @@
 
   /* Shadows read weakly on dark surfaces, so they are stronger there. */
   :root.dark {
+    --shadow-overlay: 0 16px 48px rgb(0 0 0 / 0.6), 0 4px 12px rgb(0 0 0 / 0.4);
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.5);
   }
 
