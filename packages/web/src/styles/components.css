@@ -509,6 +509,32 @@
 [data-slot="button"]::before {
   box-shadow: none;
 }
+
+/* A soft light follows the mouse across a hovered button (lib/glow.ts sets --glow-x and
+   --glow-y). It sits between the fill and the label, so text stays crisp. */
+@media (hover: hover) {
+  [data-slot="button"]:not([data-variant="link"]) {
+    isolation: isolate;
+  }
+  [data-slot="button"]:not([data-variant="link"])::after {
+    content: "";
+    position: absolute;
+    /* Cover the border box, as the button's own fill does. */
+    inset: -1px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      circle 12rem at var(--glow-x, 50%) var(--glow-y, 50%),
+      rgb(255 255 255 / 0.18),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  [data-slot="button"]:not([data-variant="link"], :disabled, [data-disabled]):hover::after {
+    opacity: 1;
+  }
+}
 [data-slot="button"][data-variant="default"] {
   background: var(--theme-primary);
   border-color: transparent;
