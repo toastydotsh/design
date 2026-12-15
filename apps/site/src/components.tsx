@@ -264,14 +264,9 @@ function SelectionPage() {
 function TabsPage() {
   return (
     <>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Example label="Segmented">
-          <RepositoryTabs />
-        </Example>
-        <Example label="Underline">
-          <RepositoryTabs variant="underline" />
-        </Example>
-      </div>
+      <Example label="Segmented">
+        <RepositoryTabs />
+      </Example>
     </>
   );
 }
@@ -478,10 +473,10 @@ function VisibilitySelect() {
   );
 }
 
-function RepositoryTabs({ variant }: { variant?: "default" | "underline" }) {
+function RepositoryTabs() {
   return (
     <Tabs defaultValue="code">
-      <TabsList variant={variant}>
+      <TabsList>
         <TabsTab value="code">Code</TabsTab>
         <TabsTab value="issues">Issues</TabsTab>
         <TabsTab value="settings" disabled>

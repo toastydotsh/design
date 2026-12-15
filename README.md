@@ -73,8 +73,9 @@ applyTheme(DEFAULT_THEME);
   use `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus
   outlines, selection and validation cues stay visible in every theme and in
   forced colors.
-- A soft, wide light follows the mouse across hovered buttons, between the fill and
-  the label. Call `startGlow()` from `@toasty/design-web/lib/glow` once.
+- A soft, wide light follows the mouse across hovered buttons, tabs, toggles and
+  `.glow` elements, between the fill and the label. Call `startGlow()` from
+  `@toasty/design-web/lib/glow` once.
 - `.tilt` elements lift on hover and their `.tilt-surface` leans toward the mouse,
   more side to side than up and down; text stays flat so it stays sharp. Call
   `startTilt()` from `@toasty/design-web/lib/tilt` once. Reduced motion keeps only

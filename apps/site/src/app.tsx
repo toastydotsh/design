@@ -116,7 +116,7 @@ function NavGroup({ group }: { group: Group }) {
     <div className="grid gap-1">
       <p className="px-2.5 text-xs font-semibold text-[var(--text-dim)]">{group.title}</p>
       {group.pages.map((page) => (
-        <Link key={page.id} className="nav-link" href={`/${group.slug}/${page.id}`}>
+        <Link key={page.id} className="nav-link glow" href={`/${group.slug}/${page.id}`}>
           {page.title}
         </Link>
       ))}
