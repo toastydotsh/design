@@ -170,10 +170,7 @@ function ThemesPage() {
 function Swatch({ name, value }: { name: string; value: string }) {
   return (
     <div className="space-y-2">
-      <div
-        className="h-20 rounded-lg shadow-[inset_0_0_0_1px_var(--theme-input)]"
-        style={{ background: value }}
-      />
+      <div className="h-20 rounded-lg" style={{ background: value }} />
       <p className="text-sm font-semibold">{name}</p>
       <p className="font-mono text-xs text-[var(--text-dim)]">{value}</p>
     </div>
@@ -202,10 +199,7 @@ function RoleGrid({ themeName }: { themeName: string }) {
         const ratio = background && value ? contrast(value, background).toFixed(2) : null;
         return (
           <div key={token} className="space-y-2">
-            <div
-              className="h-14 rounded-lg shadow-[inset_0_0_0_1px_var(--theme-input)]"
-              style={{ background: `var(${token})` }}
-            />
+            <div className="h-14 rounded-lg" style={{ background: `var(${token})` }} />
             <p className="text-sm font-semibold">{label}</p>
             <p className="font-mono text-xs text-[var(--text-dim)]">
               {token} {value}
