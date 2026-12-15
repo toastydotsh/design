@@ -207,15 +207,15 @@
 }
 .brand-wordmark {
   display: block;
-  inline-size: 8.3rem;
-  aspect-ratio: 2000 / 361.75;
+  inline-size: 7rem;
+  aspect-ratio: 472 / 122;
   background: var(--brand-logo);
   mask: url("../../assets/brand/wordmark.svg") center / contain no-repeat;
 }
 .brand-icon {
   display: block;
   inline-size: 2rem;
-  aspect-ratio: 2108.29 / 2000;
+  aspect-ratio: 1;
   background: var(--brand-logo);
   mask: url("../../assets/brand/icon.svg") center / contain no-repeat;
 }

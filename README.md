@@ -81,7 +81,8 @@ applyTheme(DEFAULT_THEME);
   checkboxes and fields are hollow outlines, and checkbox labels dim with them.
 - Selection moves instead of fading: segmented tabs, toggle groups and the
   highlight in menus and selects slide one shared fill to the new item.
-- Use the original logo SVGs. Do not recreate the wordmark in live text.
+- Use the logo SVGs. Do not recreate the wordmark in live text. The toast slice
+  logos are placeholders until final artwork is ready.
 - Shapes are pills. Controls, segmented tracks, badges and menu rows are full
   pills; multiline fields and popups use a 20px radius, and cards, dialogs and
   alerts use 24px. Nested corners are concentric: an inner radius is the outer
