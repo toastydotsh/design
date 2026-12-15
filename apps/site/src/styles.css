@@ -36,10 +36,6 @@
   }
 }
 
-.site-section {
-  scroll-margin-block-start: 1.5rem;
-}
-
 @media (max-width: 48rem) {
   .site-shell {
     grid-template-columns: minmax(0, 1fr);

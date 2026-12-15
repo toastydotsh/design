@@ -8,15 +8,15 @@ import {
   radii,
   type Base16Theme,
 } from "@toasty/tokens";
-import { Example, Section, type SectionLink } from "./section";
+import { Example, type Page, type PageProps } from "./section";
 
-export const foundationSections: SectionLink[] = [
-  { id: "brand", title: "Brand" },
-  { id: "typography", title: "Typography" },
-  { id: "color-roles", title: "Color roles" },
-  { id: "radii", title: "Radii" },
-  { id: "elevation", title: "Elevation" },
-  { id: "themes", title: "Themes" },
+export const foundationPages: Page[] = [
+  { id: "brand", title: "Brand", Content: BrandPage },
+  { id: "typography", title: "Typography", Content: TypographyPage },
+  { id: "color-roles", title: "Color roles", Content: ColorRolesPage },
+  { id: "radii", title: "Radii", Content: RadiiPage },
+  { id: "elevation", title: "Elevation", Content: ElevationPage },
+  { id: "themes", title: "Themes", Content: ThemesPage },
 ];
 
 const brandSwatches = [
@@ -48,103 +48,121 @@ const elevations = [
   { name: "Overlays", token: "--shadow-overlay" },
 ] as const;
 
-export function Foundations({ theme }: { theme: Base16Theme }) {
+function BrandPage() {
   return (
     <>
-      <Section {...foundationSections[0]!}>
-        <Example label="Wordmark and icon">
-          <div className="flex flex-wrap items-center gap-8">
-            <span className="brand-lockup" role="img" aria-label="toasty">
-              <span className="brand-icon" />
-              <span className="brand-wordmark" />
-            </span>
-            <span
-              className="brand-icon"
-              role="img"
-              aria-label="toasty icon"
-              style={{ inlineSize: "4rem" }}
+      <Example label="Wordmark and icon">
+        <div className="flex flex-wrap items-center gap-8">
+          <span className="brand-lockup" role="img" aria-label="toasty">
+            <span className="brand-icon" />
+            <span className="brand-wordmark" />
+          </span>
+          <span
+            className="brand-icon"
+            role="img"
+            aria-label="toasty icon"
+            style={{ inlineSize: "4rem" }}
+          />
+        </div>
+      </Example>
+      <Example label="Identity colors">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {brandSwatches.map((swatch) => (
+            <Swatch key={swatch.name} name={swatch.name} value={swatch.value} />
+          ))}
+        </div>
+      </Example>
+    </>
+  );
+}
+
+function TypographyPage() {
+  return (
+    <>
+      <Example label="Display, Manrope Bold">
+        <p className="display-heading text-[3.5rem]">Ship together</p>
+      </Example>
+      <Example label="Interface, Figtree">
+        <div className="space-y-3">
+          <p className="text-3xl font-semibold">Page heading, SemiBold</p>
+          <p className="text-lg font-semibold">Subheading, SemiBold</p>
+          <p className="max-w-prose text-sm">
+            Body text uses Figtree Medium. Humans and coding agents collaborate on the same
+            repositories, reviews and workflows.
+          </p>
+          <p className="text-[0.8125rem] text-[var(--text-dim)]">Caption, secondary text</p>
+          <code className="font-mono text-sm">git push co main</code>
+        </div>
+      </Example>
+      <Example label="Font stacks">
+        <dl className="grid gap-2 text-sm">
+          {Object.entries(fontFamilies).map(([role, stack]) => (
+            <div key={role} className="grid gap-1 sm:grid-cols-[6rem_1fr]">
+              <dt className="font-semibold">{role}</dt>
+              <dd className="font-mono text-xs text-[var(--text-dim)]">{stack}</dd>
+            </div>
+          ))}
+        </dl>
+      </Example>
+    </>
+  );
+}
+
+function ColorRolesPage({ theme }: PageProps) {
+  return (
+    <>
+      <p className="max-w-prose text-sm text-[var(--text-dim)]">
+        Every theme derives these roles from its palette. Text roles are contrast-corrected to at
+        least 4.5:1 against every surface.
+      </p>
+      <RoleGrid themeName={theme.name} />
+    </>
+  );
+}
+
+function RadiiPage() {
+  return (
+    <>
+      <div className="flex flex-wrap gap-6">
+        {Object.entries(radii).map(([name, value]) => (
+          <div key={name} className="grid justify-items-center gap-2 text-sm">
+            <div className="size-16 bg-[var(--theme-primary)]" style={{ borderRadius: value }} />
+            <span className="font-semibold">{name}</span>
+            <span className="font-mono text-xs text-[var(--text-dim)]">{value}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function ElevationPage() {
+  return (
+    <>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {elevations.map((level) => (
+          <div key={level.token} className="space-y-3">
+            <div
+              className="h-24 rounded-xl bg-[var(--panel)]"
+              style={{ boxShadow: level.token === "none" ? "none" : `var(${level.token})` }}
             />
+            <p className="text-sm font-semibold">{level.name}</p>
+            <p className="font-mono text-xs text-[var(--text-dim)]">{level.token}</p>
           </div>
-        </Example>
-        <Example label="Identity colors">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {brandSwatches.map((swatch) => (
-              <Swatch key={swatch.name} name={swatch.name} value={swatch.value} />
-            ))}
-          </div>
-        </Example>
-      </Section>
+        ))}
+      </div>
+    </>
+  );
+}
 
-      <Section {...foundationSections[1]!}>
-        <Example label="Display, Manrope Bold">
-          <p className="display-heading text-[3.5rem]">Ship together</p>
-        </Example>
-        <Example label="Interface, Figtree">
-          <div className="space-y-3">
-            <p className="text-3xl font-semibold">Page heading, SemiBold</p>
-            <p className="text-lg font-semibold">Subheading, SemiBold</p>
-            <p className="max-w-prose text-sm">
-              Body text uses Figtree Medium. Humans and coding agents collaborate on the same
-              repositories, reviews and workflows.
-            </p>
-            <p className="text-[0.8125rem] text-[var(--text-dim)]">Caption, secondary text</p>
-            <code className="font-mono text-sm">git push co main</code>
-          </div>
-        </Example>
-        <Example label="Font stacks">
-          <dl className="grid gap-2 text-sm">
-            {Object.entries(fontFamilies).map(([role, stack]) => (
-              <div key={role} className="grid gap-1 sm:grid-cols-[6rem_1fr]">
-                <dt className="font-semibold">{role}</dt>
-                <dd className="font-mono text-xs text-[var(--text-dim)]">{stack}</dd>
-              </div>
-            ))}
-          </dl>
-        </Example>
-      </Section>
-
-      <Section {...foundationSections[2]!}>
-        <p className="max-w-prose text-sm text-[var(--text-dim)]">
-          Every theme derives these roles from its palette. Text roles are contrast-corrected to at
-          least 4.5:1 against every surface.
-        </p>
-        <RoleGrid themeName={theme.name} />
-      </Section>
-
-      <Section {...foundationSections[3]!}>
-        <div className="flex flex-wrap gap-6">
-          {Object.entries(radii).map(([name, value]) => (
-            <div key={name} className="grid justify-items-center gap-2 text-sm">
-              <div className="size-16 bg-[var(--theme-primary)]" style={{ borderRadius: value }} />
-              <span className="font-semibold">{name}</span>
-              <span className="font-mono text-xs text-[var(--text-dim)]">{value}</span>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section {...foundationSections[4]!}>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {elevations.map((level) => (
-            <div key={level.token} className="space-y-3">
-              <div
-                className="h-24 rounded-xl bg-[var(--panel)]"
-                style={{ boxShadow: level.token === "none" ? "none" : `var(${level.token})` }}
-              />
-              <p className="text-sm font-semibold">{level.name}</p>
-              <p className="font-mono text-xs text-[var(--text-dim)]">{level.token}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section {...foundationSections[5]!}>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {BUILTIN_THEMES.map((item) => (
-            <ThemeCard key={item.name} theme={item} />
-          ))}
-        </div>
-      </Section>
+function ThemesPage() {
+  return (
+    <>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {BUILTIN_THEMES.map((item) => (
+          <ThemeCard key={item.name} theme={item} />
+        ))}
+      </div>
     </>
   );
 }

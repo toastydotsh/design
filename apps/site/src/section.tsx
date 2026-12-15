@@ -1,22 +1,18 @@
 import type { ReactNode } from "react";
+import type { Base16Theme } from "@toasty/tokens";
 
-export type SectionLink = { id: string; title: string };
+export type PageProps = { theme: Base16Theme };
 
-export function Section({ id, title, children }: SectionLink & { children: ReactNode }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className="site-section space-y-6">
-      <h2 id={`${id}-title`} className="text-xl">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
+export type Page = {
+  id: string;
+  title: string;
+  Content: (props: PageProps) => ReactNode;
+};
 
 export function Example({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="space-y-3">
-      <h3 className="text-sm text-[var(--text-dim)]">{label}</h3>
+      <h2 className="text-sm text-[var(--text-dim)]">{label}</h2>
       <div className="bg-[var(--panel)] p-6">{children}</div>
     </div>
   );

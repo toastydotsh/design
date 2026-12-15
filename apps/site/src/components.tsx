@@ -90,16 +90,16 @@ import { Textarea } from "@toasty/design-web/ui/textarea";
 import { Toggle } from "@toasty/design-web/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@toasty/design-web/ui/toggle-group";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@toasty/design-web/ui/tooltip";
-import { Example, Section, type SectionLink } from "./section";
+import { Example, type Page } from "./section";
 
-export const componentSections: SectionLink[] = [
-  { id: "buttons", title: "Buttons" },
-  { id: "forms", title: "Forms" },
-  { id: "selection", title: "Selection controls" },
-  { id: "navigation", title: "Tabs" },
-  { id: "overlays", title: "Overlays" },
-  { id: "feedback", title: "Feedback" },
-  { id: "surfaces", title: "Surfaces" },
+export const componentPages: Page[] = [
+  { id: "buttons", title: "Buttons", Content: ButtonsPage },
+  { id: "forms", title: "Forms", Content: FormsPage },
+  { id: "selection", title: "Selection controls", Content: SelectionPage },
+  { id: "tabs", title: "Tabs", Content: TabsPage },
+  { id: "overlays", title: "Overlays", Content: OverlaysPage },
+  { id: "feedback", title: "Feedback", Content: FeedbackPage },
+  { id: "surfaces", title: "Surfaces", Content: SurfacesPage },
 ];
 
 const buttonVariants = [
@@ -123,317 +123,339 @@ const badgeVariants = [
   "warning",
 ] as const;
 
-export function Components() {
+function ButtonsPage() {
   return (
     <>
-      <Section {...componentSections[0]!}>
-        <Example label="Variants">
-          <div className="flex flex-wrap gap-3">
-            {buttonVariants.map((variant) => (
-              <Button key={variant} variant={variant}>
-                {variant}
-              </Button>
-            ))}
-          </div>
-        </Example>
-        <Example label="Sizes">
-          <div className="flex flex-wrap items-center gap-3">
-            {buttonSizes.map((size) => (
-              <Button key={size} size={size}>
-                Size {size}
-              </Button>
-            ))}
-            <Button size="icon" aria-label="Create repository">
-              <Plus />
+      <Example label="Variants">
+        <div className="flex flex-wrap gap-3">
+          {buttonVariants.map((variant) => (
+            <Button key={variant} variant={variant}>
+              {variant}
             </Button>
-          </div>
-        </Example>
-        <Example label="States">
-          <div className="flex flex-wrap gap-3">
-            <Button loading>Saving</Button>
-            <Button disabled>Disabled</Button>
-            <Button variant="outline" aria-pressed="true">
-              Pressed
+          ))}
+        </div>
+      </Example>
+      <Example label="Sizes">
+        <div className="flex flex-wrap items-center gap-3">
+          {buttonSizes.map((size) => (
+            <Button key={size} size={size}>
+              Size {size}
             </Button>
-            <Button title="Shows a tooltip on hover">With hint</Button>
-          </div>
-        </Example>
-      </Section>
-
-      <Section {...componentSections[1]!}>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Example label="Inputs">
-            <div className="grid gap-3">
-              <Label htmlFor="repo-name">Repository name</Label>
-              <Input id="repo-name" placeholder="signal" />
-              <Label htmlFor="repo-disabled">Disabled</Label>
-              <Input id="repo-disabled" disabled value="Read only" />
-              <Label htmlFor="repo-small">Small</Label>
-              <Input id="repo-small" size="sm" placeholder="Small input" />
-            </div>
-          </Example>
-          <Example label="Fields and validation">
-            <div className="grid gap-4">
-              <Field>
-                <FieldLabel>Display name</FieldLabel>
-                <Input defaultValue="Alex" />
-                <FieldDescription>This name appears on your profile.</FieldDescription>
-              </Field>
-              <Field invalid>
-                <FieldLabel>Repository name</FieldLabel>
-                <Input defaultValue="taken" />
-                <FieldError match>Choose a different repository name.</FieldError>
-              </Field>
-            </div>
-          </Example>
-          <Example label="Input groups">
-            <div className="grid gap-3">
-              <Label htmlFor="search">Search repositories</Label>
-              <InputGroup>
-                <InputGroupAddon>
-                  <Search aria-hidden="true" />
-                </InputGroupAddon>
-                <InputGroupInput id="search" placeholder="Search" />
-              </InputGroup>
-              <Label htmlFor="handle">Handle</Label>
-              <InputGroup>
-                <InputGroupAddon>
-                  <InputGroupText>@</InputGroupText>
-                </InputGroupAddon>
-                <InputGroupInput id="handle" defaultValue="alex" />
-              </InputGroup>
-            </div>
-          </Example>
-          <Example label="Textarea and select">
-            <div className="grid gap-3">
-              <Label htmlFor="description">Description</Label>
-              <Textarea id="description" placeholder="Describe the change" rows={3} />
-              <Label htmlFor="visibility">Visibility</Label>
-              <VisibilitySelect />
-            </div>
-          </Example>
+          ))}
+          <Button size="icon" aria-label="Create repository">
+            <Plus />
+          </Button>
         </div>
-      </Section>
-
-      <Section {...componentSections[2]!}>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Example label="Checkboxes">
-            <div className="grid gap-3">
-              <Label>
-                <Checkbox defaultChecked /> Watch repository
-              </Label>
-              <Label>
-                <Checkbox indeterminate /> Select repositories
-              </Label>
-              <Label>
-                <Checkbox disabled /> Unavailable
-              </Label>
-            </div>
-          </Example>
-          <Example label="Toggles and toggle groups">
-            <div className="grid gap-4">
-              <div className="flex gap-2">
-                <Toggle aria-label="Bold">
-                  <Bold />
-                </Toggle>
-                <Toggle defaultPressed aria-label="Italic">
-                  <Italic />
-                </Toggle>
-                <Toggle disabled aria-label="Underline">
-                  <Underline />
-                </Toggle>
-              </div>
-              <ToggleGroup defaultValue={["unified"]} aria-label="Diff layout">
-                <ToggleGroupItem value="unified">Unified</ToggleGroupItem>
-                <ToggleGroupItem value="split">Split</ToggleGroupItem>
-              </ToggleGroup>
-            </div>
-          </Example>
+      </Example>
+      <Example label="States">
+        <div className="flex flex-wrap gap-3">
+          <Button loading>Saving</Button>
+          <Button disabled>Disabled</Button>
+          <Button variant="outline" aria-pressed="true">
+            Pressed
+          </Button>
+          <Button title="Shows a tooltip on hover">With hint</Button>
         </div>
-      </Section>
+      </Example>
+    </>
+  );
+}
 
-      <Section {...componentSections[3]!}>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Example label="Segmented">
-            <RepositoryTabs />
-          </Example>
-          <Example label="Underline">
-            <RepositoryTabs variant="underline" />
-          </Example>
-        </div>
-      </Section>
-
-      <Section {...componentSections[4]!}>
-        <Example label="Dialog, alert dialog, popover, tooltip and menu">
-          <div className="flex flex-wrap gap-3">
-            <Dialog>
-              <DialogTrigger render={<Button />}>Edit repository</DialogTrigger>
-              <DialogPopup>
-                <DialogHeader>
-                  <DialogTitle>Edit repository</DialogTitle>
-                  <DialogDescription>Update repository details.</DialogDescription>
-                </DialogHeader>
-                <DialogPanel>
-                  <div className="grid gap-3">
-                    <Label htmlFor="dialog-name">Name</Label>
-                    <Input id="dialog-name" defaultValue="signal" />
-                  </div>
-                </DialogPanel>
-                <DialogFooter>
-                  <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-                  <DialogClose render={<Button />}>Save changes</DialogClose>
-                </DialogFooter>
-              </DialogPopup>
-            </Dialog>
-
-            <AlertDialog>
-              <AlertDialogTrigger render={<Button variant="destructive" />}>
-                Delete repository
-              </AlertDialogTrigger>
-              <AlertDialogPopup>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Delete repository?</AlertDialogTitle>
-                  <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
-                  <AlertDialogClose render={<Button variant="destructive" />}>
-                    Delete repository
-                  </AlertDialogClose>
-                </AlertDialogFooter>
-              </AlertDialogPopup>
-            </AlertDialog>
-
-            <Popover>
-              <PopoverTrigger render={<Button variant="outline" />}>
-                Repository details
-              </PopoverTrigger>
-              <PopoverPopup>
-                <PopoverTitle>signal</PopoverTitle>
-                <PopoverDescription>Public repository owned by Alex.</PopoverDescription>
-                <PopoverClose render={<Button size="sm" />}>Close</PopoverClose>
-              </PopoverPopup>
-            </Popover>
-
-            <Tooltip>
-              <TooltipTrigger render={<Button variant="outline" />}>Watch</TooltipTrigger>
-              <TooltipPopup>Receive updates about this repository</TooltipPopup>
-            </Tooltip>
-
-            <Menu>
-              <MenuTrigger render={<Button variant="secondary" />}>Repository actions</MenuTrigger>
-              <MenuPopup>
-                <MenuItem>
-                  Open repository<MenuShortcut>Enter</MenuShortcut>
-                </MenuItem>
-                <MenuItem disabled>Archive (unavailable)</MenuItem>
-                <MenuSeparator />
-                <MenuCheckboxItem defaultChecked>Watch repository</MenuCheckboxItem>
-                <MenuSub>
-                  <MenuSubTrigger>Sort by</MenuSubTrigger>
-                  <MenuSubPopup>
-                    <MenuRadioGroup defaultValue="recent">
-                      <MenuGroupLabel>Order</MenuGroupLabel>
-                      <MenuRadioItem value="recent">Recent</MenuRadioItem>
-                      <MenuRadioItem value="name">Name</MenuRadioItem>
-                    </MenuRadioGroup>
-                  </MenuSubPopup>
-                </MenuSub>
-                <MenuSeparator />
-                <MenuItem variant="destructive">Delete repository</MenuItem>
-              </MenuPopup>
-            </Menu>
-          </div>
-        </Example>
-      </Section>
-
-      <Section {...componentSections[5]!}>
-        <Example label="Alerts">
+function FormsPage() {
+  return (
+    <>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Example label="Inputs">
           <div className="grid gap-3">
-            {statusVariants.map((variant) => (
-              <Alert key={variant} variant={variant}>
-                <Info />
-                <AlertTitle className="capitalize">{variant}</AlertTitle>
-                <AlertDescription>Repository changes are ready to review.</AlertDescription>
-                <AlertAction>
-                  <Button size="sm" variant="ghost">
-                    Review
-                  </Button>
-                </AlertAction>
-              </Alert>
-            ))}
+            <Label htmlFor="repo-name">Repository name</Label>
+            <Input id="repo-name" placeholder="signal" />
+            <Label htmlFor="repo-disabled">Disabled</Label>
+            <Input id="repo-disabled" disabled value="Read only" />
+            <Label htmlFor="repo-small">Small</Label>
+            <Input id="repo-small" size="sm" placeholder="Small input" />
           </div>
         </Example>
-        <Example label="Badges">
-          <div className="flex flex-wrap gap-2">
-            {badgeVariants.map((variant) => (
-              <Badge key={variant} variant={variant}>
-                {variant}
-              </Badge>
-            ))}
+        <Example label="Fields and validation">
+          <div className="grid gap-4">
+            <Field>
+              <FieldLabel>Display name</FieldLabel>
+              <Input defaultValue="Alex" />
+              <FieldDescription>This name appears on your profile.</FieldDescription>
+            </Field>
+            <Field invalid>
+              <FieldLabel>Repository name</FieldLabel>
+              <Input defaultValue="taken" />
+              <FieldError match>Choose a different repository name.</FieldError>
+            </Field>
           </div>
         </Example>
-        <Example label="Loading">
-          <div className="flex flex-wrap items-center gap-6">
-            <Spinner />
-            <div className="grid w-64 gap-2">
-              <Skeleton className="h-4 w-3/4" />
-              <Skeleton className="h-4 w-1/2" />
-            </div>
+        <Example label="Input groups">
+          <div className="grid gap-3">
+            <Label htmlFor="search">Search repositories</Label>
+            <InputGroup>
+              <InputGroupAddon>
+                <Search aria-hidden="true" />
+              </InputGroupAddon>
+              <InputGroupInput id="search" placeholder="Search" />
+            </InputGroup>
+            <Label htmlFor="handle">Handle</Label>
+            <InputGroup>
+              <InputGroupAddon>
+                <InputGroupText>@</InputGroupText>
+              </InputGroupAddon>
+              <InputGroupInput id="handle" defaultValue="alex" />
+            </InputGroup>
           </div>
         </Example>
-      </Section>
+        <Example label="Textarea and select">
+          <div className="grid gap-3">
+            <Label htmlFor="description">Description</Label>
+            <Textarea id="description" placeholder="Describe the change" rows={3} />
+            <Label htmlFor="visibility">Visibility</Label>
+            <VisibilitySelect />
+          </div>
+        </Example>
+      </div>
+    </>
+  );
+}
 
-      <Section {...componentSections[6]!}>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Example label="Card">
-            <Card>
-              <CardHeader>
-                <CardTitle>signal</CardTitle>
-                <CardDescription>A place to collaborate</CardDescription>
-              </CardHeader>
-              <CardPanel>Review code and discuss changes.</CardPanel>
-              <CardFooter>
-                <Button>Open repository</Button>
-              </CardFooter>
-            </Card>
-          </Example>
-          <Example label="Empty state">
-            <Empty>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Inbox />
-                </EmptyMedia>
-                <EmptyTitle>No repositories yet</EmptyTitle>
-                <EmptyDescription>Create a repository to start collaborating.</EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Button>Create repository</Button>
-              </EmptyContent>
-            </Empty>
-          </Example>
-          <Example label="Avatars, keyboard shortcuts and separators">
-            <div className="grid gap-4">
-              <div className="flex gap-3">
-                <Avatar>
-                  <AvatarFallback>AL</AvatarFallback>
-                </Avatar>
-                <Avatar>
-                  <AvatarFallback>CO</AvatarFallback>
-                </Avatar>
-              </div>
-              <Separator />
-              <p className="text-sm">
-                Open search{" "}
-                <KbdGroup>
-                  <Kbd>Ctrl</Kbd>
-                  <Kbd>K</Kbd>
-                </KbdGroup>
-              </p>
+function SelectionPage() {
+  return (
+    <>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Example label="Checkboxes">
+          <div className="grid gap-3">
+            <Label>
+              <Checkbox defaultChecked /> Watch repository
+            </Label>
+            <Label>
+              <Checkbox indeterminate /> Select repositories
+            </Label>
+            <Label>
+              <Checkbox disabled /> Unavailable
+            </Label>
+          </div>
+        </Example>
+        <Example label="Toggles and toggle groups">
+          <div className="grid gap-4">
+            <div className="flex gap-2">
+              <Toggle aria-label="Bold">
+                <Bold />
+              </Toggle>
+              <Toggle defaultPressed aria-label="Italic">
+                <Italic />
+              </Toggle>
+              <Toggle disabled aria-label="Underline">
+                <Underline />
+              </Toggle>
             </div>
-          </Example>
+            <ToggleGroup defaultValue={["unified"]} aria-label="Diff layout">
+              <ToggleGroupItem value="unified">Unified</ToggleGroupItem>
+              <ToggleGroupItem value="split">Split</ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+        </Example>
+      </div>
+    </>
+  );
+}
+
+function TabsPage() {
+  return (
+    <>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Example label="Segmented">
+          <RepositoryTabs />
+        </Example>
+        <Example label="Underline">
+          <RepositoryTabs variant="underline" />
+        </Example>
+      </div>
+    </>
+  );
+}
+
+function OverlaysPage() {
+  return (
+    <>
+      <Example label="Dialog, alert dialog, popover, tooltip and menu">
+        <div className="flex flex-wrap gap-3">
+          <Dialog>
+            <DialogTrigger render={<Button />}>Edit repository</DialogTrigger>
+            <DialogPopup>
+              <DialogHeader>
+                <DialogTitle>Edit repository</DialogTitle>
+                <DialogDescription>Update repository details.</DialogDescription>
+              </DialogHeader>
+              <DialogPanel>
+                <div className="grid gap-3">
+                  <Label htmlFor="dialog-name">Name</Label>
+                  <Input id="dialog-name" defaultValue="signal" />
+                </div>
+              </DialogPanel>
+              <DialogFooter>
+                <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+                <DialogClose render={<Button />}>Save changes</DialogClose>
+              </DialogFooter>
+            </DialogPopup>
+          </Dialog>
+
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button variant="destructive" />}>
+              Delete repository
+            </AlertDialogTrigger>
+            <AlertDialogPopup>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete repository?</AlertDialogTitle>
+                <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogClose render={<Button variant="outline" />}>Cancel</AlertDialogClose>
+                <AlertDialogClose render={<Button variant="destructive" />}>
+                  Delete repository
+                </AlertDialogClose>
+              </AlertDialogFooter>
+            </AlertDialogPopup>
+          </AlertDialog>
+
+          <Popover>
+            <PopoverTrigger render={<Button variant="outline" />}>
+              Repository details
+            </PopoverTrigger>
+            <PopoverPopup>
+              <PopoverTitle>signal</PopoverTitle>
+              <PopoverDescription>Public repository owned by Alex.</PopoverDescription>
+              <PopoverClose render={<Button size="sm" />}>Close</PopoverClose>
+            </PopoverPopup>
+          </Popover>
+
+          <Tooltip>
+            <TooltipTrigger render={<Button variant="outline" />}>Watch</TooltipTrigger>
+            <TooltipPopup>Receive updates about this repository</TooltipPopup>
+          </Tooltip>
+
+          <Menu>
+            <MenuTrigger render={<Button variant="secondary" />}>Repository actions</MenuTrigger>
+            <MenuPopup>
+              <MenuItem>
+                Open repository<MenuShortcut>Enter</MenuShortcut>
+              </MenuItem>
+              <MenuItem disabled>Archive (unavailable)</MenuItem>
+              <MenuSeparator />
+              <MenuCheckboxItem defaultChecked>Watch repository</MenuCheckboxItem>
+              <MenuSub>
+                <MenuSubTrigger>Sort by</MenuSubTrigger>
+                <MenuSubPopup>
+                  <MenuRadioGroup defaultValue="recent">
+                    <MenuGroupLabel>Order</MenuGroupLabel>
+                    <MenuRadioItem value="recent">Recent</MenuRadioItem>
+                    <MenuRadioItem value="name">Name</MenuRadioItem>
+                  </MenuRadioGroup>
+                </MenuSubPopup>
+              </MenuSub>
+              <MenuSeparator />
+              <MenuItem variant="destructive">Delete repository</MenuItem>
+            </MenuPopup>
+          </Menu>
         </div>
-      </Section>
+      </Example>
+    </>
+  );
+}
+
+function FeedbackPage() {
+  return (
+    <>
+      <Example label="Alerts">
+        <div className="grid gap-3">
+          {statusVariants.map((variant) => (
+            <Alert key={variant} variant={variant}>
+              <Info />
+              <AlertTitle className="capitalize">{variant}</AlertTitle>
+              <AlertDescription>Repository changes are ready to review.</AlertDescription>
+              <AlertAction>
+                <Button size="sm" variant="ghost">
+                  Review
+                </Button>
+              </AlertAction>
+            </Alert>
+          ))}
+        </div>
+      </Example>
+      <Example label="Badges">
+        <div className="flex flex-wrap gap-2">
+          {badgeVariants.map((variant) => (
+            <Badge key={variant} variant={variant}>
+              {variant}
+            </Badge>
+          ))}
+        </div>
+      </Example>
+      <Example label="Loading">
+        <div className="flex flex-wrap items-center gap-6">
+          <Spinner />
+          <div className="grid w-64 gap-2">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-4 w-1/2" />
+          </div>
+        </div>
+      </Example>
+    </>
+  );
+}
+
+function SurfacesPage() {
+  return (
+    <>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Example label="Card">
+          <Card>
+            <CardHeader>
+              <CardTitle>signal</CardTitle>
+              <CardDescription>A place to collaborate</CardDescription>
+            </CardHeader>
+            <CardPanel>Review code and discuss changes.</CardPanel>
+            <CardFooter>
+              <Button>Open repository</Button>
+            </CardFooter>
+          </Card>
+        </Example>
+        <Example label="Empty state">
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <Inbox />
+              </EmptyMedia>
+              <EmptyTitle>No repositories yet</EmptyTitle>
+              <EmptyDescription>Create a repository to start collaborating.</EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button>Create repository</Button>
+            </EmptyContent>
+          </Empty>
+        </Example>
+        <Example label="Avatars, keyboard shortcuts and separators">
+          <div className="grid gap-4">
+            <div className="flex gap-3">
+              <Avatar>
+                <AvatarFallback>AL</AvatarFallback>
+              </Avatar>
+              <Avatar>
+                <AvatarFallback>CO</AvatarFallback>
+              </Avatar>
+            </div>
+            <Separator />
+            <p className="text-sm">
+              Open search{" "}
+              <KbdGroup>
+                <Kbd>Ctrl</Kbd>
+                <Kbd>K</Kbd>
+              </KbdGroup>
+            </p>
+          </div>
+        </Example>
+      </div>
     </>
   );
 }
