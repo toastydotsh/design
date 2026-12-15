@@ -13,7 +13,12 @@
   block-size: 100dvh;
   overflow-y: auto;
   padding: 0 1rem 2rem;
-  background: var(--bg);
+  /* Drawn as a gradient because the foundation hides all border colors. */
+  --sidebar-rule: color-mix(in srgb, var(--text) 14%, transparent);
+  background:
+    repeating-linear-gradient(to bottom, var(--sidebar-rule) 0 4px, transparent 4px 8px) right / 1px
+      100% no-repeat,
+    var(--bg);
 }
 
 .nav-link {
@@ -93,5 +98,9 @@
   .site-sidebar {
     position: static;
     block-size: auto;
+    background:
+      repeating-linear-gradient(to right, var(--sidebar-rule) 0 4px, transparent 4px 8px) bottom /
+        100% 1px no-repeat,
+      var(--bg);
   }
 }
