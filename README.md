@@ -31,6 +31,19 @@ bun run format:check
 bun run build
 ```
 
+## Deploy
+
+The showcase site runs on Cloudflare Workers at https://design.toasty.sh.
+`apps/site/cloudflare.config.ts` sets the Worker name, account and domain.
+
+```sh
+bun run deploy
+```
+
+This builds the site with the Cloudflare Vite plugin and deploys it with the
+[`cf` CLI](https://www.npmjs.com/package/cf). Sign in first with
+`bunx cf auth login`.
+
 ## Using the web package
 
 Import the stylesheet once from a Tailwind CSS v4 entry, then import components
