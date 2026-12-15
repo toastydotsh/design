@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type PointerEvent, type ReactNode } from "react";
 import {
   BASE16_KEYS,
   BUILTIN_THEMES,
@@ -68,7 +68,9 @@ function BrandPage() {
       <Example label="Identity colors">
         <div className="grid gap-4 sm:grid-cols-3">
           {brandSwatches.map((swatch) => (
-            <Swatch key={swatch.name} name={swatch.name} value={swatch.value} />
+            <Swatch key={swatch.name} color={swatch.value} name={swatch.name} className="h-20">
+              {swatch.value}
+            </Swatch>
           ))}
         </div>
       </Example>
@@ -167,12 +169,40 @@ function ThemesPage() {
   );
 }
 
-function Swatch({ name, value }: { name: string; value: string }) {
+/** Largest tilt toward the pointer, in degrees. */
+const MAX_TILT = 10;
+
+/** Tilts the swatch toward a mouse pointer. Styles only, so moving never re-renders. */
+function tilt(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== "mouse") return;
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  event.currentTarget.style.setProperty("--tilt-x", `${(-y * MAX_TILT * 2).toFixed(2)}deg`);
+  event.currentTarget.style.setProperty("--tilt-y", `${(x * MAX_TILT * 2).toFixed(2)}deg`);
+}
+
+function untilt(event: PointerEvent<HTMLDivElement>) {
+  event.currentTarget.style.removeProperty("--tilt-x");
+  event.currentTarget.style.removeProperty("--tilt-y");
+}
+
+function Swatch({
+  color,
+  name,
+  className,
+  children,
+}: {
+  color: string;
+  name: string;
+  className: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="space-y-2">
-      <div className="swatch h-20" style={{ background: value }} />
+    <div className="swatch space-y-2" onPointerMove={tilt} onPointerLeave={untilt}>
+      <div className={`swatch-color ${className}`} style={{ background: color }} />
       <p className="text-sm font-semibold">{name}</p>
-      <p className="font-mono text-xs text-[var(--text-dim)]">{value}</p>
+      <p className="font-mono text-xs text-[var(--text-dim)]">{children}</p>
     </div>
   );
 }
@@ -198,14 +228,10 @@ function RoleGrid({ themeName }: { themeName: string }) {
         const value = values[token] ?? "";
         const ratio = background && value ? contrast(value, background).toFixed(2) : null;
         return (
-          <div key={token} className="space-y-2">
-            <div className="swatch h-14" style={{ background: `var(${token})` }} />
-            <p className="text-sm font-semibold">{label}</p>
-            <p className="font-mono text-xs text-[var(--text-dim)]">
-              {token} {value}
-              {ratio && token !== "--bg" ? ` · ${ratio}:1` : ""}
-            </p>
-          </div>
+          <Swatch key={token} color={`var(${token})`} name={label} className="h-14">
+            {token} {value}
+            {ratio && token !== "--bg" ? ` · ${ratio}:1` : ""}
+          </Swatch>
         );
       })}
     </div>

@@ -36,22 +36,33 @@
   }
 }
 
-/* Swatches lift off the page on hover. Reduced motion keeps the shadow without the move. */
+/* Swatches, label and all, lift off the page on hover and tilt toward the mouse
+   (--tilt-x and --tilt-y come from foundations.tsx). Reduced motion keeps the shadow
+   without the move. */
 .swatch {
+  transform: perspective(40rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition:
+    transform 120ms ease-out,
     translate 180ms ease,
-    scale 180ms ease,
-    box-shadow 180ms ease;
+    scale 180ms ease;
+}
+.swatch-color {
+  transition: box-shadow 180ms ease;
 }
 @media (hover: hover) {
-  .swatch:hover {
+  .swatch:hover .swatch-color {
     box-shadow: var(--shadow-overlay);
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .swatch:hover {
     translate: 0 -4px;
-    scale: 1.03;
+    scale: 1.04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swatch {
+    transform: none;
   }
 }
 
