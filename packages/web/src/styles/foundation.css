@@ -193,9 +193,9 @@
   --text-caption: 0.8125rem;
   --text-body: 0.875rem;
   --text-heading: clamp(1.75rem, 2.5vw, 2.25rem);
-  --brand-violet: #8758ff;
-  --brand-ink: #181818;
-  --brand-paper: #f2f2f2;
+  --brand-toast: #e8822e;
+  --brand-ink: #241a14;
+  --brand-paper: #f8f0e6;
 }
 
 .brand-lockup {

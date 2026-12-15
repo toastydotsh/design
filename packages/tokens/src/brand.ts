@@ -1,8 +1,8 @@
-/** Core identity from the September 2026 brand handoff. */
+/** Core identity: golden toast on a dark crust and a light crumb. */
 export const brandColors = {
-  electricViolet: "#8758ff",
-  eerieBlack: "#181818",
-  whiteSmoke: "#f2f2f2",
+  toast: "#e8822e",
+  crust: "#241a14",
+  crumb: "#f8f0e6",
 } as const;
 
 export const fontFamilies = {

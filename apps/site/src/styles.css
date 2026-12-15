@@ -43,7 +43,7 @@
   background:
     radial-gradient(
       circle at 18% 30%,
-      color-mix(in srgb, var(--brand-violet) 55%, transparent),
+      color-mix(in srgb, var(--brand-toast) 55%, transparent),
       transparent 45%
     ),
     radial-gradient(

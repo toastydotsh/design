@@ -54,12 +54,12 @@ export const BUILTIN_THEMES: Base16Theme[] = [
   scheme(
     "toasty dark",
     "dark",
-    "181818 292929 414141 808080 b5b5b5 f2f2f2 f2f2f2 f2f2f2 f28b8b e5b18a e4c77d 94cba3 91c9c5 8758ff bca4ff d5a3be",
+    "241a14 30241c 443528 8a7766 bfae9e f8f0e6 f8f0e6 f8f0e6 f28b7a f0a868 e8c56f a8c48a 8fc4b4 e8822e f5b87a d99a8a",
   ),
   scheme(
     "toasty light",
     "light",
-    "f2f2f2 e9e9e9 d6d6d6 808080 626262 181818 181818 181818 b83242 97502c 806019 287948 267374 8758ff 7041cc 985775",
+    "f8f0e6 f0e4d4 e0d0bc 8a7766 6b5848 241a14 241a14 241a14 b83242 a2501c 7f5f12 4e7a2c 2a7268 e8822e a85418 9a5a4a",
   ),
   scheme(
     "Gruvbox dark",
@@ -439,7 +439,7 @@ export function themeTokens(theme: Base16Theme): Record<string, string> {
     "--border-strong": "transparent",
     // D98: preserve the exact brand fill; small text gets an independently
     // contrast-corrected accent. Custom palettes keep their own identity.
-    "--brand-logo": branded ? "#8758ff" : text,
+    "--brand-logo": branded ? "#e8822e" : text,
     "--agent-contribution": readable(p.base0E, surfaces),
     "--pr-open": readable(p.base0B, surfaces),
     "--pr-merged": readable(p.base0E, surfaces),

@@ -24,9 +24,9 @@ export const foundationSections: SectionLink[] = [
 ];
 
 const brandSwatches = [
-  { name: "Electric Violet", value: brandColors.electricViolet },
-  { name: "Eerie Black", value: brandColors.eerieBlack },
-  { name: "White Smoke", value: brandColors.whiteSmoke },
+  { name: "Toast", value: brandColors.toast },
+  { name: "Crust", value: brandColors.crust },
+  { name: "Crumb", value: brandColors.crumb },
 ];
 
 const semanticRoles = [

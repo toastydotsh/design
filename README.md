@@ -50,9 +50,9 @@ applyTheme(DEFAULT_THEME);
 
 ## Principles
 
-- Electric Violet `#8758ff`, Eerie Black `#181818` and White Smoke `#f2f2f2` are
-  the identity colors. Small text and button foregrounds use contrast-corrected
-  roles from `themeTokens`, because the exact violet does not reach 4.5:1.
+- Toast `#e8822e`, Crust `#241a14` and Crumb `#f8f0e6` are the identity colors.
+  Small text and button foregrounds use contrast-corrected roles from
+  `themeTokens`, because the exact toast orange does not reach 4.5:1.
 - Figtree is the interface family: Medium for body text, SemiBold for controls
   and subheadings. Manrope Bold sets sentence-case display headings.
 - Glass is for layers that float: menus, popovers, tooltips and dialogs are
