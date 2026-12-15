@@ -86,7 +86,7 @@ export function Button({
     "aria-disabled": loading || undefined,
     "data-loading": loading ? "" : undefined,
     "data-size": size ?? "default",
-    // Expose the variant for the shared surface, shape and glass treatments.
+    // Expose the variant for the shared surface and shape treatments.
     "data-variant": variant ?? "default",
     disabled: isDisabled,
     type: typeValue,
@@ -95,7 +95,7 @@ export function Button({
   const button = useRender({
     defaultTagName: "button",
     // Triggers that render a Button pass their own data-slot; the button keeps its own so
-    // shape, glass and pointer styles still apply.
+    // shared styles still apply.
     props: mergeProps<"button">(defaultProps, props, BUTTON_SLOT),
     render,
   });

@@ -1,5 +1,5 @@
 /* Square shape: every corner is square, including the radii built into each component,
-   inline styles and the pseudo-elements that draw inner hairlines and glass rims. */
+   inline styles and the pseudo-elements that draw inner hairlines. */
 :root *,
 :root *::before,
 :root *::after {

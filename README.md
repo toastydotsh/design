@@ -68,27 +68,11 @@ applyTheme(DEFAULT_THEME);
   `themeTokens`, because the exact toast orange does not reach 4.5:1.
 - Figtree is the interface family: Medium for body text, SemiBold for controls
   and subheadings. Manrope Bold sets sentence-case display headings.
-- Glass is for layers that float: menus, popovers, tooltips and dialogs are
-  frosted glass, sliding selection indicators are semi-transparent lenses, outline and
-  secondary buttons are clear glass, and brand buttons are tinted glass. Fields,
-  cards and reading surfaces stay solid; in light themes fields are white wells. `glass.css` owns the material, and
-  `prefers-reduced-transparency` swaps it for solid fills.
-- `startRefraction()` from `@toasty/design-web/lib/refraction` bends content at
-  glass edges in Chromium browsers, using a displacement map drawn for each
-  surface's size and radius. Other browsers, reduced transparency and forced
-  colors keep the frosted CSS glass.
-- Fields and panes are flat. Filled buttons lift slightly with
-  `--shadow-control` and settle when pressed or disabled. Cards use
-  `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus outlines,
-  selection and validation cues stay visible in every theme and in forced colors.
-- Glass reacts to the pointer (`startGlassMotion()` from
-  `@toasty/design-web/lib/glass-motion`). The pointer is a light source: glass
-  surfaces and fields within about 280px light the rim facing it. A glint follows
-  the pointer across a control, buttons swell on hover and press, and a held
-  button can be pulled a few pixels before springing back. Checkboxes are tinted
-  glass that pops in while the mark draws itself; only checks made after the first
-  interaction animate. Reduced motion keeps the light and glint but drops the
-  swell, pull and entrance animations.
+- Everything is flat and solid: no translucency, blur or highlights. Controls,
+  fields and panes have no shadow; in light themes fields are white wells. Cards
+  use `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus
+  outlines, selection and validation cues stay visible in every theme and in
+  forced colors.
 - Unavailable items keep full opacity but use the `--text-disabled` theme role, so
   a disabled tab, row or option reads differently from an available one. Disabled
   checkboxes and fields are hollow outlines, and checkbox labels dim with them.

@@ -40,49 +40,6 @@
   scroll-margin-block-start: 1.5rem;
 }
 
-.glass-stage {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 18% 30%,
-      color-mix(in srgb, var(--brand-toast) 55%, transparent),
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at 82% 75%,
-      color-mix(in srgb, var(--theme-info) 45%, transparent),
-      transparent 40%
-    ),
-    var(--panel);
-}
-.glass-stage-backdrop {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-logo);
-  font-size: clamp(4rem, 10vw, 8rem);
-  opacity: 0.9;
-}
-.glass-stage-content {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 1.25rem;
-  padding: 3.5rem 1.5rem;
-}
-.glass-stage-toolbar {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 0.5rem;
-}
-
 @media (max-width: 48rem) {
   .site-shell {
     grid-template-columns: minmax(0, 1fr);
