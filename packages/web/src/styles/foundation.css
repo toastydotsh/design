@@ -120,11 +120,9 @@
     text-underline-offset: 0.2em;
   }
 
-  /* Shadows read weakly on dark surfaces; a faint top highlight lifts the edge. */
+  /* Shadows read weakly on dark surfaces, so they are stronger there. */
   :root.dark {
-    --shadow-card:
-      0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.5),
-      inset 0 1px 0 rgb(255 255 255 / 0.05);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.5);
   }
 
   *,

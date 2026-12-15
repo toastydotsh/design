@@ -21,7 +21,7 @@ export const toggleVariants = cva(
       variant: {
         default: "border-transparent",
         outline:
-          "border-input bg-muted not-dark:bg-clip-padding shadow-xs/5 not-disabled:not-active:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/4%)] [:disabled,:active,[data-pressed]]:shadow-none",
+          "border-input bg-muted not-dark:bg-clip-padding shadow-xs/5 [:disabled,:active,[data-pressed]]:shadow-none",
       },
     },
   },
