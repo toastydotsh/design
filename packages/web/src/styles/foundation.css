@@ -197,14 +197,16 @@
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   flex: none;
   padding-block: 1.25rem;
 }
+/* The icon keeps its own colours, so it reads on every theme. The wordmark takes the
+   theme's logo colour. */
 .brand-wordmark {
   display: block;
-  inline-size: 7rem;
-  aspect-ratio: 472 / 122;
+  block-size: 1.5rem;
+  aspect-ratio: 564.2 / 172.2;
   background: var(--brand-logo);
   mask: url("../../assets/brand/wordmark.svg") center / contain no-repeat;
 }
@@ -212,8 +214,7 @@
   display: block;
   inline-size: 2rem;
   aspect-ratio: 1;
-  background: var(--brand-logo);
-  mask: url("../../assets/brand/icon.svg") center / contain no-repeat;
+  background: url("../../assets/brand/icon.svg") center / contain no-repeat;
 }
 .brand-environment {
   padding: 0.15rem 0.35rem;

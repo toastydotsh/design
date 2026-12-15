@@ -54,8 +54,16 @@ export function Foundations({ theme }: { theme: Base16Theme }) {
       <Section {...foundationSections[0]!}>
         <Example label="Wordmark and icon">
           <div className="flex flex-wrap items-center gap-8">
-            <span className="brand-wordmark" role="img" aria-label="toasty" />
-            <span className="brand-icon" role="img" aria-label="toasty icon" />
+            <span className="brand-lockup" role="img" aria-label="toasty">
+              <span className="brand-icon" />
+              <span className="brand-wordmark" />
+            </span>
+            <span
+              className="brand-icon"
+              role="img"
+              aria-label="toasty icon"
+              style={{ inlineSize: "4rem" }}
+            />
           </div>
         </Example>
         <Example label="Identity colors">

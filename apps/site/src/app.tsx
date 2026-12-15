@@ -32,8 +32,9 @@ export function App() {
       </a>
       <div className="site-shell">
         <aside className="site-sidebar">
-          <div className="brand-lockup">
-            <span className="brand-wordmark" role="img" aria-label="toasty" />
+          <div className="brand-lockup" role="img" aria-label="toasty">
+            <span className="brand-icon" />
+            <span className="brand-wordmark" />
           </div>
           <div className="mb-6 grid gap-2">
             <label htmlFor="theme" className="text-xs text-[var(--text-dim)]">

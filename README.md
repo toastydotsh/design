@@ -78,8 +78,8 @@ applyTheme(DEFAULT_THEME);
   checkboxes and fields are hollow outlines, and checkbox labels dim with them.
 - Selection moves instead of fading: segmented tabs, toggle groups and the
   highlight in menus and selects slide one shared fill to the new item.
-- Use the logo SVGs. Do not recreate the wordmark in live text. The toast slice
-  logos are placeholders until final artwork is ready.
+- Use the logo SVGs. Do not recreate the wordmark in live text. The toast icon
+  keeps its own colours on every theme; the wordmark takes `--brand-logo`.
 - Every corner is square: controls, fields, popups, cards, dialogs and the
   indicators inside them. `packages/web/src/styles/shape.css` owns this and
   overrides the radii built into each component.
