@@ -479,55 +479,31 @@
    already contrast-corrected by @toasty/tokens, including custom palettes. */
 [data-slot="button"] {
   font-weight: 600;
-  box-shadow:
-    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
-    var(--lift-shadow, 0 0 #0000);
-  transition-property: background-color, color, box-shadow, transform, translate;
-  transition-duration: 120ms, 120ms, 180ms, 200ms, 180ms;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000);
+  transition-property: background-color, color, box-shadow;
+  transition-duration: 120ms;
 }
 
-/* Lift and tilt: hovered buttons and .tilt elements rise and lean toward the mouse.
-   lib/tilt.ts sets --tilt-x and --tilt-y. Nothing scales and the tilt follows the pointer
-   with only a brief transition, because Chrome keeps animated 3D layers blurry; leaving
-   eases back to flat. Ghost, link and unavailable buttons stay put, pressing settles a
-   button, and reduced motion keeps only the shadow. */
+/* Lift and tilt: lib/tilt.ts marks the hovered .tilt element with data-tilting and sets
+   --tilt-x and --tilt-y. The element lifts flat and only its .tilt-surface tilts, because
+   Chrome blurs text in 3D layers. Reduced motion keeps only the shadow. */
 .tilt {
+  transition: translate 180ms ease;
+}
+.tilt-surface {
   transition:
-    transform 200ms ease-out,
-    translate 180ms ease;
+    transform 60ms ease-out,
+    box-shadow 180ms ease;
 }
-@media (hover: hover) {
-  [data-slot="button"]:not(
-      [data-variant="ghost"],
-      [data-variant="link"],
-      :disabled,
-      [data-disabled]
-    ):hover {
-    --lift-shadow: var(--shadow-card);
-  }
+.tilt[data-tilting] .tilt-surface {
+  box-shadow: var(--shadow-overlay);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(
-    .tilt,
-    [data-slot="button"]:not(
-      [data-variant="ghost"],
-      [data-variant="link"],
-      :disabled,
-      [data-disabled]
-    )
-  ):hover {
+@media (prefers-reduced-motion: no-preference) {
+  .tilt[data-tilting] {
     translate: 0 calc(var(--lift-distance, 2px) * -1);
+  }
+  .tilt[data-tilting] .tilt-surface {
     transform: perspective(40rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  }
-  /* While hovered, the tilt tracks the pointer almost immediately. */
-  [data-slot="button"]:hover {
-    transition-duration: 120ms, 120ms, 180ms, 60ms, 180ms;
-  }
-  .tilt:hover {
-    transition-duration: 60ms, 180ms;
-  }
-  [data-slot="button"]:active {
-    translate: 0 0;
   }
 }
 [data-slot="button"]::before {

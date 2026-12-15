@@ -182,7 +182,7 @@ function Swatch({
 }) {
   return (
     <div className="swatch tilt space-y-2">
-      <div className={`swatch-color ${className}`} style={{ background: color }} />
+      <div className={`tilt-surface ${className}`} style={{ background: color }} />
       <p className="text-sm font-semibold">{name}</p>
       <p className="font-mono text-xs text-[var(--text-dim)]">{children}</p>
     </div>

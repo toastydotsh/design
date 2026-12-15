@@ -1,13 +1,7 @@
 /**
- * Tilts buttons and `.tilt` elements toward the mouse. components.css lifts them on hover
- * and turns --tilt-x and --tilt-y into a 3D rotation; reduced motion drops both.
+ * Tilts `.tilt` elements toward the mouse. The hovered element gets data-tilting, --tilt-x
+ * and --tilt-y; components.css lifts it and tilts its `.tilt-surface`.
  */
-
-/** Elements that lift and tilt. Ghost and link buttons have no surface to lift. */
-const TILTABLE = [
-  ".tilt",
-  '[data-slot="button"]:not([data-variant="ghost"], [data-variant="link"], :disabled, [data-disabled])',
-].join(", ");
 
 /** Largest tilt toward the pointer, in degrees: leaning up and down (around the x axis)
     and side to side (around the y axis). Side to side reads better, so it leans further. */
@@ -19,18 +13,24 @@ export function startTilt(root: Document = document): () => void {
   let current: HTMLElement | null = null;
 
   const flatten = () => {
-    current?.style.removeProperty("--tilt-x");
-    current?.style.removeProperty("--tilt-y");
+    if (!current) return;
+    delete current.dataset.tilting;
+    for (const property of ["--tilt-x", "--tilt-y"]) {
+      current.style.removeProperty(property);
+    }
     current = null;
   };
 
   const move = (event: PointerEvent) => {
     if (event.pointerType !== "mouse") return;
-    const target = (event.target as Element | null)?.closest<HTMLElement>(TILTABLE) ?? null;
+    const target = (event.target as Element | null)?.closest<HTMLElement>(".tilt") ?? null;
     if (target !== current) flatten();
     if (!target) return;
 
-    current = target;
+    if (!current) {
+      current = target;
+      target.dataset.tilting = "";
+    }
     const box = target.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
     const y = (event.clientY - box.top) / box.height - 0.5;
