@@ -567,7 +567,7 @@
     pointer-events: none;
     background: radial-gradient(
       circle 12rem at var(--glow-x, 50%) var(--glow-y, 50%),
-      rgb(255 255 255 / 0.18),
+      rgb(255 255 255 / 0.1),
       transparent
     );
     opacity: 0;
