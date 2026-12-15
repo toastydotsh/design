@@ -36,7 +36,10 @@ export function AvatarFallback({
 }: AvatarPrimitive.Fallback.Props): React.ReactElement {
   return (
     <AvatarPrimitive.Fallback
-      className={cn("flex size-full items-center justify-center rounded-full bg-muted", className)}
+      className={cn(
+        "flex size-full items-center justify-center rounded-full bg-[var(--control-surface)] text-[var(--control-surface-text)]",
+        className,
+      )}
       data-slot="avatar-fallback"
       {...props}
     />
