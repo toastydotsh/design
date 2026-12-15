@@ -49,7 +49,6 @@ function scheme(name: string, variant: Base16Theme["variant"], colors: string): 
   };
 }
 
-// Base16 community palettes. Attribution and source links: ../README.md.
 export const BUILTIN_THEMES: Base16Theme[] = [
   scheme(
     "toasty dark",
@@ -60,146 +59,6 @@ export const BUILTIN_THEMES: Base16Theme[] = [
     "toasty light",
     "light",
     "f8f0e6 f0e4d4 e0d0bc 8a7766 6b5848 241a14 241a14 241a14 b83242 a2501c 7f5f12 4e7a2c 2a7268 e8822e a85418 9a5a4a",
-  ),
-  scheme(
-    "Gruvbox dark",
-    "dark",
-    "282828 3c3836 504945 665c54 bdae93 d5c4a1 ebdbb2 fbf1c7 fb4934 fe8019 fabd2f b8bb26 8ec07c 83a598 d3869b d65d0e",
-  ),
-  scheme(
-    "Gruvbox light",
-    "light",
-    "fbf1c7 ebdbb2 d5c4a1 bdae93 665c54 504945 3c3836 282828 9d0006 af3a03 b57614 79740e 427b58 076678 8f3f71 d65d0e",
-  ),
-  scheme(
-    "Solarized dark",
-    "dark",
-    "002b36 073642 586e75 657b83 839496 93a1a1 eee8d5 fdf6e3 dc322f cb4b16 b58900 859900 2aa198 268bd2 6c71c4 d33682",
-  ),
-  scheme(
-    "Solarized light",
-    "light",
-    "fdf6e3 eee8d5 93a1a1 839496 657b83 586e75 073642 002b36 dc322f cb4b16 b58900 859900 2aa198 268bd2 6c71c4 d33682",
-  ),
-  scheme(
-    "Nord",
-    "dark",
-    "2e3440 3b4252 434c5e 4c566a d8dee9 e5e9f0 eceff4 8fbcbb bf616a d08770 ebcb8b a3be8c 88c0d0 81a1c1 b48ead 5e81ac",
-  ),
-  scheme(
-    "Dracula",
-    "dark",
-    "282936 3a3c4e 4d4f68 626483 62d6e8 e9e9f4 f1f2f8 f7f7fb ea51b2 b45bcf 00f769 ebff87 a1efe4 62d6e8 b45bcf 00f769",
-  ),
-  scheme(
-    "One dark",
-    "dark",
-    "282c34 353b45 3e4451 545862 565c64 abb2bf b6bdca c8ccd4 e06c75 d19a66 e5c07b 98c379 56b6c2 61afef c678dd be5046",
-  ),
-  scheme(
-    "Tomorrow night",
-    "dark",
-    "1d1f21 282a2e 373b41 969896 b4b7b4 c5c8c6 e0e0e0 ffffff cc6666 de935f f0c674 b5bd68 8abeb7 81a2be b294bb a3685a",
-  ),
-  scheme(
-    "Tomorrow",
-    "light",
-    "ffffff e0e0e0 d6d6d6 8e908c 969896 4d4d4c 282a2e 1d1f21 c82829 f5871f eab700 718c00 3e999f 4271ae 8959a8 a3685a",
-  ),
-  scheme(
-    "Monokai",
-    "dark",
-    "272822 383830 49483e 75715e a59f85 f8f8f2 f5f4f1 f9f8f5 f92672 fd971f f4bf75 a6e22e a1efe4 66d9ef ae81ff cc6633",
-  ),
-  scheme(
-    "Ocean",
-    "dark",
-    "2b303b 343d46 4f5b66 65737e a7adba c0c5ce dfe1e8 eff1f5 bf616a d08770 ebcb8b a3be8c 96b5b4 8fa1b3 b48ead ab7967",
-  ),
-  scheme(
-    "Eighties",
-    "dark",
-    "2d2d2d 393939 515151 747369 a09f93 d3d0c8 e8e6df f2f0ec f2777a f99157 ffcc66 99cc99 66cccc 6699cc cc99cc d27b53",
-  ),
-  scheme(
-    "Mocha",
-    "dark",
-    "3b3228 534636 645240 7e705a b8afad d0c8c6 e9e1dd f5eeeb cb6077 d28b71 f4bc87 beb55b 7bbda4 8ab3b5 a89bb9 bb9584",
-  ),
-  scheme(
-    "Material",
-    "dark",
-    "263238 2e3c43 314549 546e7a b2ccd6 eeffff eeffff ffffff f07178 f78c6c ffcb6b c3e88d 89ddff 82aaff c792ea ff5370",
-  ),
-  scheme(
-    "Palenight",
-    "dark",
-    "292d3e 444267 32374d 676e95 8796b0 959dcb 959dcb ffffff f07178 f78c6c ffcb6b c3e88d 89ddff 82aaff c792ea ff5370",
-  ),
-  scheme(
-    "Catppuccin mocha",
-    "dark",
-    "1e1e2e 181825 313244 45475a 585b70 cdd6f4 f5e0dc b4befe f38ba8 fab387 f9e2af a6e3a1 94e2d5 89b4fa cba6f7 f2cdcd",
-  ),
-  scheme(
-    "Catppuccin latte",
-    "light",
-    "eff1f5 e6e9ef ccd0da bcc0cc acb0be 4c4f69 dc8a78 7287fd d20f39 fe640b df8e1d 40a02b 179299 1e66f5 8839ef dd7878",
-  ),
-  scheme(
-    "Rose pine",
-    "dark",
-    "191724 1f1d2e 26233a 6e6a86 908caa e0def4 e0def4 524f67 eb6f92 f6c177 eb6f92 31748f 9ccfd8 c4a7e7 f6c177 524f67",
-  ),
-  scheme(
-    "One light",
-    "light",
-    "fafafa f0f0f1 e5e5e6 a0a1a7 696c77 383a42 202227 090a0b ca1243 d75f00 c18401 50a14f 0184bc 4078f2 a626a4 986801",
-  ),
-  scheme(
-    "Rose pine dawn",
-    "light",
-    "faf4ed fffaf3 f2e9de 9893a5 797593 575279 575279 cecacd b4637a ea9d34 d7827e 286983 56949f 907aa9 ea9d34 cecacd",
-  ),
-  scheme(
-    "Atelier Lakeside light",
-    "light",
-    "ebf8ff c1e4f6 7ea2b4 7195a8 5a7b8c 516d7b 1f292e 161b1d d22d72 935c25 8a8a0f 568c3b 2d8f6f 257fad 6b6bb8 b72dd2",
-  ),
-  scheme(
-    "Ayu light",
-    "light",
-    "f8f9fa edeff1 d2d4d8 a0a6ac 8a9199 5c6166 4e5257 404447 f07171 fa8d3e f2ae49 6cbf49 4cbf99 399ee6 a37acc e6ba7e",
-  ),
-  scheme(
-    "Everforest light",
-    "light",
-    "fdf6e3 f4f0d9 e6e2cc 939f91 829181 5c6a72 475258 2d353b f85552 f57d26 dfa000 8da101 35a77c 3a94c5 df69ba 829181",
-  ),
-  scheme(
-    "Flexoki light",
-    "light",
-    "fffcf0 f2f0e5 e6e4d9 cecdc3 9f9d96 403e3c 282726 100f0f af3029 bc5215 ad8301 66800b 24837b 205ea6 5e409d a02f6f",
-  ),
-  scheme(
-    "Material lighter",
-    "light",
-    "fafafa e7eaec cceae7 ccd7da 8796b0 80cbc4 43a39a 000000 ff5370 f76d47 ffb62c 91b859 39adb5 6182b8 7c4dff e53935",
-  ),
-  scheme(
-    "PaperColor light",
-    "light",
-    "eeeeee c4c4c4 9e9e9e 858585 6b6b6b 5e5e5e 525252 444444 d70000 d75f00 d75f00 008700 0087af 005f87 8700af af0000",
-  ),
-  scheme(
-    "Selenized light",
-    "light",
-    "fbf3db ece3cc d5cdb6 909995 909995 53676d 3a4d53 3a4d53 cc1729 bc5819 a78300 428b00 00978a 006dce 825dc0 c44392",
-  ),
-  scheme(
-    "Tokyo night light",
-    "light",
-    "d5d6db cbccd1 dfe0e5 9699a3 4c505e 343b59 1a1b26 1a1b26 343b58 965027 166775 485e30 3e6968 34548a 5a4a78 8c4351",
   ),
 ];
 export const DEFAULT_THEME = BUILTIN_THEMES[1]!;
@@ -340,7 +199,7 @@ function contributionRamp(color: string, backgrounds: string[]): string[] {
 /** Semantic UI and syntax roles share a palette. Text is contrast-corrected, raw swatches are preserved. */
 export function themeTokens(theme: Base16Theme): Record<string, string> {
   const p = theme.palette;
-  const branded = BUILTIN_THEMES.slice(0, 2).some(
+  const branded = BUILTIN_THEMES.some(
     (builtin) =>
       builtin.name === theme.name && BASE16_KEYS.every((key) => builtin.palette[key] === p[key]),
   );

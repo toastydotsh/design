@@ -67,7 +67,7 @@ export function App() {
             <h1 className="display-heading text-[3rem]">Design system</h1>
             <p className="max-w-prose text-sm text-[var(--text-dim)]">
               Tokens and web components shared across toasty products. Switch themes to check every
-              component against each palette.
+              component in light and dark.
             </p>
           </header>
           <Foundations theme={theme} />

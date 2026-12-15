@@ -21,7 +21,7 @@ bun run dev
 ```
 
 The site opens at http://127.0.0.1:5180. Set `PORT` to change it. Use the theme
-picker in the sidebar to check components against every built-in palette.
+picker in the sidebar to check components in toasty light and toasty dark.
 
 ## Checks
 
