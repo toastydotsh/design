@@ -81,7 +81,7 @@ export function TabsTab({
   return (
     <TabsPrimitive.Tab
       className={cn(
-        "relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap rounded-md border border-transparent font-medium text-base outline-none transition-[color,background-color,box-shadow] hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:text-foreground data-disabled:opacity-64 sm:text-sm",
+        "relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap rounded-md border border-transparent font-medium text-base outline-none transition-[color,background-color,box-shadow] hover:text-muted-foreground data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:text-foreground data-disabled:opacity-64 sm:text-sm",
         segmentedControlItemLayoutClassName,
         segmentedControlItemSizeClassNames[resolvedSize],
         className,
@@ -131,10 +131,7 @@ export function TabsPanel({
   return (
     <TabsPrimitive.Panel
       // Base UI panels are keyboard-focusable, so keep a visible focus indicator.
-      className={cn(
-        "flex-1 outline-none focus-visible:ring-2 focus-visible:ring-ring [&[hidden]]:hidden",
-        className,
-      )}
+      className={cn("flex-1 outline-none [&[hidden]]:hidden", className)}
       data-slot="tabs-content"
       keepMounted={keepMounted ?? true}
       render={

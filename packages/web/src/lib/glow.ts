@@ -9,6 +9,7 @@ const GLOWING = [
   '[data-slot="menu-checkbox-item"]',
   '[data-slot="menu-radio-item"]',
   '[data-slot="menu-sub-trigger"]',
+  '[data-slot="checkbox"]',
   '[data-slot="input-group"]',
   // A field inside an input group lights the whole group instead.
   ':is([data-slot="input-control"], [data-slot="textarea-control"]):not([data-slot="input-group"] *)',

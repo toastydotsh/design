@@ -70,9 +70,10 @@ applyTheme(DEFAULT_THEME);
   and subheadings. Manrope Bold sets sentence-case display headings.
 - Everything is flat and solid: no translucency, blur or highlights. Controls,
   fields and panes have no shadow; in light themes fields are white wells. Cards
-  use `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus
-  outlines, selection and validation cues stay visible in every theme and in
-  forced colors.
+  use `--shadow-card` and overlays the strongest, `--shadow-overlay`.
+- Focus and selection show as fills, never outlines or rings: a focused control
+  tints itself with its own text colour, and selected items take the selected fill.
+  Forced colors fall back to a system outline. Validation keeps its red boundary.
 - A soft, wide light follows the mouse across hovered buttons, tabs, toggles, fields,
   select and menu rows and `.glow` elements, between the fill and the label. Call `startGlow()` from
   `@toasty/design-web/lib/glow` once.

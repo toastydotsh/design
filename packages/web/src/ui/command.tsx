@@ -114,10 +114,7 @@ export function CommandInput({
     <div className="shrink-0 px-4 pt-2 pb-4" data-slot="command-search">
       <AutocompleteInput
         autoFocus
-        className={cn(
-          "border-transparent! bg-transparent! shadow-none before:hidden has-focus-visible:ring-0",
-          className,
-        )}
+        className={cn("border-transparent! bg-transparent! shadow-none before:hidden", className)}
         placeholder={placeholder}
         size="lg"
         startAddon={<SearchIcon />}

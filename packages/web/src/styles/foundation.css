@@ -242,9 +242,13 @@
 }
 
 @layer base {
+  /* Focus shows as a fill, never an outline: controls tint themselves (components.css), and
+     links and other focusable regions get a light tint behind them. */
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline: none;
+  }
+  :where(a, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    background-color: color-mix(in srgb, currentColor 14%, transparent);
   }
   :where(main, section, article, header, aside, nav) {
     min-inline-size: 0;
@@ -269,4 +273,15 @@
 }
 .skip-link:focus {
   transform: none;
+}
+
+/* Forced colours drop fills, so focus falls back to a system-coloured outline there. */
+@media (forced-colors: active) {
+  :focus-visible,
+  :is([data-slot="input-control"], [data-slot="textarea-control"], [data-slot="input-group"]):has(
+    :focus-visible
+  ) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
