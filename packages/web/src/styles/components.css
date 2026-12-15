@@ -510,25 +510,45 @@
   box-shadow: none;
 }
 
-/* A soft light follows the mouse across hovered buttons, tabs, toggles and .glow
-   elements (lib/glow.ts sets --glow-x and --glow-y). It sits between the fill and the
-   label, so text stays crisp. Link and unavailable controls stay unlit. */
+/* A soft light follows the mouse across hovered buttons, tabs, toggles, select and menu
+   rows and .glow elements (lib/glow.ts sets --glow-x and --glow-y). It sits between the
+   fill and the label, so text stays crisp. Link and unavailable controls stay unlit. */
 @media (hover: hover) {
   :is(
     [data-slot="button"]:not([data-variant="link"]),
     [data-slot="tabs-tab"],
     [data-slot="toggle"],
+    [data-slot="select-trigger"],
+    [data-slot="select-item"],
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="menu-sub-trigger"],
     .glow
   ) {
     isolation: isolate;
   }
-  .glow {
+  /* Buttons, tabs, toggles and triggers are already positioned; rows and .glow are not. */
+  :is(
+    [data-slot="select-item"],
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="menu-sub-trigger"],
+    .glow
+  ) {
     position: relative;
   }
   :is(
     [data-slot="button"]:not([data-variant="link"]),
     [data-slot="tabs-tab"],
     [data-slot="toggle"],
+    [data-slot="select-trigger"],
+    [data-slot="select-item"],
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    [data-slot="menu-sub-trigger"],
     .glow
   )::after {
     content: "";
@@ -549,6 +569,12 @@
       [data-slot="button"]:not([data-variant="link"]),
       [data-slot="tabs-tab"],
       [data-slot="toggle"],
+      [data-slot="select-trigger"],
+      [data-slot="select-item"],
+      [data-slot="menu-item"],
+      [data-slot="menu-checkbox-item"],
+      [data-slot="menu-radio-item"],
+      [data-slot="menu-sub-trigger"],
       .glow
     ):not(:disabled, [data-disabled]):hover::after {
     opacity: 1;

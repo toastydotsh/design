@@ -1,5 +1,16 @@
 /** Controls that light up under the mouse. components.css draws the light. */
-const GLOWING = '[data-slot="button"], [data-slot="tabs-tab"], [data-slot="toggle"], .glow';
+const GLOWING = [
+  '[data-slot="button"]',
+  '[data-slot="tabs-tab"]',
+  '[data-slot="toggle"]',
+  '[data-slot="select-trigger"]',
+  '[data-slot="select-item"]',
+  '[data-slot="menu-item"]',
+  '[data-slot="menu-checkbox-item"]',
+  '[data-slot="menu-radio-item"]',
+  '[data-slot="menu-sub-trigger"]',
+  ".glow",
+].join(", ");
 
 /**
  * Moves the soft hover light to the mouse. components.css draws it at --glow-x and
