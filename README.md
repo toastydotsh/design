@@ -73,6 +73,10 @@ applyTheme(DEFAULT_THEME);
   use `--shadow-card` and overlays the strongest, `--shadow-overlay`. Focus
   outlines, selection and validation cues stay visible in every theme and in
   forced colors.
+- Buttons and `.tilt` elements lift on hover and lean toward the mouse, more side to
+  side than up and down. Call `startTilt()` from `@toasty/design-web/lib/tilt` once.
+  Ghost, link and unavailable buttons stay put, and reduced motion keeps only the
+  hover shadow.
 - Unavailable items keep full opacity but use the `--text-disabled` theme role, so
   a disabled tab, row or option reads differently from an available one. Disabled
   checkboxes and fields are hollow outlines, and checkbox labels dim with them.

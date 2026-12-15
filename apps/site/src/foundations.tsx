@@ -1,4 +1,4 @@
-import { useEffect, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   BASE16_KEYS,
   BUILTIN_THEMES,
@@ -169,24 +169,6 @@ function ThemesPage() {
   );
 }
 
-/** Largest tilt toward the pointer, in degrees. */
-const MAX_TILT = 10;
-
-/** Tilts the swatch toward a mouse pointer. Styles only, so moving never re-renders. */
-function tilt(event: PointerEvent<HTMLDivElement>) {
-  if (event.pointerType !== "mouse") return;
-  const box = event.currentTarget.getBoundingClientRect();
-  const x = (event.clientX - box.left) / box.width - 0.5;
-  const y = (event.clientY - box.top) / box.height - 0.5;
-  event.currentTarget.style.setProperty("--tilt-x", `${(-y * MAX_TILT * 2).toFixed(2)}deg`);
-  event.currentTarget.style.setProperty("--tilt-y", `${(x * MAX_TILT * 2).toFixed(2)}deg`);
-}
-
-function untilt(event: PointerEvent<HTMLDivElement>) {
-  event.currentTarget.style.removeProperty("--tilt-x");
-  event.currentTarget.style.removeProperty("--tilt-y");
-}
-
 function Swatch({
   color,
   name,
@@ -199,7 +181,7 @@ function Swatch({
   children: ReactNode;
 }) {
   return (
-    <div className="swatch space-y-2" onPointerMove={tilt} onPointerLeave={untilt}>
+    <div className="swatch tilt space-y-2">
       <div className={`swatch-color ${className}`} style={{ background: color }} />
       <p className="text-sm font-semibold">{name}</p>
       <p className="font-mono text-xs text-[var(--text-dim)]">{children}</p>

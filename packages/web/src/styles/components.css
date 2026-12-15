@@ -479,9 +479,57 @@
    already contrast-corrected by @toasty/tokens, including custom palettes. */
 [data-slot="button"] {
   font-weight: 600;
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000);
-  transition-property: background-color, color, box-shadow;
-  transition-duration: 120ms;
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--lift-shadow, 0 0 #0000);
+  transition-property: background-color, color, box-shadow, transform, translate, scale;
+  transition-duration: 120ms, 120ms, 180ms, 120ms, 180ms, 180ms;
+}
+
+/* Lift and tilt: hovered buttons and .tilt elements rise, grow a little and lean toward
+   the mouse. lib/tilt.ts sets --tilt-x and --tilt-y. Ghost, link and unavailable buttons
+   stay put, pressing settles a button, and reduced motion keeps only the shadow. */
+:is(.tilt, [data-slot="button"]:not([data-variant="ghost"], [data-variant="link"])) {
+  transform: perspective(40rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+.tilt {
+  transition:
+    transform 120ms ease-out,
+    translate 180ms ease,
+    scale 180ms ease;
+}
+@media (hover: hover) {
+  [data-slot="button"]:not(
+      [data-variant="ghost"],
+      [data-variant="link"],
+      :disabled,
+      [data-disabled]
+    ):hover {
+    --lift-shadow: var(--shadow-card);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(
+    .tilt,
+    [data-slot="button"]:not(
+      [data-variant="ghost"],
+      [data-variant="link"],
+      :disabled,
+      [data-disabled]
+    )
+  ):hover {
+    translate: 0 calc(var(--lift-distance, 2px) * -1);
+    scale: 1.04;
+  }
+  [data-slot="button"]:active {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.tilt, [data-slot="button"]) {
+    transform: none;
+  }
 }
 [data-slot="button"]::before {
   box-shadow: none;
