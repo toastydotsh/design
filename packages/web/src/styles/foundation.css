@@ -80,11 +80,11 @@
   --color-ring: var(--theme-ring);
   --color-surface-ink: var(--surface-ink);
   --color-surface-inverse: var(--surface-inverse);
-  --radius-xs: 0.1875rem;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
   --animate-ticker: ticker 36s linear infinite;
   --animate-skeleton: skeleton 2s linear infinite;
 }
@@ -222,7 +222,6 @@
 .brand-environment {
   padding: 0.15rem 0.35rem;
   border: 1px solid currentColor;
-  border-radius: 4px;
   color: var(--text-dim);
   font-size: 0.625rem;
   font-weight: 600;

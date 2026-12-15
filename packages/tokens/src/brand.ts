@@ -18,12 +18,13 @@ export const fontWeights = {
   display: 700,
 } as const;
 
+/** Every corner is square. The scale is kept so consumers can still look up a step. */
 export const radii = {
-  xs: "0.1875rem",
-  sm: "0.25rem",
-  md: "0.375rem",
-  lg: "0.5rem",
-  xl: "0.75rem",
+  xs: "0",
+  sm: "0",
+  md: "0",
+  lg: "0",
+  xl: "0",
 } as const;
 
 export const typeScale = {

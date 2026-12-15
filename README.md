@@ -69,7 +69,7 @@ applyTheme(DEFAULT_THEME);
 - Figtree is the interface family: Medium for body text, SemiBold for controls
   and subheadings. Manrope Bold sets sentence-case display headings.
 - Glass is for layers that float: menus, popovers, tooltips and dialogs are
-  frosted glass, sliding selection pills are semi-transparent lenses, outline and
+  frosted glass, sliding selection indicators are semi-transparent lenses, outline and
   secondary buttons are clear glass, and brand buttons are tinted glass. Fields,
   cards and reading surfaces stay solid; in light themes fields are white wells. `glass.css` owns the material, and
   `prefers-reduced-transparency` swaps it for solid fills.
@@ -96,11 +96,9 @@ applyTheme(DEFAULT_THEME);
   highlight in menus and selects slide one shared fill to the new item.
 - Use the logo SVGs. Do not recreate the wordmark in live text. The toast slice
   logos are placeholders until final artwork is ready.
-- Shapes are pills. Controls, segmented tracks, badges and menu rows are full
-  pills; multiline fields and popups use a 20px radius, and cards, dialogs and
-  alerts use 24px. Nested corners are concentric: an inner radius is the outer
-  radius minus the gap between them, so menu and select rows share their popup's
-  curve. `packages/web/src/styles/shape.css` owns these radii.
+- Every corner is square: controls, fields, popups, cards, dialogs and the
+  indicators inside them. `packages/web/src/styles/shape.css` owns this and
+  overrides the radii built into each component.
 
 ## Fonts
 

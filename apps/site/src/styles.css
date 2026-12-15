@@ -24,7 +24,6 @@
 .nav-link {
   display: block;
   padding: 0.375rem 0.625rem;
-  border-radius: var(--radius-sm);
   color: var(--text-dim);
   font-size: var(--text-body);
   text-decoration: none;
@@ -44,7 +43,6 @@
 .glass-stage {
   position: relative;
   overflow: hidden;
-  border-radius: 2rem;
   background:
     radial-gradient(
       circle at 18% 30%,
@@ -83,12 +81,6 @@
   justify-content: center;
   gap: 1rem;
   padding: 0.5rem;
-  border-radius: 9999px;
-}
-
-/* Example panels hold surfaces, so their radius sits one step above a card's. */
-.example-panel {
-  border-radius: 2rem;
 }
 
 @media (max-width: 48rem) {
