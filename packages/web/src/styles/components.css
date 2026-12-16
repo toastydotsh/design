@@ -650,6 +650,52 @@
 [data-slot="tabs-list"] {
   max-inline-size: 100%;
 }
+/* A sideways scroller, such as a tab row that does not fit, fades out at an edge that
+   still has content past it. The fade follows the scroll position; a row that fits has
+   no scroll timeline and no fade. */
+@property --scroll-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-inline {
+  from {
+    --scroll-fade-start: 0px;
+    --scroll-fade-end: 2rem;
+  }
+  4% {
+    --scroll-fade-start: 2rem;
+  }
+  96% {
+    --scroll-fade-end: 2rem;
+  }
+  to {
+    --scroll-fade-start: 2rem;
+    --scroll-fade-end: 0px;
+  }
+}
+.scroll-fade-inline {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-fade-inline {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--scroll-fade-start),
+      #000 calc(100% - var(--scroll-fade-end)),
+      transparent
+    );
+    animation: scroll-fade-inline linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
 /* One opaque selected surface for navigation and segmented controls. */
 :is(
   .nav-link[aria-current="page"],

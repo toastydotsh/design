@@ -86,6 +86,9 @@ applyTheme(DEFAULT_THEME);
   checkboxes and fields are hollow outlines, and checkbox labels dim with them.
 - Selection moves instead of fading: segmented tabs, toggle groups and the
   highlight in menus and selects slide one shared fill to the new item.
+- A row that does not fit, such as tabs in a narrow bar, scrolls sideways instead
+  of wrapping or squeezing. Wrap it in `.scroll-fade-inline`: it fades out at
+  whichever edge still has content past it.
 - Use the logo SVGs. Do not recreate the wordmark in live text. The toast icon
   keeps its own colours on every theme; the wordmark takes `--brand-logo`.
 - Every corner is square: controls, fields, popups, cards, dialogs and the
