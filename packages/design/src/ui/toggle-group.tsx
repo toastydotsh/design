@@ -15,7 +15,14 @@ export const ToggleGroupContext: React.Context<VariantProps<typeof toggleVariant
     variant: "default",
   });
 
-type IndicatorBox = { left: number; top: number; width: number; height: number };
+type IndicatorBox = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  /** Set when a resize moved the item: the fill follows at once instead of sliding. */
+  instant: boolean;
+};
 
 /** Track the single pressed item so one shared fill can slide between items. */
 function usePressedItemBox(
@@ -31,7 +38,7 @@ function usePressedItemBox(
       return;
     }
 
-    const measure = () => {
+    const measure = (instant: boolean) => {
       const pressed = element.querySelectorAll<HTMLElement>(
         ':scope > [data-slot="toggle"][data-pressed]',
       );
@@ -41,16 +48,27 @@ function usePressedItemBox(
         return;
       }
       const item = pressed[0]!;
-      setBox({
+      const next = {
         left: item.offsetLeft,
         top: item.offsetTop,
         width: item.offsetWidth,
         height: item.offsetHeight,
-      });
+        instant,
+      };
+      setBox((current) =>
+        current &&
+        current.left === next.left &&
+        current.top === next.top &&
+        current.width === next.width &&
+        current.height === next.height &&
+        current.instant === next.instant
+          ? current
+          : next,
+      );
     };
 
-    measure();
-    const mutations = new MutationObserver(measure);
+    measure(true);
+    const mutations = new MutationObserver(() => measure(false));
     mutations.observe(element, {
       attributes: true,
       attributeFilter: ["data-pressed"],
@@ -58,7 +76,9 @@ function usePressedItemBox(
       subtree: true,
     });
     // Environments without ResizeObserver still track selection changes, just not resizes.
-    const resizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    // A resize, such as the sidebar opening, snaps the fill so it never trails its item.
+    const resizes =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => measure(true));
     resizes?.observe(element);
     return () => {
       mutations.disconnect();
@@ -119,6 +139,7 @@ export function ToggleGroup({
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-0 -z-10 rounded-md bg-[var(--selected-fill)] transition-[width,height,translate,background-color]"
           data-slot="toggle-group-indicator"
+          data-instant={indicator.instant ? "" : undefined}
           style={{
             width: indicator.width,
             height: indicator.height,
