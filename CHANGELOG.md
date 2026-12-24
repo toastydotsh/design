@@ -2,6 +2,20 @@
 
 Every release of `@toasty/design` on [ants.land](https://ants.land/@toasty/design).
 
+## 0.4.1
+
+### Added
+
+- Every export has a description, which editors show on hover.
+- The package is licensed under Apache-2.0 and links to its
+  [source repository](https://github.com/toastydotsh/design). The fonts keep the SIL
+  Open Font License.
+
+### Changed
+
+- The Vite plugin ships the list of modules it pre-bundles, so it no longer reads
+  files when the dev server starts.
+
 ## 0.4.0
 
 ### Added
