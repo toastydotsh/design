@@ -48,6 +48,14 @@ This builds the site with the Cloudflare Vite plugin and deploys it with the
 [`cf` CLI](https://www.npmjs.com/package/cf). Sign in first with
 `bunx cf auth login`.
 
+## Publish
+
+Bump `version` in `packages/design/package.json` and add the release to
+[CHANGELOG.md](CHANGELOG.md), with what was added, changed, fixed or removed.
+Then run `sh scripts/publish.sh` after signing in to ants.land once with
+`ant login`. It packs a copy of only the package's files, since `ant publish`
+packs the whole directory it runs in. Pass `--dry-run` to check the payload.
+
 ## Use it
 
 `@toasty/design` is published to [ants.land](https://ants.land/@toasty/design).
