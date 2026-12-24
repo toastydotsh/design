@@ -158,7 +158,8 @@ export function contrast(a: string, b: string): number {
   const [low, high] = [luminance(a), luminance(b)].sort((a, b) => a - b);
   return (high! + 0.05) / (low! + 0.05);
 }
-function mix(a: string, b: string, amount: number): string {
+/** Blends two hex colours; `amount` is the share of `b`, from 0 to 1. */
+export function mix(a: string, b: string, amount: number): string {
   return `#${[1, 3, 5]
     .map((i) =>
       Math.round(
