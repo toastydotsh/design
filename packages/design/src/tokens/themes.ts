@@ -38,7 +38,7 @@ export const DEFAULT_PREFERENCES: ThemePreferences = {
 /** Maximum saved custom palettes for each appearance. */
 export const MAX_CUSTOM_THEMES = 20;
 
-function scheme(name: string, variant: Base16Theme["variant"], colors: string): Base16Theme {
+export function scheme(name: string, variant: Base16Theme["variant"], colors: string): Base16Theme {
   const values = colors.split(" ");
   return {
     name,
