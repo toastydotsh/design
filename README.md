@@ -133,8 +133,9 @@ applyTheme(DEFAULT_THEME);
   indicators inside them. `packages/design/src/styles/shape.css` owns this and
   overrides the radii built into each component.
 
-## Fonts
+## License
 
+`@toasty/design` is licensed under [Apache-2.0](LICENSE), except for its fonts.
 Figtree and Manrope are distributed under the SIL Open Font License; see
 `OFL.txt` in each folder under `packages/design/assets/fonts`. Both are the
 variable Latin and Latin Extended subsets from Fontsource (Figtree 5.3.1,

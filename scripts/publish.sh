@@ -9,6 +9,6 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT INT TERM
 
 cp -R "$root/packages/design/package.json" "$root/packages/design/src" \
-  "$root/packages/design/assets" "$root/README.md" "$root/CHANGELOG.md" "$stage/"
+  "$root/packages/design/assets" "$root/README.md" "$root/CHANGELOG.md" "$root/LICENSE" "$stage/"
 cd "$stage"
 ant publish --land "$@"
