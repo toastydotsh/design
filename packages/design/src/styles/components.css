@@ -745,6 +745,14 @@
 [data-slot="tabs-list"][data-variant="default"] > [data-slot="tabs-tab"][data-active] {
   color: var(--selected-text);
 }
+/* The sliding indicator renders only once it has measured the tabs, so until then the
+   selected tab paints its own fill and its label stays readable on first load. */
+[data-slot="tabs-list"][data-variant="default"]:not(
+    :has(> [data-slot="tab-indicator"]:not([hidden]))
+  )
+  > [data-slot="tabs-tab"][data-active] {
+  background: var(--selected-fill);
+}
 @media (hover: hover) {
   [data-slot="tabs-list"][data-variant="default"]
     > [data-slot="tabs-tab"][data-active]:not(:disabled, [data-disabled]):hover {
