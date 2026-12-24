@@ -5,6 +5,7 @@
 set -eu
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
+bun "$root/scripts/vite-imports.js" --check
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT INT TERM
 

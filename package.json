@@ -11,6 +11,8 @@
     "build": "bun --filter @toasty/design-site build",
     "deploy": "bun --filter @toasty/design-site deploy",
     "typecheck": "bun --filter '*' typecheck",
+    "vite-imports": "bun scripts/vite-imports.js",
+    "vite-imports:check": "bun scripts/vite-imports.js --check",
     "format": "bun fmt",
     "format:check": "bun fmt --check"
   }

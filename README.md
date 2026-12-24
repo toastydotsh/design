@@ -32,8 +32,12 @@ picker in the sidebar to check components in toasty light and toasty dark.
 ```sh
 bun run typecheck
 bun run format:check
+bun run vite-imports:check
 bun run build
 ```
+
+Run `bun run vite-imports` after a component starts or stops importing a module, to
+update the list the Vite plugin pre-bundles.
 
 ## Deploy
 
