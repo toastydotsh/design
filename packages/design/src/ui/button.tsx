@@ -8,6 +8,7 @@ import { cn } from "../lib/utils";
 import { Spinner } from "./spinner";
 import { TooltipHint } from "./tooltip";
 
+/** Builds the button's classes for a variant and size, to style another element as a button. */
 export const buttonVariants = cva(
   "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border font-medium text-base outline-none transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 disabled:pointer-events-none disabled:opacity-64 data-loading:select-none data-loading:text-transparent sm:text-sm [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
   {
@@ -51,12 +52,17 @@ export const buttonVariants = cva(
 
 const BUTTON_SLOT = { "data-slot": "button" } as React.ComponentProps<"button">;
 
+/** Props for `Button`: a variant, a size, a loading state and everything a button takes. */
 export interface ButtonProps extends useRender.ComponentProps<"button"> {
   variant?: VariantProps<typeof buttonVariants>["variant"];
   size?: VariantProps<typeof buttonVariants>["size"];
   loading?: boolean;
 }
 
+/**
+ * A button. While `loading`, it is disabled and shows a spinner over its label. `title` shows
+ * as a tooltip, and `render` swaps the element, for example for a link.
+ */
 export function Button({
   className,
   variant,

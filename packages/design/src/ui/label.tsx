@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** A label for a form control outside a `Field`. */
 export function Label({
   className,
   render,

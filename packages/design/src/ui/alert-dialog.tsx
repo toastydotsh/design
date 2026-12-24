@@ -4,17 +4,22 @@ import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** Creates a handle that connects an alert dialog to triggers rendered outside it. */
 export const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle =
   AlertDialogPrimitive.createHandle;
 
+/** A modal that interrupts to ask for a decision. Holds the open state and renders no element. */
 export const AlertDialog: typeof AlertDialogPrimitive.Root = AlertDialogPrimitive.Root;
 
+/** Renders the dialog outside its parent, in the document body by default. */
 export const AlertDialogPortal: typeof AlertDialogPrimitive.Portal = AlertDialogPrimitive.Portal;
 
+/** The button that opens the alert dialog. */
 export function AlertDialogTrigger(props: AlertDialogPrimitive.Trigger.Props): React.ReactElement {
   return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
 }
 
+/** The dimmed layer behind the alert dialog. */
 export function AlertDialogBackdrop({
   className,
   ...props
@@ -31,6 +36,7 @@ export function AlertDialogBackdrop({
   );
 }
 
+/** The full-screen grid that positions the popup. */
 export function AlertDialogViewport({
   className,
   ...props
@@ -47,6 +53,10 @@ export function AlertDialogViewport({
   );
 }
 
+/**
+ * The alert dialog itself, with its portal, backdrop and viewport included. It sticks to the
+ * bottom edge on small screens unless `bottomStickOnMobile` is false.
+ */
 export function AlertDialogPopup({
   className,
   bottomStickOnMobile = true,
@@ -77,6 +87,7 @@ export function AlertDialogPopup({
   );
 }
 
+/** Groups the title and description at the top of the popup. */
 export function AlertDialogHeader({
   className,
   ...props
@@ -90,6 +101,7 @@ export function AlertDialogHeader({
   );
 }
 
+/** The row of actions at the bottom of the popup. The `bare` variant drops the border and fill. */
 export function AlertDialogFooter({
   className,
   variant = "default",
@@ -111,6 +123,7 @@ export function AlertDialogFooter({
   );
 }
 
+/** The heading that names the alert dialog for assistive technology. */
 export function AlertDialogTitle({
   className,
   ...props
@@ -124,6 +137,7 @@ export function AlertDialogTitle({
   );
 }
 
+/** Supporting text that describes the alert dialog for assistive technology. */
 export function AlertDialogDescription({
   className,
   ...props
@@ -137,11 +151,13 @@ export function AlertDialogDescription({
   );
 }
 
+/** A button that closes the alert dialog. */
 export function AlertDialogClose(props: AlertDialogPrimitive.Close.Props): React.ReactElement {
   return <AlertDialogPrimitive.Close data-slot="alert-dialog-close" {...props} />;
 }
 
 export {
+  /** The unstyled Base UI alert dialog parts. */
   AlertDialogPrimitive,
   AlertDialogBackdrop as AlertDialogOverlay,
   AlertDialogPopup as AlertDialogContent,

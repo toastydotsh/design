@@ -6,6 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** Builds the badge's classes for a variant and size, to style another element as a badge. */
 export const badgeVariants = cva(
   "relative inline-flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-sm border border-transparent font-medium outline-none transition-shadow disabled:pointer-events-none disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-3.5 sm:[&_svg:not([class*='size-'])]:size-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [button&,a&]:cursor-pointer [button&,a&]:pointer-coarse:after:absolute [button&,a&]:pointer-coarse:after:size-full [button&,a&]:pointer-coarse:after:min-h-11 [button&,a&]:pointer-coarse:after:min-w-11",
   {
@@ -35,11 +36,13 @@ export const badgeVariants = cva(
   },
 );
 
+/** Props for `Badge`: a colour variant, a size and everything a span takes. */
 export interface BadgeProps extends useRender.ComponentProps<"span"> {
   variant?: VariantProps<typeof badgeVariants>["variant"];
   size?: VariantProps<typeof badgeVariants>["size"];
 }
 
+/** A small label for a status, count or category. Pass `render` to make it a link or button. */
 export function Badge({
   className,
   variant,

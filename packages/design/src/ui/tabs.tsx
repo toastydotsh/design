@@ -11,11 +11,14 @@ import {
 import { cn } from "../lib/utils";
 import { ViewVisibilityContext } from "../lib/view-visibility";
 
+/** How the tab list looks: a segmented control or an underlined row. */
 type TabsVariant = "default" | "underline";
+/** The height of the tabs. */
 type TabsSize = SegmentedControlSize;
 
 const TabsListContext: React.Context<TabsSize> = React.createContext<TabsSize>("default");
 
+/** Switches between panels of content. Holds which tab is selected. */
 export function Tabs({ className, ...props }: TabsPrimitive.Root.Props): React.ReactElement {
   return (
     <TabsPrimitive.Root
@@ -26,6 +29,7 @@ export function Tabs({ className, ...props }: TabsPrimitive.Root.Props): React.R
   );
 }
 
+/** The row of tabs, with an indicator that slides to the selected one. */
 export function TabsList({
   variant = "default",
   size = "default",
@@ -68,6 +72,7 @@ export function TabsList({
   );
 }
 
+/** One tab. It takes the list's size unless `size` is set. */
 export function TabsTab({
   className,
   size,
@@ -122,6 +127,11 @@ function RetainedPanel({
   });
 }
 
+/**
+ * The content of one tab. By default it renders on the first visit and then stays mounted, so
+ * its state survives switching tabs. Set `keepMounted` to true to render it up front, or false
+ * to unmount it when hidden.
+ */
 export function TabsPanel({
   className,
   keepMounted,
@@ -153,6 +163,7 @@ export function TabsPanel({
 }
 
 export {
+  /** The unstyled Base UI tabs parts. */
   TabsPrimitive,
   TabsTab as TabsTrigger,
   TabsPanel as TabsContent,

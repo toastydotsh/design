@@ -5,6 +5,7 @@ export const brandColors = {
   crumb: "#f8f0e6",
 } as const;
 
+/** Font stacks for interface text, display headings and code. */
 export const fontFamilies = {
   sans: '"Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   display: '"Manrope", "Figtree", system-ui, sans-serif',
@@ -27,6 +28,7 @@ export const radii = {
   xl: "0",
 } as const;
 
+/** Font sizes for captions, body text and headings. */
 export const typeScale = {
   caption: "0.8125rem",
   body: "0.875rem",

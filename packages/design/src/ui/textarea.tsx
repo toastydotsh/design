@@ -5,12 +5,14 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import type * as React from "react";
 import { cn } from "../lib/utils";
 
+/** Props for `Textarea`. `unstyled` drops the field surface. */
 export type TextareaProps = React.ComponentPropsWithoutRef<"textarea"> &
   React.RefAttributes<HTMLTextAreaElement> & {
     size?: "sm" | "default" | "lg" | number;
     unstyled?: boolean;
   };
 
+/** A multi-line text field. `className` styles the surface around the textarea element. */
 export function Textarea({
   className,
   size = "default",
@@ -54,4 +56,7 @@ export function Textarea({
   );
 }
 
-export { FieldPrimitive };
+export {
+  /** The unstyled Base UI field parts. */
+  FieldPrimitive,
+};

@@ -1,6 +1,7 @@
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** A placeholder shape shown while content loads. Size it with `className`. */
 export function Skeleton({ className, ...props }: React.ComponentProps<"div">): React.ReactElement {
   return (
     <div

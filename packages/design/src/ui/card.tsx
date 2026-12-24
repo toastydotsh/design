@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** A raised container for related content. */
 export function Card({
   className,
   render,
@@ -25,6 +26,7 @@ export function Card({
   });
 }
 
+/** An outer frame that holds one or more cards with a shared header and footer. */
 export function CardFrame({
   className,
   render,
@@ -45,6 +47,7 @@ export function CardFrame({
   });
 }
 
+/** The header of a card frame. Lays out its title, description and action. */
 export function CardFrameHeader({
   className,
   render,
@@ -65,6 +68,7 @@ export function CardFrameHeader({
   });
 }
 
+/** The title of a card frame. */
 export function CardFrameTitle({
   className,
   render,
@@ -82,6 +86,7 @@ export function CardFrameTitle({
   });
 }
 
+/** Supporting text under a card frame's title. */
 export function CardFrameDescription({
   className,
   render,
@@ -99,6 +104,7 @@ export function CardFrameDescription({
   });
 }
 
+/** Holds a control at the end of a card frame's header. */
 export function CardFrameAction({
   className,
   render,
@@ -119,6 +125,7 @@ export function CardFrameAction({
   });
 }
 
+/** The footer of a card frame. */
 export function CardFrameFooter({
   className,
   render,
@@ -136,6 +143,7 @@ export function CardFrameFooter({
   });
 }
 
+/** The header of a card. Lays out its title, description and action. */
 export function CardHeader({
   className,
   render,
@@ -156,6 +164,7 @@ export function CardHeader({
   });
 }
 
+/** The title of a card. */
 export function CardTitle({
   className,
   render,
@@ -173,6 +182,7 @@ export function CardTitle({
   });
 }
 
+/** Supporting text under a card's title. */
 export function CardDescription({
   className,
   render,
@@ -190,6 +200,7 @@ export function CardDescription({
   });
 }
 
+/** Holds a control at the end of a card's header. */
 export function CardAction({
   className,
   render,
@@ -210,6 +221,7 @@ export function CardAction({
   });
 }
 
+/** The main content of a card. */
 export function CardPanel({
   className,
   render,
@@ -230,6 +242,7 @@ export function CardPanel({
   });
 }
 
+/** The footer of a card, usually for actions. */
 export function CardFooter({
   className,
   render,

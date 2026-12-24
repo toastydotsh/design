@@ -14,12 +14,16 @@ const MENU_ROWS = [
   '[data-slot="menu-radio-item"]',
 ].join(", ");
 
+/** Creates a handle that connects a menu to triggers rendered outside it. */
 export const MenuCreateHandle: typeof MenuPrimitive.createHandle = MenuPrimitive.createHandle;
 
+/** A list of actions opened from a button. Holds the open state and renders no element. */
 export const Menu: typeof MenuPrimitive.Root = MenuPrimitive.Root;
 
+/** Renders the menu outside its parent, in the document body by default. */
 export const MenuPortal: typeof MenuPrimitive.Portal = MenuPrimitive.Portal;
 
+/** The button that opens the menu. */
 export function MenuTrigger({
   className,
   children,
@@ -32,6 +36,7 @@ export function MenuTrigger({
   );
 }
 
+/** The menu itself, with its portal, positioner and sliding highlight included. */
 export function MenuPopup({
   children,
   className,
@@ -82,10 +87,12 @@ export function MenuPopup({
   );
 }
 
+/** Groups related items under a label. */
 export function MenuGroup(props: MenuPrimitive.Group.Props): React.ReactElement {
   return <MenuPrimitive.Group data-slot="menu-group" {...props} />;
 }
 
+/** One action in the menu. `inset` aligns it with items that have an indicator. */
 export function MenuItem({
   className,
   inset,
@@ -109,6 +116,7 @@ export function MenuItem({
   );
 }
 
+/** A menu item that is a link. It closes the menu when clicked by default. */
 export function MenuLinkItem({
   className,
   inset,
@@ -134,6 +142,7 @@ export function MenuLinkItem({
   );
 }
 
+/** A menu item that turns a setting on or off, drawn as a check mark or a switch. */
 export function MenuCheckboxItem({
   className,
   children,
@@ -191,10 +200,12 @@ export function MenuCheckboxItem({
   );
 }
 
+/** Groups radio items so that only one is chosen. */
 export function MenuRadioGroup(props: MenuPrimitive.RadioGroup.Props): React.ReactElement {
   return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />;
 }
 
+/** One choice in a radio group. */
 export function MenuRadioItem({
   className,
   children,
@@ -230,6 +241,7 @@ export function MenuRadioItem({
   );
 }
 
+/** The label of a group of items. */
 export function MenuGroupLabel({
   className,
   inset,
@@ -250,6 +262,7 @@ export function MenuGroupLabel({
   );
 }
 
+/** A line between groups of items. */
 export function MenuSeparator({
   className,
   ...props
@@ -263,6 +276,7 @@ export function MenuSeparator({
   );
 }
 
+/** The keyboard shortcut at the end of an item. */
 export function MenuShortcut({
   className,
   ...props
@@ -279,10 +293,12 @@ export function MenuShortcut({
   );
 }
 
+/** A menu nested in another menu. Holds its open state. */
 export function MenuSub(props: MenuPrimitive.SubmenuRoot.Props): React.ReactElement {
   return <MenuPrimitive.SubmenuRoot data-slot="menu-sub" {...props} />;
 }
 
+/** The item that opens a nested menu. */
 export function MenuSubTrigger({
   className,
   inset,
@@ -307,6 +323,7 @@ export function MenuSubTrigger({
   );
 }
 
+/** The nested menu itself, opened beside its trigger. */
 export function MenuSubPopup({
   className,
   sideOffset = 0,
@@ -334,6 +351,7 @@ export function MenuSubPopup({
 }
 
 export {
+  /** The unstyled Base UI menu parts. */
   MenuPrimitive,
   MenuCreateHandle as DropdownMenuCreateHandle,
   Menu as DropdownMenu,

@@ -16,20 +16,25 @@ import {
   AutocompleteSeparator,
 } from "./autocomplete";
 
+/** A dialog that holds a command palette. Holds the open state and renders no element. */
 export const CommandDialog: typeof CommandDialogPrimitive.Root = CommandDialogPrimitive.Root;
 
+/** Renders the palette outside its parent, in the document body by default. */
 export const CommandDialogPortal: typeof CommandDialogPrimitive.Portal =
   CommandDialogPrimitive.Portal;
 
+/** Creates a handle that connects a command dialog to triggers rendered outside it. */
 export const CommandCreateHandle: typeof CommandDialogPrimitive.createHandle =
   CommandDialogPrimitive.createHandle;
 
+/** The button that opens the command dialog. */
 export function CommandDialogTrigger(
   props: CommandDialogPrimitive.Trigger.Props,
 ): React.ReactElement {
   return <CommandDialogPrimitive.Trigger data-slot="command-dialog-trigger" {...props} />;
 }
 
+/** The dimmed layer behind the command dialog. */
 export function CommandDialogBackdrop({
   className,
   ...props
@@ -46,6 +51,7 @@ export function CommandDialogBackdrop({
   );
 }
 
+/** The full-screen container that positions the popup. */
 export function CommandDialogViewport({
   className,
   ...props
@@ -62,6 +68,7 @@ export function CommandDialogViewport({
   );
 }
 
+/** The command dialog itself, with its portal, backdrop and viewport included. */
 export function CommandDialogPopup({
   className,
   children,
@@ -89,6 +96,7 @@ export function CommandDialogPopup({
   );
 }
 
+/** A searchable list of commands, always open and with a match highlighted by default. */
 export function Command({
   autoHighlight = "always",
   keepHighlight = true,
@@ -105,6 +113,7 @@ export function Command({
   );
 }
 
+/** The palette's search field. It takes focus when it appears. */
 export function CommandInput({
   className,
   placeholder = undefined,
@@ -124,6 +133,7 @@ export function CommandInput({
   );
 }
 
+/** The scrolling list of commands. */
 export function CommandList({
   className,
   ...props
@@ -137,6 +147,7 @@ export function CommandList({
   );
 }
 
+/** Content shown when no command matches. */
 export function CommandEmpty({
   className,
   ...props
@@ -150,6 +161,7 @@ export function CommandEmpty({
   );
 }
 
+/** The surface around the command list. */
 export function CommandPanel({
   className,
   ...props
@@ -165,6 +177,7 @@ export function CommandPanel({
   );
 }
 
+/** Groups related commands under a label. */
 export function CommandGroup({
   className,
   ...props
@@ -172,6 +185,7 @@ export function CommandGroup({
   return <AutocompleteGroup className={className} data-slot="command-group" {...props} />;
 }
 
+/** The label of a group of commands. */
 export function CommandGroupLabel({
   className,
   ...props
@@ -181,8 +195,10 @@ export function CommandGroupLabel({
   );
 }
 
+/** Renders each filtered command of the list or group it sits in. */
 export const CommandCollection = AutocompleteCollection;
 
+/** One command in the list. */
 export function CommandItem({
   className,
   ...props
@@ -192,6 +208,7 @@ export function CommandItem({
   );
 }
 
+/** A line between groups of commands. */
 export function CommandSeparator({
   className,
   ...props
@@ -205,6 +222,7 @@ export function CommandSeparator({
   );
 }
 
+/** The keyboard shortcut at the end of a command. */
 export function CommandShortcut({
   className,
   ...props
@@ -221,6 +239,7 @@ export function CommandShortcut({
   );
 }
 
+/** The bar under the list, usually for keyboard hints. */
 export function CommandFooter({
   className,
   ...props
@@ -237,4 +256,7 @@ export function CommandFooter({
   );
 }
 
-export { CommandDialogPrimitive };
+export {
+  /** The unstyled Base UI dialog parts behind the command dialog. */
+  CommandDialogPrimitive,
+};

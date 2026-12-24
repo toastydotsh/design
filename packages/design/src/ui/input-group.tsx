@@ -27,6 +27,7 @@ const inputGroupAddonVariants = cva(
   },
 );
 
+/** Joins an input or textarea and its addons into one control. */
 export function InputGroup({
   className,
   ...props
@@ -44,6 +45,10 @@ export function InputGroup({
   );
 }
 
+/**
+ * Holds an icon, text or buttons at an edge of the group, set by `align`. Clicking it focuses
+ * the input.
+ */
 export function InputGroupAddon({
   className,
   align = "inline-start",
@@ -76,6 +81,7 @@ export function InputGroupAddon({
   );
 }
 
+/** Plain text inside an addon, such as a unit or prefix. */
 export function InputGroupText({
   className,
   ...props
@@ -91,10 +97,12 @@ export function InputGroupText({
   );
 }
 
+/** The input of a group. The group draws its surface. */
 export function InputGroupInput({ className, ...props }: InputProps): React.ReactElement {
   return <Input className={className} unstyled {...props} />;
 }
 
+/** The textarea of a group. The group draws its surface. */
 export function InputGroupTextarea({ className, ...props }: TextareaProps): React.ReactElement {
   return <Textarea className={className} unstyled {...props} />;
 }

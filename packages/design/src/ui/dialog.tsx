@@ -10,23 +10,32 @@ import { cn } from "../lib/utils";
 import { ViewVisibilityContext } from "../lib/view-visibility";
 import { Button } from "./button";
 
+/** Creates a handle that connects a dialog to triggers rendered outside it. */
 export const DialogCreateHandle: typeof DialogPrimitive.createHandle = DialogPrimitive.createHandle;
 
+/** A window over the page. Holds the open state and renders no element. */
 export const Dialog: typeof DialogPrimitive.Root = DialogPrimitive.Root;
 
+/**
+ * Renders the dialog outside its parent, in the document body by default. Renders nothing
+ * while the tab panel that contains it is hidden.
+ */
 export function DialogPortal(props: DialogPrimitive.Portal.Props): ReactElement | null {
   const visible = useContext(ViewVisibilityContext);
   return visible ? <DialogPrimitive.Portal {...props} /> : null;
 }
 
+/** The button that opens the dialog. */
 export function DialogTrigger(props: DialogPrimitive.Trigger.Props): React.ReactElement {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
+/** A button that closes the dialog. */
 export function DialogClose(props: DialogPrimitive.Close.Props): React.ReactElement {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
+/** The dimmed layer behind the dialog. */
 export function DialogBackdrop({
   className,
   ...props
@@ -43,6 +52,7 @@ export function DialogBackdrop({
   );
 }
 
+/** The full-screen grid that positions the popup. */
 export function DialogViewport({
   className,
   ...props
@@ -59,6 +69,10 @@ export function DialogViewport({
   );
 }
 
+/**
+ * The dialog itself, with its portal, backdrop, viewport and close button included. It sticks
+ * to the bottom edge on small screens unless `bottomStickOnMobile` is false.
+ */
 export function DialogPopup({
   className,
   children,
@@ -108,6 +122,7 @@ export function DialogPopup({
   );
 }
 
+/** Groups the title and description at the top of the popup. */
 export function DialogHeader({
   className,
   render,
@@ -128,6 +143,7 @@ export function DialogHeader({
   });
 }
 
+/** The row of actions at the bottom of the popup. The `bare` variant drops the border and fill. */
 export function DialogFooter({
   className,
   variant = "default",
@@ -154,6 +170,7 @@ export function DialogFooter({
   });
 }
 
+/** The heading that names the dialog for assistive technology. */
 export function DialogTitle({
   className,
   ...props
@@ -170,6 +187,7 @@ export function DialogTitle({
   );
 }
 
+/** Supporting text that describes the dialog for assistive technology. */
 export function DialogDescription({
   className,
   ...props
@@ -183,6 +201,7 @@ export function DialogDescription({
   );
 }
 
+/** The main content of the dialog. It scrolls together with the header and footer. */
 export function DialogPanel({
   className,
   scrollFade: _scrollFade,
@@ -208,4 +227,9 @@ export function DialogPanel({
   });
 }
 
-export { DialogPrimitive, DialogBackdrop as DialogOverlay, DialogPopup as DialogContent };
+export {
+  /** The unstyled Base UI dialog parts. */
+  DialogPrimitive,
+  DialogBackdrop as DialogOverlay,
+  DialogPopup as DialogContent,
+};

@@ -4,6 +4,10 @@ import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/**
+ * A scrolling container with styled scrollbars. `scrollFade` fades the edges that have more
+ * content past them, and `scrollbarGutter` keeps content clear of the scrollbar.
+ */
 export function ScrollArea({
   className,
   children,
@@ -48,6 +52,7 @@ export function ScrollArea({
   );
 }
 
+/** The scrollbar for one axis. `ScrollArea` already renders both. */
 export function ScrollBar({
   className,
   orientation = "vertical",
@@ -71,4 +76,7 @@ export function ScrollBar({
   );
 }
 
-export { ScrollAreaPrimitive };
+export {
+  /** The unstyled Base UI scroll area parts. */
+  ScrollAreaPrimitive,
+};

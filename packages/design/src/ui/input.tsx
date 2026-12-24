@@ -4,6 +4,10 @@ import { Input as InputPrimitive } from "@base-ui/react/input";
 import type * as React from "react";
 import { cn } from "../lib/utils";
 
+/**
+ * Props for `Input`. `size` takes a named height or the native character width, `unstyled`
+ * drops the field surface and `nativeInput` renders a plain input instead of Base UI's.
+ */
 export type InputProps = Omit<
   InputPrimitive.Props & React.RefAttributes<HTMLInputElement>,
   "size"
@@ -13,6 +17,7 @@ export type InputProps = Omit<
   nativeInput?: boolean;
 };
 
+/** A single-line text field. `className` styles the surface around the input element. */
 export function Input({
   className,
   size = "default",
@@ -64,4 +69,7 @@ export function Input({
   );
 }
 
-export { InputPrimitive };
+export {
+  /** The unstyled Base UI input. */
+  InputPrimitive,
+};

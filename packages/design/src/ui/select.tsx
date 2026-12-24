@@ -9,8 +9,10 @@ import type * as React from "react";
 import { cn } from "../lib/utils";
 import { SlidingHighlight } from "./sliding-highlight";
 
+/** Chooses a value from a list. Holds the state and renders no element. */
 export const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
+/** Builds the select trigger's classes for a size, to style another element as a select. */
 export const selectTriggerVariants = cva(
   "relative inline-flex min-h-9 w-full min-w-36 select-none items-center justify-between gap-2 rounded-lg border border-input bg-background not-dark:bg-clip-padding px-[calc(--spacing(3)-1px)] text-left text-base text-foreground shadow-xs/5 outline-none ring-ring/24 transition-shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 aria-invalid:border-destructive/36 data-disabled:pointer-events-none data-disabled:opacity-64 sm:min-h-8 sm:text-sm dark:bg-input/32 dark:aria-invalid:ring-destructive/24 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 [[data-disabled],:focus-visible,[aria-invalid],[data-pressed]]:shadow-none",
   {
@@ -27,12 +29,15 @@ export const selectTriggerVariants = cva(
   },
 );
 
+/** Classes for the chevron at the end of a select trigger. */
 export const selectTriggerIconClassName = "-me-1 size-4.5 opacity-80 sm:size-4";
 
+/** Props for `SelectButton`: a size and everything a button takes. */
 export interface SelectButtonProps extends useRender.ComponentProps<"button"> {
   size?: VariantProps<typeof selectTriggerVariants>["size"];
 }
 
+/** A button that looks like a select trigger, for opening something other than a `Select`. */
 export function SelectButton({
   className,
   size,
@@ -65,6 +70,7 @@ export function SelectButton({
   });
 }
 
+/** The button that shows the value and opens the list. */
 export function SelectTrigger({
   className,
   size = "default",
@@ -85,6 +91,7 @@ export function SelectTrigger({
   );
 }
 
+/** The chosen value's text, or the placeholder. */
 export function SelectValue({
   className,
   ...props
@@ -98,6 +105,10 @@ export function SelectValue({
   );
 }
 
+/**
+ * The list of options, with its portal, positioner, scroll arrows and sliding highlight
+ * included.
+ */
 export function SelectPopup({
   className,
   children,
@@ -168,6 +179,7 @@ export function SelectPopup({
   );
 }
 
+/** One option, with a check mark when chosen. */
 export function SelectItem({
   className,
   children,
@@ -205,6 +217,7 @@ export function SelectItem({
   );
 }
 
+/** A line between groups of options. */
 export function SelectSeparator({
   className,
   ...props
@@ -218,10 +231,12 @@ export function SelectSeparator({
   );
 }
 
+/** Groups related options under a label. */
 export function SelectGroup(props: SelectPrimitive.Group.Props): React.ReactElement {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
+/** The label of the select itself. */
 export function SelectLabel({
   className,
   ...props
@@ -238,6 +253,7 @@ export function SelectLabel({
   );
 }
 
+/** The label of a group of options. */
 export function SelectGroupLabel(props: SelectPrimitive.GroupLabel.Props): React.ReactElement {
   return (
     <SelectPrimitive.GroupLabel
@@ -248,4 +264,8 @@ export function SelectGroupLabel(props: SelectPrimitive.GroupLabel.Props): React
   );
 }
 
-export { SelectPrimitive, SelectPopup as SelectContent };
+export {
+  /** The unstyled Base UI select parts. */
+  SelectPrimitive,
+  SelectPopup as SelectContent,
+};

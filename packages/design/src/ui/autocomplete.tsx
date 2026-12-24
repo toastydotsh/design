@@ -7,8 +7,10 @@ import { cn } from "../lib/utils";
 import { Input } from "./input";
 import { ScrollArea } from "./scroll-area";
 
+/** A text input that suggests matching items. Holds the state and renders no element. */
 export const Autocomplete: typeof AutocompletePrimitive.Root = AutocompletePrimitive.Root;
 
+/** The text field, with an optional leading addon, a trigger and a clear button. */
 export function AutocompleteInput({
   className,
   showTrigger = false,
@@ -84,6 +86,7 @@ export function AutocompleteInput({
   );
 }
 
+/** The floating panel of suggestions, with its portal and positioner included. */
 export function AutocompletePopup({
   className,
   children,
@@ -133,6 +136,7 @@ export function AutocompletePopup({
   );
 }
 
+/** One suggestion in the list. */
 export function AutocompleteItem({
   className,
   children,
@@ -152,6 +156,7 @@ export function AutocompleteItem({
   );
 }
 
+/** A line between groups of suggestions. */
 export function AutocompleteSeparator({
   className,
   ...props
@@ -165,6 +170,7 @@ export function AutocompleteSeparator({
   );
 }
 
+/** Groups related suggestions under a label. */
 export function AutocompleteGroup({
   className,
   ...props
@@ -178,6 +184,7 @@ export function AutocompleteGroup({
   );
 }
 
+/** The label of a group of suggestions. */
 export function AutocompleteGroupLabel({
   className,
   ...props
@@ -191,6 +198,7 @@ export function AutocompleteGroupLabel({
   );
 }
 
+/** Content shown when no suggestion matches. */
 export function AutocompleteEmpty({
   className,
   ...props
@@ -207,6 +215,7 @@ export function AutocompleteEmpty({
   );
 }
 
+/** A row of items, for suggestions laid out as a grid. */
 export function AutocompleteRow({
   className,
   ...props
@@ -216,8 +225,10 @@ export function AutocompleteRow({
   );
 }
 
+/** Reads the current input value and renders no element. */
 export const AutocompleteValue: typeof AutocompletePrimitive.Value = AutocompletePrimitive.Value;
 
+/** The scrolling list of suggestions. */
 export function AutocompleteList({
   className,
   ...props
@@ -233,6 +244,7 @@ export function AutocompleteList({
   );
 }
 
+/** The button that clears the input. */
 export function AutocompleteClear({
   className,
   ...props
@@ -251,6 +263,7 @@ export function AutocompleteClear({
   );
 }
 
+/** A status line, such as a result count, announced to screen readers. */
 export function AutocompleteStatus({
   className,
   ...props
@@ -267,9 +280,11 @@ export function AutocompleteStatus({
   );
 }
 
+/** Renders each filtered item of the list or group it sits in. */
 export const AutocompleteCollection: typeof AutocompletePrimitive.Collection =
   AutocompletePrimitive.Collection;
 
+/** The button that opens the suggestions. */
 export function AutocompleteTrigger({
   className,
   children,
@@ -286,7 +301,11 @@ export function AutocompleteTrigger({
   );
 }
 
+/** Returns locale-aware functions for matching items against the query. */
 export const useAutocompleteFilter: typeof AutocompletePrimitive.useFilter =
   AutocompletePrimitive.useFilter;
 
-export { AutocompletePrimitive };
+export {
+  /** The unstyled Base UI autocomplete parts. */
+  AutocompletePrimitive,
+};

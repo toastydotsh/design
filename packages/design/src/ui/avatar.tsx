@@ -4,6 +4,7 @@ import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** A picture of a person or organization, with a fallback until it loads. */
 export function Avatar({ className, ...props }: AvatarPrimitive.Root.Props): React.ReactElement {
   return (
     <AvatarPrimitive.Root
@@ -17,6 +18,7 @@ export function Avatar({ className, ...props }: AvatarPrimitive.Root.Props): Rea
   );
 }
 
+/** The avatar's image, shown once it has loaded. */
 export function AvatarImage({
   className,
   ...props
@@ -30,6 +32,7 @@ export function AvatarImage({
   );
 }
 
+/** Shown while the image is loading or missing, usually initials. */
 export function AvatarFallback({
   className,
   ...props
@@ -46,4 +49,7 @@ export function AvatarFallback({
   );
 }
 
-export { AvatarPrimitive };
+export {
+  /** The unstyled Base UI avatar parts. */
+  AvatarPrimitive,
+};

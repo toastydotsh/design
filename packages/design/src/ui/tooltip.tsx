@@ -4,13 +4,17 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** Creates a handle that connects a tooltip to triggers rendered outside it. */
 export const TooltipCreateHandle: typeof TooltipPrimitive.createHandle =
   TooltipPrimitive.createHandle;
 
+/** Shares opening and closing delays between the tooltips inside it. */
 export const TooltipProvider: typeof TooltipPrimitive.Provider = TooltipPrimitive.Provider;
 
+/** A short hint shown on hover or focus. Holds the open state and renders no element. */
 export const Tooltip: typeof TooltipPrimitive.Root = TooltipPrimitive.Root;
 
+/** Adds a tooltip to one element. Without `content`, it renders the element alone. */
 export function TooltipHint({
   children,
   content,
@@ -31,10 +35,12 @@ export function TooltipHint({
   );
 }
 
+/** The element that shows the tooltip. */
 export function TooltipTrigger(props: TooltipPrimitive.Trigger.Props): React.ReactElement {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
+/** The tooltip itself, with its portal and positioner included. */
 export function TooltipPopup({
   className,
   align = "center",
@@ -82,4 +88,8 @@ export function TooltipPopup({
   );
 }
 
-export { TooltipPrimitive, TooltipPopup as TooltipContent };
+export {
+  /** The unstyled Base UI tooltip parts. */
+  TooltipPrimitive,
+  TooltipPopup as TooltipContent,
+};

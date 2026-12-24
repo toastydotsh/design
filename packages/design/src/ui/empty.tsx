@@ -17,6 +17,7 @@ const emptyMediaVariants = cva(
   },
 );
 
+/** A placeholder for a list or page with nothing in it yet. */
 export function Empty({ className, ...props }: React.ComponentProps<"div">): React.ReactElement {
   return (
     <div
@@ -30,6 +31,7 @@ export function Empty({ className, ...props }: React.ComponentProps<"div">): Rea
   );
 }
 
+/** Groups the media, title and description of an empty state. */
 export function EmptyHeader({
   className,
   ...props
@@ -43,6 +45,7 @@ export function EmptyHeader({
   );
 }
 
+/** The picture above the title. The `icon` variant sets an icon on a small stack of tiles. */
 export function EmptyMedia({
   className,
   variant = "default",
@@ -78,6 +81,7 @@ export function EmptyMedia({
   );
 }
 
+/** The title of an empty state. */
 export function EmptyTitle({
   className,
   ...props
@@ -91,6 +95,7 @@ export function EmptyTitle({
   );
 }
 
+/** Text that says why it is empty or what to do next. */
 export function EmptyDescription({
   className,
   ...props
@@ -108,6 +113,7 @@ export function EmptyDescription({
   );
 }
 
+/** Holds the actions under an empty state's header. */
 export function EmptyContent({
   className,
   ...props

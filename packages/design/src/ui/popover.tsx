@@ -4,11 +4,14 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** Creates a handle that connects a popover to triggers rendered outside it. */
 export const PopoverCreateHandle: typeof PopoverPrimitive.createHandle =
   PopoverPrimitive.createHandle;
 
+/** A floating panel anchored to a button. Holds the open state and renders no element. */
 export const Popover: typeof PopoverPrimitive.Root = PopoverPrimitive.Root;
 
+/** The button that opens the popover. */
 export function PopoverTrigger({
   className,
   children,
@@ -21,6 +24,10 @@ export function PopoverTrigger({
   );
 }
 
+/**
+ * The popover itself, with its portal and positioner included. `tooltipStyle` gives it a
+ * tooltip's compact look.
+ */
 export function PopoverPopup({
   children,
   className,
@@ -79,10 +86,12 @@ export function PopoverPopup({
   );
 }
 
+/** A button that closes the popover. */
 export function PopoverClose({ ...props }: PopoverPrimitive.Close.Props): React.ReactElement {
   return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
 }
 
+/** The heading that names the popover for assistive technology. */
 export function PopoverTitle({
   className,
   ...props
@@ -96,6 +105,7 @@ export function PopoverTitle({
   );
 }
 
+/** Supporting text that describes the popover for assistive technology. */
 export function PopoverDescription({
   className,
   ...props
@@ -109,4 +119,8 @@ export function PopoverDescription({
   );
 }
 
-export { PopoverPrimitive, PopoverPopup as PopoverContent };
+export {
+  /** The unstyled Base UI popover parts. */
+  PopoverPrimitive,
+  PopoverPopup as PopoverContent,
+};

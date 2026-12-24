@@ -2,5 +2,5 @@
 
 import { createContext } from "react";
 
-// Portalled overlays must follow the visibility of their retained page or panel.
+/** Whether the page or panel around a component is showing. Portalled overlays follow it. */
 export const ViewVisibilityContext = createContext(true);

@@ -2,6 +2,7 @@ import { Loader2Icon } from "lucide-react";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** A spinning icon, announced to screen readers as "Loading". */
 export function Spinner({
   className,
   ...props

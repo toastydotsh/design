@@ -4,6 +4,7 @@ import { Field as FieldPrimitive } from "@base-ui/react/field";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** Connects a form control to its label, description and error. */
 export function Field({ className, ...props }: FieldPrimitive.Root.Props): React.ReactElement {
   return (
     <FieldPrimitive.Root
@@ -14,6 +15,7 @@ export function Field({ className, ...props }: FieldPrimitive.Root.Props): React
   );
 }
 
+/** The label of the field's control. */
 export function FieldLabel({
   className,
   ...props
@@ -30,12 +32,14 @@ export function FieldLabel({
   );
 }
 
+/** Wraps one checkbox or radio in a group with its own label and description. */
 export function FieldItem({ className, ...props }: FieldPrimitive.Item.Props): React.ReactElement {
   return (
     <FieldPrimitive.Item className={cn("flex", className)} data-slot="field-item" {...props} />
   );
 }
 
+/** Help text for the field's control. */
 export function FieldDescription({
   className,
   ...props
@@ -49,6 +53,7 @@ export function FieldDescription({
   );
 }
 
+/** The validation message, shown while the control is invalid. */
 export function FieldError({
   className,
   ...props
@@ -62,7 +67,12 @@ export function FieldError({
   );
 }
 
+/** An unstyled control connected to the field. `Input` and `Textarea` connect themselves. */
 export const FieldControl: typeof FieldPrimitive.Control = FieldPrimitive.Control;
+/** Passes the field's validity state to a render function. */
 export const FieldValidity: typeof FieldPrimitive.Validity = FieldPrimitive.Validity;
 
-export { FieldPrimitive };
+export {
+  /** The unstyled Base UI field parts. */
+  FieldPrimitive,
+};

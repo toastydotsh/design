@@ -9,6 +9,7 @@ import { cn } from "../lib/utils";
 import { Separator } from "./separator";
 import { Toggle as ToggleComponent, type toggleVariants } from "./toggle";
 
+/** The variant and size a toggle group passes to its items. */
 export const ToggleGroupContext: React.Context<VariantProps<typeof toggleVariants>> =
   React.createContext<VariantProps<typeof toggleVariants>>({
     size: "default",
@@ -89,6 +90,7 @@ function usePressedItemBox(
   return box;
 }
 
+/** A set of toggles. In the default variant, one shared fill slides to the pressed item. */
 export function ToggleGroup({
   className,
   variant = "default",
@@ -151,6 +153,7 @@ export function ToggleGroup({
   );
 }
 
+/** One toggle in the group. The group's variant and size take precedence over its own. */
 export function ToggleGroupItem({
   className,
   children,
@@ -184,6 +187,7 @@ export function ToggleGroupItem({
   );
 }
 
+/** A line between items of a group, vertical by default. */
 export function ToggleGroupSeparator({
   className,
   orientation = "vertical",
@@ -203,4 +207,7 @@ export function ToggleGroupSeparator({
   );
 }
 
-export { ToggleGroupPrimitive };
+export {
+  /** The unstyled Base UI toggle group. */
+  ToggleGroupPrimitive,
+};

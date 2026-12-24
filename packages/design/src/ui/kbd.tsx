@@ -1,6 +1,7 @@
 import type * as React from "react";
 import { cn } from "../lib/utils";
 
+/** A keyboard key. */
 export function Kbd({ className, ...props }: React.ComponentProps<"kbd">): React.ReactElement {
   return (
     <kbd
@@ -14,6 +15,7 @@ export function Kbd({ className, ...props }: React.ComponentProps<"kbd">): React
   );
 }
 
+/** Sets the keys of a shortcut side by side. */
 export function KbdGroup({ className, ...props }: React.ComponentProps<"kbd">): React.ReactElement {
   return (
     <kbd

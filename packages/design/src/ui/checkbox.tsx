@@ -4,6 +4,7 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import type React from "react";
 import { cn } from "../lib/utils";
 
+/** A checkbox with checked, unchecked and indeterminate states. */
 export function Checkbox({
   className,
   ...props
@@ -66,4 +67,7 @@ export function Checkbox({
   );
 }
 
-export { CheckboxPrimitive };
+export {
+  /** The unstyled Base UI checkbox parts. */
+  CheckboxPrimitive,
+};

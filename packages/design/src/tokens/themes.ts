@@ -1,3 +1,4 @@
+/** The sixteen Base16 colour slots, in order. */
 export const BASE16_KEYS = [
   "base00",
   "base01",
@@ -16,19 +17,27 @@ export const BASE16_KEYS = [
   "base0E",
   "base0F",
 ] as const;
+/** The name of one Base16 colour slot. */
 export type Base16Key = (typeof BASE16_KEYS)[number];
+/** A named light or dark palette of sixteen hex colours. */
 export type Base16Theme = {
   name: string;
   variant: "light" | "dark";
   palette: Record<Base16Key, string>;
 };
+/** Whether to use the light theme, the dark theme or whichever the system asks for. */
 export type AppearanceMode = "light" | "dark" | "system";
+/**
+ * A person's saved appearance, chosen themes and custom palettes. A null theme means the
+ * default.
+ */
 export type ThemePreferences = {
   appearance: AppearanceMode;
   lightTheme: Base16Theme | null;
   darkTheme: Base16Theme | null;
   customThemes: Base16Theme[];
 };
+/** Preferences for someone who has not chosen any: follow the system with the default themes. */
 export const DEFAULT_PREFERENCES: ThemePreferences = {
   appearance: "system",
   lightTheme: null,
@@ -38,6 +47,10 @@ export const DEFAULT_PREFERENCES: ThemePreferences = {
 /** Maximum saved custom palettes for each appearance. */
 export const MAX_CUSTOM_THEMES = 20;
 
+/**
+ * Builds a theme from sixteen hex colours, separated by spaces and without `#`, in
+ * `BASE16_KEYS` order.
+ */
 export function scheme(name: string, variant: Base16Theme["variant"], colors: string): Base16Theme {
   const values = colors.split(" ");
   return {
@@ -49,6 +62,7 @@ export function scheme(name: string, variant: Base16Theme["variant"], colors: st
   };
 }
 
+/** The themes that ship with the package: toasty dark, then toasty light. */
 export const BUILTIN_THEMES: Base16Theme[] = [
   scheme(
     "toasty dark",
@@ -61,7 +75,9 @@ export const BUILTIN_THEMES: Base16Theme[] = [
     "f8f0e6 f0e4d4 e0d0bc 8a7766 6b5848 241a14 241a14 241a14 b83242 a2501c 7f5f12 4e7a2c 2a7268 e8822e a85418 9a5a4a",
   ),
 ];
+/** The default light theme, toasty light. */
 export const DEFAULT_THEME = BUILTIN_THEMES[1]!;
+/** The default dark theme, toasty dark. */
 export const DEFAULT_DARK_THEME = BUILTIN_THEMES[0]!;
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -89,6 +105,7 @@ export function parseTheme(value: unknown): Base16Theme | null {
   return { name: value.name.trim(), variant: value.variant as Base16Theme["variant"], palette };
 }
 
+/** Validates saved preferences from an untrusted source. Returns null if any part is invalid. */
 export function parsePreferences(value: unknown): ThemePreferences | null {
   if (
     !record(value) ||
@@ -133,6 +150,7 @@ export function parsePreferences(value: unknown): ThemePreferences | null {
   };
 }
 
+/** Picks the theme to show for a person's preferences and the system's appearance. */
 export function resolveTheme(
   preferences: ThemePreferences | null,
   systemAppearance: Base16Theme["variant"] = "light",
@@ -144,6 +162,7 @@ export function resolveTheme(
     : (preferences?.lightTheme ?? DEFAULT_THEME);
 }
 
+/** The WCAG relative luminance of a `#rrggbb` colour, from 0 for black to 1 for white. */
 export function luminance(hex: string): number {
   const rgb = hex
     .slice(1)
@@ -154,6 +173,7 @@ export function luminance(hex: string): number {
     });
   return rgb[0]! * 0.2126 + rgb[1]! * 0.7152 + rgb[2]! * 0.0722;
 }
+/** The WCAG contrast ratio between two `#rrggbb` colours, from 1 to 21. */
 export function contrast(a: string, b: string): number {
   const [low, high] = [luminance(a), luminance(b)].sort((a, b) => a - b);
   return (high! + 0.05) / (low! + 0.05);

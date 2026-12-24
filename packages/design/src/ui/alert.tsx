@@ -20,6 +20,7 @@ const alertVariants = cva(
   },
 );
 
+/** A message set into the page, with an optional leading icon. `variant` sets the status colour. */
 export function Alert({
   className,
   variant,
@@ -35,6 +36,7 @@ export function Alert({
   );
 }
 
+/** The short first line of an alert. */
 export function AlertTitle({
   className,
   ...props
@@ -48,6 +50,7 @@ export function AlertTitle({
   );
 }
 
+/** The body text of an alert. */
 export function AlertDescription({
   className,
   ...props
@@ -61,6 +64,7 @@ export function AlertDescription({
   );
 }
 
+/** Holds the buttons that respond to an alert. */
 export function AlertAction({
   className,
   ...props
