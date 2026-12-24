@@ -489,7 +489,11 @@
   [data-slot="menu-sub-trigger"],
   [data-slot="checkbox"],
   [data-slot="input-group"],
-  :is([data-slot="input-control"], [data-slot="textarea-control"]):not([data-slot="input-group"] *),
+  [data-slot="autocomplete-input-group"],
+  :is([data-slot="input-control"], [data-slot="textarea-control"]):not(
+    [data-slot="input-group"] *,
+    [data-slot="autocomplete-input-group"] *
+  ),
   .glow
 ) {
   isolation: isolate;
@@ -518,7 +522,11 @@
   [data-slot="menu-sub-trigger"],
   [data-slot="checkbox"],
   [data-slot="input-group"],
-  :is([data-slot="input-control"], [data-slot="textarea-control"]):not([data-slot="input-group"] *),
+  [data-slot="autocomplete-input-group"],
+  :is([data-slot="input-control"], [data-slot="textarea-control"]):not(
+    [data-slot="input-group"] *,
+    [data-slot="autocomplete-input-group"] *
+  ),
   .glow
 )::after {
   content: "";
@@ -548,8 +556,10 @@
       [data-slot="menu-sub-trigger"],
       [data-slot="checkbox"],
       [data-slot="input-group"],
+      [data-slot="autocomplete-input-group"],
       :is([data-slot="input-control"], [data-slot="textarea-control"]):not(
-        [data-slot="input-group"] *
+        [data-slot="input-group"] *,
+        [data-slot="autocomplete-input-group"] *
       ),
       .glow
     ):not(:disabled, [data-disabled], :has(:disabled)):hover::after {
@@ -570,8 +580,10 @@
     [data-slot="menu-sub-trigger"],
     [data-slot="checkbox"],
     [data-slot="input-group"],
+    [data-slot="autocomplete-input-group"],
     :is([data-slot="input-control"], [data-slot="textarea-control"]):not(
-      [data-slot="input-group"] *
+      [data-slot="input-group"] *,
+      [data-slot="autocomplete-input-group"] *
     ),
     .glow
   ):is(:focus-visible, :has(:focus-visible))::after {
@@ -582,8 +594,10 @@
 :root:not(.dark)
   :is(
     [data-slot="input-group"],
+    [data-slot="autocomplete-input-group"],
     :is([data-slot="input-control"], [data-slot="textarea-control"]):not(
-      [data-slot="input-group"] *
+      [data-slot="input-group"] *,
+      [data-slot="autocomplete-input-group"] *
     )
   )::after {
   inset: 0;
