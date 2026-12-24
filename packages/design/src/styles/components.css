@@ -784,6 +784,10 @@
     background: var(--selected-hover);
   }
 }
+/* A resize, such as a sidebar opening, snaps the fill to its item instead of sliding. */
+[data-slot="toggle-group-indicator"][data-instant] {
+  transition: none;
+}
 
 /* Menus and selects slide one highlight between rows instead of filling each row. */
 [data-slot="sliding-highlight"] {
