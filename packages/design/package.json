@@ -4,6 +4,12 @@
   "description": "The toasty design system: tokens, Tailwind CSS v4 styles, fonts, logos and React components on Base UI",
   "homepage": "https://design.toasty.sh",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toastydotsh/design.git",
+    "directory": "packages/design"
+  },
+  "bugs": "https://github.com/toastydotsh/design/issues",
   "type": "module",
   "sideEffects": [
     "**/*.css"
