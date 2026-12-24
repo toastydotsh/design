@@ -17,8 +17,9 @@ const GLOWING = [
 ].join(", ");
 
 /**
- * Moves the soft hover light to the mouse. components.css draws it at --glow-x and
- * --glow-y, which this sets on the hovered control.
+ * Moves the soft hover light to the mouse and sizes it to the hovered control.
+ * components.css draws it at --glow-x and --glow-y with radius --glow-size, the
+ * control's largest side, so a wide field gets as soft a light as a small button.
  */
 export function startGlow(root: Document = document): () => void {
   const move = (event: PointerEvent) => {
@@ -28,6 +29,7 @@ export function startGlow(root: Document = document): () => void {
     const box = control.getBoundingClientRect();
     control.style.setProperty("--glow-x", `${(event.clientX - box.left).toFixed(1)}px`);
     control.style.setProperty("--glow-y", `${(event.clientY - box.top).toFixed(1)}px`);
+    control.style.setProperty("--glow-size", `${Math.max(box.width, box.height).toFixed(1)}px`);
   };
 
   root.addEventListener("pointermove", move, { passive: true });

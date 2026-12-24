@@ -75,8 +75,9 @@ applyTheme(DEFAULT_THEME);
   tints itself with its own text colour, and selected items take the selected fill.
   Forced colors fall back to a system outline. Validation keeps its red boundary.
 - A soft, wide light follows the mouse across hovered buttons, tabs, toggles, fields,
-  select and menu rows and `.glow` elements, between the fill and the label. Call `startGlow()` from
-  `@toasty/design-web/lib/glow` once.
+  select and menu rows and `.glow` elements, between the fill and the label. Its radius
+  is the element's largest side, so it spreads as far across a wide field as across a
+  button. Call `startGlow()` from `@toasty/design-web/lib/glow` once.
 - `.tilt` elements lift on hover and their `.tilt-surface` leans toward the mouse,
   more side to side than up and down; text stays flat so it stays sharp. Call
   `startTilt()` from `@toasty/design-web/lib/tilt` once. Reduced motion keeps only
