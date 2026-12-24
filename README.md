@@ -70,7 +70,18 @@ bun add @toasty/design
 ```
 
 It needs `react`, `react-dom`, `@base-ui/react` and `tailwindcss` from the site.
-The components are TypeScript source, so the site's bundler compiles them.
+The components are TypeScript source, so the site's bundler compiles them. With Vite,
+add the package's plugin so the dev server pre-bundles what they import:
+
+```ts
+import toastyDesign from "@toasty/design/vite";
+
+export default defineConfig({ plugins: [react(), tailwindcss(), toastyDesign()] });
+```
+
+Tailwind CSS needs to scan the components for their classes. `styles.css` does this
+for its own directory; if the site builds its stylesheet without importing it, add
+`@source` for `node_modules/@toasty/design/src`.
 
 Import the stylesheet once from a Tailwind CSS v4 entry, then import components
 by path:
