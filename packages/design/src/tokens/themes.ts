@@ -334,6 +334,13 @@ export function themeTokens(theme: Base16Theme): Record<string, string> {
     "--surface-ink": ink(bg),
     "--surface-inverse": ink(ink(bg)),
   };
+  // Graph lanes: the palette's accents, held to 3:1 against the surfaces a graph crosses,
+  // as graphical objects need.
+  [p.base0D, p.base0E, p.base0B, p.base09, p.base0C, p.base0A, p.base0F, p.base08].forEach(
+    (color, index) => {
+      tokens[`--graph-lane-${index + 1}`] = readable(color, [bg, hover], 3);
+    },
+  );
   const emptyContribution = mix(panel, ink(panel), 0.05);
   tokens["--contribution-empty"] = emptyContribution;
   for (const [source, color] of Object.entries({
