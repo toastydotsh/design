@@ -5,11 +5,15 @@ platform; iOS, Android and other targets will consume the same tokens.
 
 ## Layout
 
-| Path              | Package               | Contents                                                          |
-| ----------------- | --------------------- | ----------------------------------------------------------------- |
-| `packages/tokens` | `@toasty/tokens`      | Brand colors, type, radii, Base16 themes and semantic roles       |
-| `packages/web`    | `@toasty/design-web`  | React components on Base UI, Tailwind CSS v4 styles, fonts, logos |
-| `apps/site`       | `@toasty/design-site` | Showcase site that renders every foundation and component         |
+| Path              | Package               | Contents                                                                                 |
+| ----------------- | --------------------- | ---------------------------------------------------------------------------------------- |
+| `packages/design` | `@toasty/design`      | Tokens, Base16 themes, Tailwind CSS v4 styles, fonts, logos, React components on Base UI |
+| `apps/site`       | `@toasty/design-site` | Showcase site that renders every foundation and component                                |
+
+`@toasty/design/tokens` holds the platform-neutral part: brand colors, type, radii,
+and the toasty light and dark Base16 themes with contrast-corrected semantic
+roles. `themeTokens(theme)` returns CSS custom properties for the web; native
+platforms should consume the same palettes and derive the same roles.
 
 ## Run locally
 
@@ -44,19 +48,33 @@ This builds the site with the Cloudflare Vite plugin and deploys it with the
 [`cf` CLI](https://www.npmjs.com/package/cf). Sign in first with
 `bunx cf auth login`.
 
-## Using the web package
+## Use it
+
+`@toasty/design` is published to [ants.land](https://ants.land/@toasty/design).
+Point the `@toasty` scope at its registry in the site's `.npmrc`, then add it:
+
+```ini
+@toasty:registry=https://npm.ants.land
+```
+
+```sh
+bun add @toasty/design
+```
+
+It needs `react`, `react-dom`, `@base-ui/react` and `tailwindcss` from the site.
+The components are TypeScript source, so the site's bundler compiles them.
 
 Import the stylesheet once from a Tailwind CSS v4 entry, then import components
 by path:
 
 ```css
-@import "@toasty/design-web/styles.css";
+@import "@toasty/design/styles.css";
 ```
 
 ```tsx
-import { Button } from "@toasty/design-web/ui/button";
-import { applyTheme } from "@toasty/design-web/lib/theme";
-import { DEFAULT_THEME } from "@toasty/tokens";
+import { Button } from "@toasty/design/ui/button";
+import { applyTheme } from "@toasty/design/lib/theme";
+import { DEFAULT_THEME } from "@toasty/design/tokens";
 
 applyTheme(DEFAULT_THEME);
 ```
@@ -77,10 +95,10 @@ applyTheme(DEFAULT_THEME);
 - A soft, wide light follows the mouse across hovered buttons, tabs, toggles, fields,
   select and menu rows and `.glow` elements, between the fill and the label. Its radius
   is the element's largest side, so it spreads as far across a wide field as across a
-  button. Call `startGlow()` from `@toasty/design-web/lib/glow` once.
+  button. Call `startGlow()` from `@toasty/design/lib/glow` once.
 - `.tilt` elements lift on hover and their `.tilt-surface` leans toward the mouse,
   more side to side than up and down; text stays flat so it stays sharp. Call
-  `startTilt()` from `@toasty/design-web/lib/tilt` once. Reduced motion keeps only
+  `startTilt()` from `@toasty/design/lib/tilt` once. Reduced motion keeps only
   the hover shadow.
 - Unavailable items keep full opacity but use the `--text-disabled` theme role, so
   a disabled tab, row or option reads differently from an available one. Disabled
@@ -93,12 +111,12 @@ applyTheme(DEFAULT_THEME);
 - Use the logo SVGs. Do not recreate the wordmark in live text. The toast icon
   keeps its own colours on every theme; the wordmark takes `--brand-logo`.
 - Every corner is square: controls, fields, popups, cards, dialogs and the
-  indicators inside them. `packages/web/src/styles/shape.css` owns this and
+  indicators inside them. `packages/design/src/styles/shape.css` owns this and
   overrides the radii built into each component.
 
 ## Fonts
 
 Figtree and Manrope are distributed under the SIL Open Font License; see
-`OFL.txt` in each folder under `packages/web/assets/fonts`. Both are the
+`OFL.txt` in each folder under `packages/design/assets/fonts`. Both are the
 variable Latin and Latin Extended subsets from Fontsource (Figtree 5.3.1,
 Manrope 5.3.2).

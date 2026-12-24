@@ -439,7 +439,7 @@
 }
 
 /* Intentional Coss density and surface overrides. Solid surfaces use the pairs
-   already contrast-corrected by @toasty/tokens, including custom palettes. */
+   already contrast-corrected by the tokens, including custom palettes. */
 [data-slot="button"] {
   font-weight: 600;
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000);

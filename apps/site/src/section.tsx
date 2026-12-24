@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Base16Theme } from "@toasty/tokens";
+import type { Base16Theme } from "@toasty/design/tokens";
 
 export type PageProps = { theme: Base16Theme };
 

@@ -11,8 +11,8 @@
     "deploy": "cf deploy"
   },
   "dependencies": {
-    "@toasty/design-web": "workspace:*",
-    "@toasty/tokens": "workspace:*",
+    "@base-ui/react": "^1.7.0",
+    "@toasty/design": "workspace:*",
     "lucide-react": "^1.33.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"

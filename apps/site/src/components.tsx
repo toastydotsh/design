@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bold, Inbox, Info, Italic, Plus, Search, Underline } from "lucide-react";
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@toasty/design-web/ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@toasty/design/ui/alert";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -10,10 +10,10 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@toasty/design-web/ui/alert-dialog";
-import { Avatar, AvatarFallback } from "@toasty/design-web/ui/avatar";
-import { Badge } from "@toasty/design-web/ui/badge";
-import { Button } from "@toasty/design-web/ui/button";
+} from "@toasty/design/ui/alert-dialog";
+import { Avatar, AvatarFallback } from "@toasty/design/ui/avatar";
+import { Badge } from "@toasty/design/ui/badge";
+import { Button } from "@toasty/design/ui/button";
 import {
   Card,
   CardDescription,
@@ -21,8 +21,8 @@ import {
   CardHeader,
   CardPanel,
   CardTitle,
-} from "@toasty/design-web/ui/card";
-import { Checkbox } from "@toasty/design-web/ui/checkbox";
+} from "@toasty/design/ui/card";
+import { Checkbox } from "@toasty/design/ui/checkbox";
 import {
   Dialog,
   DialogClose,
@@ -33,7 +33,7 @@ import {
   DialogPopup,
   DialogTitle,
   DialogTrigger,
-} from "@toasty/design-web/ui/dialog";
+} from "@toasty/design/ui/dialog";
 import {
   Empty,
   EmptyContent,
@@ -41,17 +41,17 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@toasty/design-web/ui/empty";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@toasty/design-web/ui/field";
-import { Input } from "@toasty/design-web/ui/input";
+} from "@toasty/design/ui/empty";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@toasty/design/ui/field";
+import { Input } from "@toasty/design/ui/input";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@toasty/design-web/ui/input-group";
-import { Kbd, KbdGroup } from "@toasty/design-web/ui/kbd";
-import { Label } from "@toasty/design-web/ui/label";
+} from "@toasty/design/ui/input-group";
+import { Kbd, KbdGroup } from "@toasty/design/ui/kbd";
+import { Label } from "@toasty/design/ui/label";
 import {
   Menu,
   MenuCheckboxItem,
@@ -66,7 +66,7 @@ import {
   MenuSubPopup,
   MenuSubTrigger,
   MenuTrigger,
-} from "@toasty/design-web/ui/menu";
+} from "@toasty/design/ui/menu";
 import {
   Popover,
   PopoverClose,
@@ -74,22 +74,22 @@ import {
   PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
-} from "@toasty/design-web/ui/popover";
+} from "@toasty/design/ui/popover";
 import {
   Select,
   SelectItem,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from "@toasty/design-web/ui/select";
-import { Separator } from "@toasty/design-web/ui/separator";
-import { Skeleton } from "@toasty/design-web/ui/skeleton";
-import { Spinner } from "@toasty/design-web/ui/spinner";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@toasty/design-web/ui/tabs";
-import { Textarea } from "@toasty/design-web/ui/textarea";
-import { Toggle } from "@toasty/design-web/ui/toggle";
-import { ToggleGroup, ToggleGroupItem } from "@toasty/design-web/ui/toggle-group";
-import { Tooltip, TooltipPopup, TooltipTrigger } from "@toasty/design-web/ui/tooltip";
+} from "@toasty/design/ui/select";
+import { Separator } from "@toasty/design/ui/separator";
+import { Skeleton } from "@toasty/design/ui/skeleton";
+import { Spinner } from "@toasty/design/ui/spinner";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@toasty/design/ui/tabs";
+import { Textarea } from "@toasty/design/ui/textarea";
+import { Toggle } from "@toasty/design/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@toasty/design/ui/toggle-group";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@toasty/design/ui/tooltip";
 import { Example, type Page } from "./section";
 
 export const componentPages: Page[] = [

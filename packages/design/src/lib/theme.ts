@@ -1,4 +1,4 @@
-import { themeTokens, type Base16Theme } from "@toasty/tokens";
+import { themeTokens, type Base16Theme } from "../tokens";
 
 /** Apply a theme's semantic tokens to an element, the document root by default. */
 export function applyTheme(theme: Base16Theme, root: HTMLElement = document.documentElement): void {

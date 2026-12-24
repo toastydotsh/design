@@ -1,9 +1,20 @@
 {
-  "name": "@toasty/design-web",
-  "private": true,
-  "version": "0.0.1",
+  "name": "@toasty/design",
+  "version": "0.1.0",
+  "description": "The toasty design system: tokens, Tailwind CSS v4 styles, fonts, logos and React components on Base UI",
+  "homepage": "https://design.toasty.sh",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src",
+    "assets",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "exports": {
+    "./tokens": "./src/tokens/index.ts",
     "./ui/*": "./src/ui/*.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./styles.css": "./src/styles/index.css",
@@ -13,23 +24,31 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@base-ui/react": "^1.7.0",
-    "@toasty/tokens": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.33.0",
     "tailwind-merge": "^3.6.0"
   },
   "peerDependencies": {
+    "@base-ui/react": "^1.7.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
+    "@base-ui/react": "^1.7.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.ants.land"
+  },
+  "ant": {
+    "runtimes": [
+      "browser"
+    ]
   }
 }

@@ -3,7 +3,7 @@ import {
   DEFAULT_DARK_THEME,
   DEFAULT_THEME,
   type Base16Theme,
-} from "@toasty/tokens";
+} from "@toasty/design/tokens";
 
 const THEME_KEY = "design-system-theme";
 

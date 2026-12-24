@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { BUILTIN_THEMES, DEFAULT_THEME } from "@toasty/tokens";
-import { applyTheme } from "@toasty/design-web/lib/theme";
+import { BUILTIN_THEMES, DEFAULT_THEME } from "@toasty/design/tokens";
+import { applyTheme } from "@toasty/design/lib/theme";
 import {
   Select,
   SelectGroup,
@@ -9,8 +9,8 @@ import {
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from "@toasty/design-web/ui/select";
-import { TooltipProvider } from "@toasty/design-web/ui/tooltip";
+} from "@toasty/design/ui/select";
+import { TooltipProvider } from "@toasty/design/ui/tooltip";
 import { componentPages } from "./components";
 import { foundationPages } from "./foundations";
 import { Link, usePath } from "./router";

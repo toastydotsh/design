@@ -7,7 +7,7 @@ import {
   fontFamilies,
   radii,
   type Base16Theme,
-} from "@toasty/tokens";
+} from "@toasty/design/tokens";
 import { Example, type Page, type PageProps } from "./section";
 
 export const foundationPages: Page[] = [

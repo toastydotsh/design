@@ -9,8 +9,8 @@
       "name": "@toasty/design-site",
       "version": "0.0.1",
       "dependencies": {
-        "@toasty/design-web": "workspace:*",
-        "@toasty/tokens": "workspace:*",
+        "@base-ui/react": "^1.7.0",
+        "@toasty/design": "workspace:*",
         "lucide-react": "^1.33.0",
         "react": "^19.2.6",
         "react-dom": "^19.2.6",
@@ -27,25 +27,17 @@
         "vite": "^8.0.0",
       },
     },
-    "packages/tokens": {
-      "name": "@toasty/tokens",
-      "version": "0.0.1",
-      "devDependencies": {
-        "typescript": "^5.9.0",
-      },
-    },
-    "packages/web": {
-      "name": "@toasty/design-web",
-      "version": "0.0.1",
+    "packages/design": {
+      "name": "@toasty/design",
+      "version": "0.1.0",
       "dependencies": {
-        "@base-ui/react": "^1.7.0",
-        "@toasty/tokens": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.33.0",
         "tailwind-merge": "^3.6.0",
       },
       "devDependencies": {
+        "@base-ui/react": "^1.7.0",
         "@types/react": "^19.1.8",
         "@types/react-dom": "^19.1.6",
         "react": "^19.2.6",
@@ -53,6 +45,7 @@
         "typescript": "^5.9.0",
       },
       "peerDependencies": {
+        "@base-ui/react": "^1.7.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
         "tailwindcss": "^4.3.0",
@@ -278,11 +271,9 @@
 
     "@tailwindcss/vite": ["@tailwindcss/vite@4.3.5", "", { "dependencies": { "@tailwindcss/node": "4.3.5", "@tailwindcss/oxide": "4.3.5", "tailwindcss": "4.3.5" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ=="],
 
+    "@toasty/design": ["@toasty/design@workspace:packages/design"],
+
     "@toasty/design-site": ["@toasty/design-site@workspace:apps/site"],
-
-    "@toasty/design-web": ["@toasty/design-web@workspace:packages/web"],
-
-    "@toasty/tokens": ["@toasty/tokens@workspace:packages/tokens"],
 
     "@types/babel__core": ["@types/babel__core@7.20.5", "", { "dependencies": { "@babel/parser": "^7.20.7", "@babel/types": "^7.20.7", "@types/babel__generator": "*", "@types/babel__template": "*", "@types/babel__traverse": "*" } }, "sha512-qoQprZvz5wQFJwMDqeseRXWv3rqMvhgpbXFfVyWhbx9X47POIA6i/+dXefEmZKoAgOaTdaIgNSMqMIU61yRyzA=="],
 
