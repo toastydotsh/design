@@ -2,6 +2,15 @@
 
 Every release of `@toasty/design` on [ants.land](https://ants.land/@toasty/design).
 
+## 0.3.0
+
+### Added
+
+- `themeTokens` returns eight graph lane colours, `--graph-lane-1` to
+  `--graph-lane-8`: the palette's accents, held to 3:1 against the page and hover
+  surfaces.
+- `mix()` is exported from `@toasty/design/tokens`, to blend two hex colours.
+
 ## 0.2.0
 
 ### Added
