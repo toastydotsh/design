@@ -2,6 +2,15 @@
 
 Every release of `@toasty/design` on [ants.land](https://ants.land/@toasty/design).
 
+## 0.4.0
+
+### Added
+
+- `@toasty/design/vite`, a Vite plugin that pre-bundles what the components import.
+  The components ship as TypeScript source, which Vite's dependency scan doesn't
+  follow, so without it the dev server serves Base UI unbundled and its CommonJS
+  dependencies fail to import.
+
 ## 0.3.1
 
 ### Fixed
