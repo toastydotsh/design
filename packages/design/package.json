@@ -1,6 +1,6 @@
 {
   "name": "@toasty/design",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "The toasty design system: tokens, Tailwind CSS v4 styles, fonts, logos and React components on Base UI",
   "homepage": "https://design.toasty.sh",
   "type": "module",

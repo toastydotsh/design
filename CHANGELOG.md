@@ -2,6 +2,13 @@
 
 Every release of `@toasty/design` on [ants.land](https://ants.land/@toasty/design).
 
+## 0.3.1
+
+### Fixed
+
+- A toggle group's selected fill snaps to its item on resize, as 0.2.0 intended. The
+  stylesheet now turns off the slide while the group marks the fill instant.
+
 ## 0.3.0
 
 ### Added
